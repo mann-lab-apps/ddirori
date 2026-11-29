@@ -132,15 +132,18 @@ const sharing=studio.match(/<section id="sharing"[\s\S]*?<\/section>/)?.[0]??'';
 assert(sharing.includes('href="https://in-c.mannlab.app/studio/part-pdf.html"'),
   'Studio sharing section links directly to the part PDF guide');
 const sitemap=fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8');
-assert(sitemap.includes(`<loc>https://ddirori.com/${catalogPath}</loc>`));
+const datedSitemapUrls = new Set(Array.from(
+  sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><\/url>/g),
+  ([, url]) => url,
+));
+for (const route of [guidePath, catalogPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+  assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
+}
 assert(!sitemap.includes('/score-catalog.html'));
 assert(sitemap.includes('<loc>https://ddirori.com/studio/</loc>'));
-assert(sitemap.includes(`<loc>https://ddirori.com/${guidePath}</loc>`));
 assert(!sitemap.includes('/score-ipad-pdf.html'));
-assert(sitemap.includes(`<loc>https://ddirori.com/${sheetPath}</loc>`));
 assert(!sitemap.includes('/score-bach-prelude.html'));
-for(const [name, {slug}] of sheetMusic){
- assert(sitemap.includes(`<loc>https://ddirori.com/score/sheet-music/${slug}/</loc>`));
+for(const [name] of sheetMusic){
  assert(!sitemap.includes(`/${name}.html`));
 }
 const lessons = fs.readFileSync(path.join(dist, 'lessons/index.html'), 'utf8');

@@ -32,8 +32,16 @@ const nestedRoutes={
   'score-bach-prelude':'score/sheet-music/bach-bwv-846',
   ...Object.fromEntries(Object.entries(sheetMusic).map(([name,sheet])=>[name,`score/sheet-music/${sheet.slug}`])),
 };
-// Update only when the guide's main content changes.
-const guideLastModified = '2026-11-29';
+// Update a route's date when its main content changes, independently of deploys.
+const sitemapLastModified = {
+  'score-ipad-pdf': '2026-11-29',
+  'score-catalog': '2026-11-29',
+  'score-bach-prelude': '2026-11-29',
+  'score-jingle-bells': '2026-11-29',
+  'score-nabiya': '2026-11-29',
+  'score-silent-night': '2026-11-29',
+  'score-hometown-spring': '2026-11-29',
+};
 const routePath=name=>nestedRoutes[name]??name;
 const destination=name=>name==='index'?`${base}/`:`${base}/${routePath(name)}/`;
 const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -112,7 +120,8 @@ fs.writeFileSync(path.join(dist,'.nojekyll'),'');
 fs.writeFileSync(path.join(dist,'robots.txt'),`User-agent: *\n${base?'Disallow: /':'Allow: /'}\nSitemap: https://ddirori.com/sitemap.xml\n`);
 const sitemapEntries = [...routes.filter(name=>name!=='play-beta'), 'lessons'].map(name => {
   const url = `https://ddirori.com${destination(name).slice(base.length)}`;
-  const lastmod = name === 'score-ipad-pdf' ? `<lastmod>${guideLastModified}</lastmod>` : '';
+  const modifiedDate = sitemapLastModified[name];
+  const lastmod = modifiedDate ? `<lastmod>${modifiedDate}</lastmod>` : '';
   return `  <url><loc>${url}</loc>${lastmod}</url>`;
 });
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
