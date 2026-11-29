@@ -133,3 +133,5 @@ GA4에서 곡 페이지 방문 세션, PDF 버튼을 누른 세션(`score_pdf_do
 PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 코드가 늦게 로드되면 같은 페이지 안에서 전송을 대기한다. 클릭은 저장 성공 여부를 알려주지 않는다. 앱의 최초 다운로드는 App Store Connect에서 읽으며, 페이지별 귀속은 Apple의 발급된 캠페인 링크를 연결한 뒤 확인한다. [GA4 자동 이벤트](https://support.google.com/analytics/answer/9234069) · [App Store Connect 캠페인 링크](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)
 
 2026-11-29 첫 조회에서 운영 호스트와 곡 페이지 경로를 지정한 결과는 행 없음이었다. 같은 날 수집·집계 상태가 반영되는지 다음 조회에서 확인한다.
+
+11/29 [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46212175206) 후 운영 페이지에서 PDF 저장이 완료됐으며 Google 태그가 `page_view`, `score_pdf_download_click`, `score_store_click` 요청을 각각 1회 만들었다. 검증 브라우저에서 수집 요청을 가로채 운영 GA로 보내지 않았고, `?qa=1`에서는 태그가 로드되지 않는 것도 확인했다. 배포 직후 GA4 MCP 재조회에도 보고서 행이 없었다.
