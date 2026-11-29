@@ -280,3 +280,9 @@ Apple 공개 iTunes Search API에 `country=KR`, `media=software`, `entity=softwa
 
 - 다음 출시용 iOS 메타데이터의 한국어 부제를 ‘악보 필기·튜너·메트로놈’에서 ‘PDF 악보 뷰어·필기’로 바꾼 후보를 로컬 `in-c` 커밋 `54d6dc821`에 준비했다. 공개 상품에서 PDF 보기와 필기 기능을 확인했고, 부제 12자는 Apple의 30자 제한을 충족한다. 저장소의 Fastlane 메타데이터 검사와 YAML에서 부제 한 항목만 바뀌었는지 대조하는 검사를 통과했다. 다음 출시 소스와 버전 확정, 스토어 반영, 사용자 반응은 이후 단계다. [Apple 상품 페이지 안내](https://developer.apple.com/app-store/product-page/)
 - 새 부제가 한국 스토어에 공개된 날짜를 기록하고, 공개일을 뺀 전후 7일씩의 확정된 대한민국 데이터를 비교한다. 검색 소스 노출이 가설의 관찰값이고, 전체 App Store 노출 **32→100회**, 최초 다운로드 **3→5건**은 기존 목표다. 기능 검색어 3개의 공개 API 응답도 11/29와 같은 조건으로 확인한다. 기준선을 읽을 수 없으면 노출 효과는 판단을 보류하고, 같은 출시의 제품 변경이 있다면 함께 기록한다.
+
+### 11/29 무료 악보 사이트맵에 실제 수정일 반영
+
+- [운영 사이트맵](https://ddirori.com/sitemap.xml)의 무료 피아노 악보 목록과 징글벨·나비야·고요한 밤 거룩한 밤·고향의 봄·바흐 전주곡에 `lastmod=2026-11-29`를 추가했다. 날짜는 목록 공개와 다섯 곡의 스튜디오 악보 교체 기록을 따른다. 검색엔진이 갱신된 페이지를 파악할 수 있게 하는 변경이며, 날짜는 각 페이지의 주요 내용이 바뀔 때 갱신한다. [Google 사이트맵 안내](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [네이버 사이트맵 안내](https://searchadvisor.naver.com/guide/request-feed)
+- 운영·스테이징 빌드 검사를 통과했고, 배포 전후 사이트맵의 대표 URL 15개와 추가된 날짜 6개를 대조했다. 16:30 KST에 GitHub Pages 배포 성공과 운영 XML이 빌드본과 일치함을 확인했다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46238241197)
+- 12/2 검색 점검 때 Search Console의 사이트맵 마지막 읽은 시각과 목록·징글벨의 색인 상태를 확인한다. 검색 노출과 클릭은 해당 URL에서 집계가 시작된 뒤 확인한다. 배포 시점의 색인·노출 증가는 미확인이다.
