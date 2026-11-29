@@ -345,3 +345,23 @@ codex mcp add ddirori-search-console \
 - 운영 홈·스코어 소개·악보 목록·징글벨에 Yeti 사용자 에이전트로 요청했을 때 모두 HTTP 200과 각자의 대표 URL, `index,follow`를 반환했다. `X-Robots-Tag` 차단이 없었고 운영 robots.txt에서 Yeti 접근을 허용한다. 네 주소 모두 사이트맵에 있으며 홈에서 네이버 소유확인 태그를 확인했다. 이 검사는 운영 응답 기준이며 네이버의 실제 크롤링 이력은 아니다. [네이버 검색로봇 안내](https://searchadvisor.naver.com/guide/seo-basic-firewall) · [운영 사이트맵](https://ddirori.com/sitemap.xml)
 - GA4 MCP에서 운영 호스트·대한민국·기존 QA 제외 조건, 소스가 `naver` 또는 `naver.com` 계열, 매체가 `organic`인 세션을 조회했다. 11/12~26 KST와 아직 집계 중인 11/29 KST에 모두 반환 행이 없었다. 이는 GA에서 식별한 네이버 자연 검색 방문의 조회 결과다.
 - **다음 조치는 네이버 서치어드바이저에서 `https://ddirori.com/sitemap.xml`의 제출·처리 상태를 확인하는 것이다.** 공식 웹마스터도구가 네이버 로그인으로 연결돼 현재 세션에서는 처리 상태가 미확인이다. 공개 점검에서 수정할 크롤링 차단은 확인되지 않았다. [네이버 사이트맵 제출 안내](https://searchadvisor.naver.com/guide/request-feed)
+
+### 11/29 새 무료 악보용 네이버 IndexNow 준비
+
+- GitHub Pages 운영 빌드가 `SCORE_INDEXNOW_KEY`를 읽어 `/score/sheet-music/<key>.txt`를 만든다. 이 위치의 확인 파일은 무료 악보 경로 아래 URL에만 사용할 수 있다. 값은 GitHub Actions 시크릿과 로컬 `~/.config/ddirori/score-indexnow-key`에 보관한다. [네이버 확인 파일 가이드](https://searchadvisor.naver.com/guide/indexnow-api-key)
+- 17:42 KST 배포 후 확인 파일이 HTTPS 200·`text/plain`으로 열렸고 본문이 생성한 값과 일치했다. 운영 사이트맵과 악보 목록을 배포 전과 대조했다. 기존 곡은 이번에 통지하지 않았다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46243827742) · [네이버 IndexNow FAQ](https://searchadvisor.naver.com/guide/indexnow-faq)
+- 첫 통지는 아리랑 등 새 곡의 대표 주소가 운영에서 HTTP 200으로 공개된 뒤 아래 방식으로 한 번 보낸다. `200`은 통지 접수, `202`는 확인 파일 검증 대기다. 응답 코드를 기록하고 색인·검색 노출은 별도로 관찰한다. [네이버 통지 규격](https://searchadvisor.naver.com/guide/indexnow-request)
+
+```sh
+score_url='https://ddirori.com/score/sheet-music/arirang/'
+score_indexnow_key=$(cat "$HOME/.config/ddirori/score-indexnow-key")
+score_indexnow_key_url="https://ddirori.com/score/sheet-music/$score_indexnow_key.txt"
+
+test -n "$score_indexnow_key" &&
+test "$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "$score_url")" = 200 &&
+curl -sS --max-time 20 --get -o /dev/null -w 'IndexNow HTTP %{http_code}\n' \
+  --data-urlencode "url=$score_url" \
+  --data-urlencode "key=$score_indexnow_key" \
+  --data-urlencode "keyLocation=$score_indexnow_key_url" \
+  https://searchadvisor.naver.com/indexnow
+```
