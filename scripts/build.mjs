@@ -6,6 +6,8 @@ const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
 const dist=path.join(root,'dist');
 const earlyDownloadAnalytics=fs.readFileSync(new URL('./early-download-analytics.js',import.meta.url),'utf8');
+const sheetMusic=JSON.parse(fs.readFileSync(path.join(source,'score-sheets.json'),'utf8'));
+const sheetTemplate=fs.readFileSync(path.join(source,'score-sheet.template.html'),'utf8');
 const rawBase=process.env.PAGES_BASE_PATH??'';
 if(rawBase && !/^\/[a-zA-Z0-9_-]+\/?$/.test(rawBase))throw Error('Invalid Pages base path');
 const base=rawBase.replace(/\/$/,'');
@@ -21,14 +23,32 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-bach-prelude','score-hometown-spring','play','play-beta','studio','support','privacy','play-privacy'];
-const nestedRoutes={'play-privacy':'play/privacy','play-beta':'play/beta','score-ipad-pdf':'score/guides/ipad-pdf','score-bach-prelude':'score/sheet-music/bach-bwv-846','score-hometown-spring':'score/sheet-music/gohyangui-bom'};
+const routes=['index','score','score-ipad-pdf','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const nestedRoutes={
+  'play-privacy':'play/privacy',
+  'play-beta':'play/beta',
+  'score-ipad-pdf':'score/guides/ipad-pdf',
+  'score-bach-prelude':'score/sheet-music/bach-bwv-846',
+  ...Object.fromEntries(Object.entries(sheetMusic).map(([name,sheet])=>[name,`score/sheet-music/${sheet.slug}`])),
+};
 // Update only when the guide's main content changes.
 const guideLastModified = '2026-11-27';
 const routePath=name=>nestedRoutes[name]??name;
 const destination=name=>name==='index'?`${base}/`:`${base}/${routePath(name)}/`;
+const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function renderSheet(name){
+  const sheet=sheetMusic[name];
+  return sheetTemplate.replace(/\{\{(\w+)\}\}/g,(_,key)=>{
+    if(!Object.hasOwn(sheet,key))throw Error(`Missing sheet music field: ${name}.${key}`);
+    return escapeHtml(sheet[key]);
+  });
+}
 function rewrite(html,name){
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
+  html=html.replace('<!-- score sheet links -->',()=>Object.entries(sheetMusic)
+    .filter(([route])=>route!==name)
+    .map(([route,sheet])=>`<a class="text-link" href="./${route}.html">${escapeHtml(sheet.title)} 쉬운 피아노 악보 <span aria-hidden="true">→</span></a>`)
+    .join('\n      '));
   html=html.replace(/(href|src)="\.\/([^\"]+)"/g,(_,attribute,value)=>{
     const page=value.match(/^([a-z-]+)\.html(.*)$/);
     return `${attribute}="${page&&routes.includes(page[1])?destination(page[1])+page[2]:base+'/'+value}"`;
@@ -57,14 +77,15 @@ function rewrite(html,name){
 }
 fs.rmSync(dist,{recursive:true,force:true});
 fs.cpSync(source,dist,{recursive:true});
+for(const file of ['score-sheets.json','score-sheet.template.html'])fs.rmSync(path.join(dist,file));
 buildLessonAudio(path.join(dist,'lessons'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));
 }
 for(const name of routes){
-  const file=path.join(source,name+'.html');
-  const html=rewrite(fs.readFileSync(file,'utf8'),name);
+  const sourceHtml=sheetMusic[name]?renderSheet(name):fs.readFileSync(path.join(source,name+'.html'),'utf8');
+  const html=rewrite(sourceHtml,name);
   const directory=name==='index'?dist:path.join(dist,routePath(name));
   fs.mkdirSync(directory,{recursive:true});
   fs.writeFileSync(path.join(directory,'index.html'),html);

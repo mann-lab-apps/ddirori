@@ -135,3 +135,19 @@ PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 �
 2026-11-29 첫 조회에서 운영 호스트와 곡 페이지 경로를 지정한 결과는 행 없음이었다. 같은 날 수집·집계 상태가 반영되는지 다음 조회에서 확인한다.
 
 11/29 [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46212175206) 후 운영 페이지에서 PDF 저장이 완료됐으며 Google 태그가 `page_view`, `score_pdf_download_click`, `score_store_click` 요청을 각각 1회 만들었다. 검증 브라우저에서 수집 요청을 가로채 운영 GA로 보내지 않았고, `?qa=1`에서는 태그가 로드되지 않는 것도 확인했다. 배포 직후 GA4 MCP 재조회에도 보고서 행이 없었다.
+
+### 2026년 11월 29일 네이버 검색 수요로 고른 악보 3곡
+
+네이버 데이터랩 통합검색에서 다섯 개의 곡명과 ‘악보’를 같은 조건으로 비교했다. 기기·성별·연령은 전체다. 아래 수치는 10/28~11/28 일간 조회의 **11/22~28 평균 상대지수**와, 별도 주간 조회에서 확보한 **11/16~22 상대지수**다. 같은 열에서만 비교하며 두 조회 모두 선택 기간의 최대값이 100이다. [일간 원자료](https://datalab.naver.com/keyword/trendResult.naver?hashKey=N_ce35639eca86af4c6e67054c4c85e9a7) · [주간 원자료](https://datalab.naver.com/keyword/trendResult.naver?hashKey=N_35d55a064f971075627a5da7b89ce949)
+
+| 검색어 | 최근 7일 평균 | 주간 지수 | 이번 공개 |
+| --- | ---: | ---: | --- |
+| 징글벨 악보 | 88.85 | 100.00 | [징글벨](https://ddirori.com/score/sheet-music/jingle-bells/) |
+| 나비야 악보 | 33.03 | 48.85 | [나비야](https://ddirori.com/score/sheet-music/nabiya/) |
+| 고요한 밤 거룩한 밤 악보 | 30.55 | 34.10 | [고요한 밤 거룩한 밤](https://ddirori.com/score/sheet-music/silent-night/) |
+| 아리랑 악보 | 17.09 | 27.45 | 다음 후보 |
+| 퐁당퐁당 악보 | 1.57 | 5.56 | 다음 후보 |
+
+같은 세 곡이 두 조회에서 상위권이었다. 캐럴 2곡과 동요 1곡을 다장조 오른손 선율로 조판했다. 곡마다 한글 계이름 전체 악보, PDF, 한글 연습 팁, 기존 iPad 가이드와 스토어 링크를 둔다. 캐럴 두 곡은 CC0로 공개된 선율 판본을 참고했고, 나비야는 한국에서 알려진 독일 전래 선율을 쓰고 한국어 가사는 싣지 않았다. [징글벨 판본](https://www.kinder-wollen-singen.de/lieder/jingle-bells/) · [고요한 밤 판본](https://www.kinder-wollen-singen.de/lieder/stille-nacht-heilige-nacht/) · [나비야 선율](https://www.liederprojekt.org/lied30300-Haenschen_klein_ging_allein.html)
+
+스코어 소개와 각 곡에서 서로 이동할 수 있다. 색인된 시점부터 첫 7일의 곡별 검색 노출·클릭과 PDF·스토어 클릭을 본다. [악보 페이지 GA4 MCP 요청](sheet-music-ga4-request.json)에서 `pagePath`, 세션 유입, 이벤트를 확인한다. PDF 클릭은 기존 `score_pdf_download_click` 하나로 보고, 최초 앱 다운로드는 App Store Connect에서 본다. 사용자 반응은 관찰 전이다.
