@@ -309,3 +309,9 @@ codex mcp add ddirori-search-console \
   --env "GOOGLE_APPLICATION_CREDENTIALS=$GOOGLE_APPLICATION_CREDENTIALS" \
   -- "$(command -v uv)" run "$PWD/scripts/search-console-mcp.py"
 ```
+
+### 11/29 다음 악보 후보 아리랑 조판
+
+- 11/22~28 네이버 데이터랩의 ‘아리랑 악보’ 평균 상대지수 17.09를 근거로 다음 후보를 골랐다. 1926년 영화 주제곡으로 널리 알려진 본조아리랑의 전승 선율을 오른손·다장조·3/4박자 16마디로 새로 정리했다. 국립민속박물관의 유래와 이소영 논문의 1930년 전승 자료를 참고했다. 1926년 영화 판본의 편곡자는 김영환(1898~1936)으로 추정된다. 이 판본은 전승 선율을 이용한 별도 조판이며 현대의 편곡·가사·음원·악보 이미지를 포함하지 않는다. [국립민속박물관 아리랑 항목](https://folkency.nfm.go.kr/topic/detail/6290) · [이소영 논문 악보 10](https://journal.kci.go.kr/musicology/archive/articlePdf?artiId=ART001778638) · [저작권법 제39조](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029475235)
+- 로컬 브랜치 `experiment/score-arirang-20261129`의 `429441d`에 스튜디오 alpha.47로 출력한 한 쪽 PDF, 첫 페이지 미리보기, 읽기 전용 웹 모델과 곡 페이지를 준비했다. MusicXML과 스튜디오 모델의 음높이·박자·계이름 68개를 대조하고 PDF의 네 악구를 렌더링해 확인했다. 스튜디오 가져오기에서 명시한 끝 마디선 모양은 출력에 반영되지 않았다. 기존 브라우저 검사 417개와 iPhone·iPad WebKit 다운로드·확대·로딩 실패 시 대체 화면 검사를 통과했다.
+- 현재는 초안이며 운영에서 아리랑 주소는 HTTP 404다. 12/2에 기존 목록·징글벨 색인과 홈 유입을 확인한 뒤 공개 시점을 정한다. 공개할 때는 그 날짜에 맞춰 목록과 아리랑의 사이트맵 수정일을 확인하고, 색인 뒤 국내 검색 노출·클릭과 GA4의 PDF 버튼·스토어 클릭을 새 URL로 조회한다.
