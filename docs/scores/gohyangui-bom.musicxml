@@ -35,7 +35,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -47,7 +47,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -60,7 +60,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">begin</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미</text>
         </lyric>
@@ -73,7 +73,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">end</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>파</text>
         </lyric>
@@ -85,7 +85,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -99,7 +99,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>라</text>
         </lyric>
@@ -111,7 +111,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>라</text>
         </lyric>
@@ -123,7 +123,7 @@
         </pitch>
         <duration>8</duration>
         <type>half</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -137,7 +137,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -149,7 +149,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도′</text>
         </lyric>
@@ -161,7 +161,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미′</text>
         </lyric>
@@ -174,7 +174,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">begin</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -187,7 +187,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">end</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도′</text>
         </lyric>
@@ -202,7 +202,7 @@
         <duration>12</duration>
         <type>half</type>
         <dot />
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -222,7 +222,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미′</text>
         </lyric>
@@ -234,7 +234,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미′</text>
         </lyric>
@@ -246,7 +246,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -258,7 +258,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -272,7 +272,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도′</text>
         </lyric>
@@ -285,7 +285,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">begin</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -298,7 +298,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">end</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도′</text>
         </lyric>
@@ -310,7 +310,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>라</text>
         </lyric>
@@ -322,7 +322,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>라</text>
         </lyric>
@@ -336,7 +336,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -348,7 +348,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -360,7 +360,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -373,7 +373,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">begin</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미</text>
         </lyric>
@@ -386,7 +386,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">end</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레</text>
         </lyric>
@@ -401,7 +401,7 @@
         <duration>12</duration>
         <type>half</type>
         <dot />
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도</text>
         </lyric>
@@ -421,7 +421,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레</text>
         </lyric>
@@ -433,7 +433,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레</text>
         </lyric>
@@ -445,7 +445,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미</text>
         </lyric>
@@ -457,7 +457,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도</text>
         </lyric>
@@ -471,7 +471,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레</text>
         </lyric>
@@ -483,7 +483,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레</text>
         </lyric>
@@ -495,7 +495,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미</text>
         </lyric>
@@ -507,7 +507,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -521,7 +521,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>라</text>
         </lyric>
@@ -533,7 +533,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도′</text>
         </lyric>
@@ -545,7 +545,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미′</text>
         </lyric>
@@ -558,7 +558,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">begin</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -571,7 +571,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">end</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도′</text>
         </lyric>
@@ -586,7 +586,7 @@
         <duration>12</duration>
         <type>half</type>
         <dot />
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -606,7 +606,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미′</text>
         </lyric>
@@ -618,7 +618,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미′</text>
         </lyric>
@@ -630,7 +630,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -642,7 +642,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -656,7 +656,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도′</text>
         </lyric>
@@ -669,7 +669,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">begin</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레′</text>
         </lyric>
@@ -682,7 +682,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">end</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도′</text>
         </lyric>
@@ -694,7 +694,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>라</text>
         </lyric>
@@ -706,7 +706,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>라</text>
         </lyric>
@@ -720,7 +720,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -732,7 +732,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -744,7 +744,7 @@
         </pitch>
         <duration>4</duration>
         <type>quarter</type>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>솔</text>
         </lyric>
@@ -757,7 +757,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">begin</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>미</text>
         </lyric>
@@ -770,7 +770,7 @@
         <duration>2</duration>
         <type>eighth</type>
         <beam number="1">end</beam>
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>레</text>
         </lyric>
@@ -785,7 +785,7 @@
         <duration>12</duration>
         <type>half</type>
         <dot />
-        <lyric number="1" font-family="Apple SD Gothic Neo" font-size="12">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>도</text>
         </lyric>
