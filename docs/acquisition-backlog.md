@@ -171,3 +171,19 @@ PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 �
 [징글벨 악보 보기](https://ddirori.com/score/sheet-music/jingle-bells/?utm_source=naver_cafe&utm_medium=referral&utm_campaign=jingle_bells_sheet_trial)
 
 게시 시각을 기록하고 72시간이 지난 뒤 [GA4 MCP 요청](sheet-music-ga4-request.json)에 `sessionCampaignName = jingle_bells_sheet_trial` 조건을 추가해 방문·PDF 클릭·스토어 이동 세션을 읽는다. 방문 행이 없으면 공유 위치를 점검하고, 방문이 생기는데 PDF 클릭이 없으면 게시 문구와 첫 화면이 같은 내용을 약속하는지 확인한다.
+
+### 11/29 징글벨 공유 우선 후보
+
+**당근 카페 ‘피아노 스터디’의 ‘악보 & 레퍼토리’ 게시판**을 우선 후보로 골랐다. 입문·독학 독자를 받는 카페이며, 해당 게시판에서 곡별 연습 안내가 실제로 공유되고 있다. 운영 공지에는 게시판 주제에 맞춰 작성하고 상업적 게시글은 운영자 승인을 받도록 안내한다. 무료 악보와 제작사 웹사이트 링크를 함께 올릴 수 있는지는 공지에 별도 설명이 없어 운영자 답변을 확인한 뒤 게시 여부를 판단한다. [악보 & 레퍼토리](https://cafe.daangn.com/pianosalang/boards/%F0%9F%8E%B5-%EC%95%85%EB%B3%B4-%EB%A0%88%ED%8D%BC%ED%86%A0%EB%A6%AC-6P11Mq6P) · [이용 안내](https://cafe.daangn.com/pianosalang/posts/%ED%95%84%EB%8F%85-%EC%B9%B4%ED%8E%98-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%EC%9D%B4%EC%9A%A9-%EC%95%88%EB%82%B4-Pm09b33A)
+
+**운영자 문의 초안**
+
+안녕하세요. 피아노 연습 자료를 만드는 띠로리입니다. 한글 계이름을 넣은 징글벨 한 손 악보를 무료로 공개했습니다. 악보 & 레퍼토리 게시판에 연습 팁과 악보 링크를 한 번 올려도 될까요? 링크는 저희 사이트의 악보 페이지이며, 바로 열람하고 PDF를 받을 수 있습니다. 페이지 아래에는 띠로리 스코어 앱 소개 링크도 있습니다. 검토용 주소는 https://ddirori.com/score/sheet-music/jingle-bells/ 입니다.
+
+**게시 제목 · 징글벨 후렴부터 연습하는 한 손 피아노 악보**
+
+피아노 연습 자료를 만드는 띠로리입니다. 징글벨을 오른손으로 칠 수 있게 다장조로 정리했습니다. 익숙한 후렴부터 치고 싶다면 17마디를 펴고 ‘미·미·미’의 처음 두 음을 짧게, 세 번째를 두 배 길이로 쳐 보세요. 한글 계이름이 붙은 악보 전체를 바로 볼 수 있고, 페이지 아래에서 무료 PDF로 받을 수 있어요.
+
+[징글벨 악보 보기](https://ddirori.com/score/sheet-music/jingle-bells/?utm_source=daangn_cafe&utm_medium=referral&utm_campaign=jingle_bells_sheet_trial)
+
+공유 링크의 도착 주소, PDF 버튼과 측정값을 확인했다. 게시 후 72시간 기준 [GA4 MCP 요청](sheet-music-ga4-request.json)에 `sessionCampaignName = jingle_bells_sheet_trial`, `sessionSourceMedium = daangn_cafe / referral` 조건을 적용한다. 게시 전 이 조건의 GA4 조회는 행이 없었다. 문의와 글은 초안 상태다.
