@@ -85,3 +85,40 @@ figure{margin:0}
 @media (max-width: 760px) {
   .score-sheet-hero { grid-template-columns: minmax(0, 1fr); }
 }
+
+.score-reader {
+  max-width: 58rem;
+  padding-top: clamp(26px, 5vw, 56px);
+}
+.score-reader .score-guide-intro {
+  margin-bottom: 20px;
+}
+.score-reader h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin: 0;
+}
+.score-reader .caption {
+  margin-top: 10px;
+}
+.score-reader-notation {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(10px, 2vw, 24px);
+  background: #fff;
+  color: #414750;
+}
+.score-reader-notation img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.score-reader-notation figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.score-reader-actions {
+  gap: 12px 24px;
+  align-items: center;
+  margin-block: 18px 36px;
+}

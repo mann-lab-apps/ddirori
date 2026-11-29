@@ -8,7 +8,8 @@ let checked=0;
 const index=fs.readFileSync(path.join(dist,'index.html'),'utf8');
 const base=(index.match(/href="([^\"]*)\/score\//)?.[1]??'');
 const sheetPath = 'score/sheet-music/bach-bwv-846/';
-for(const name of ['index','score','score/guides/ipad-pdf',sheetPath.slice(0,-1),'play','play/beta','studio','support','privacy']){
+const hometownPath = 'score/sheet-music/gohyangui-bom/';
+for(const name of ['index','score','score/guides/ipad-pdf',sheetPath.slice(0,-1),hometownPath.slice(0,-1),'play','play/beta','studio','support','privacy']){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
  assert(html.includes(`https://ddirori.com${name==='index'?'/':'/'+name+'/'}`),`${name}: canonical`);
@@ -37,11 +38,16 @@ assert(guide.includes(`<meta property="og:url" content="https://ddirori.com/${gu
 assert(guide.includes(`href="${base}/score/#practice-tools"`));
 assert.match(guide, /href="https:\/\/apps.apple.com\/kr\/app\/id6808164371" data-track-event="score_store_click" data-track-location="guide" data-track-content-type="score"/);
 const sheet = fs.readFileSync(path.join(dist, sheetPath, 'index.html'), 'utf8');
-assert(score.includes(`href="${base}/${sheetPath}"`), 'Score links to the Bach prelude');
 assert(sheet.includes(`<link rel="canonical" href="https://ddirori.com/${sheetPath}">`));
 assert(sheet.includes(`href="${base}/${guidePath}#import-pdf"`));
 assert(sheet.includes(`href="${base}/assets/bach-bwv-846-prelude.pdf" download`));
 assert.equal(fs.readFileSync(path.join(dist,'assets/bach-bwv-846-prelude.pdf')).subarray(0,5).toString(), '%PDF-');
+const hometown = fs.readFileSync(path.join(dist, hometownPath, 'index.html'), 'utf8');
+assert(score.includes(`href="${base}/${hometownPath}"`), 'Score links to the Korean sheet music pilot');
+assert(hometown.includes(`<link rel="canonical" href="https://ddirori.com/${hometownPath}">`));
+assert(hometown.includes(`href="${base}/${guidePath}#import-pdf"`));
+assert(hometown.includes(`href="${base}/assets/gohyangui-bom.pdf" download`));
+assert.equal(fs.readFileSync(path.join(dist,'assets/gohyangui-bom.pdf')).subarray(0,5).toString(), '%PDF-');
 const recruitment=score.match(/<section id="android-test"[\s\S]*?<\/section>/)?.[0]??'';
 const applicationUrl=new URL(recruitment.match(/href="(mailto:[^"]+)"/)?.[1]?.replaceAll('&amp;','&')??'about:blank');
 assert.equal(applicationUrl.protocol,'mailto:','Score has an Android application draft');
@@ -104,6 +110,8 @@ assert(sitemap.includes(`<loc>https://ddirori.com/${guidePath}</loc>`));
 assert(!sitemap.includes('/score-ipad-pdf.html'));
 assert(sitemap.includes(`<loc>https://ddirori.com/${sheetPath}</loc>`));
 assert(!sitemap.includes('/score-bach-prelude.html'));
+assert(sitemap.includes(`<loc>https://ddirori.com/${hometownPath}</loc>`));
+assert(!sitemap.includes('/score-hometown-spring.html'));
 const lessons = fs.readFileSync(path.join(dist, 'lessons/index.html'), 'utf8');
 assert(lessons.includes('href="https://ddirori.com/lessons/"'));
 assert.equal(lessons.includes('name="robots" content="noindex,nofollow"'), Boolean(base));
@@ -131,4 +139,4 @@ if(playBetaApplication.protocol==='mailto:'){
  assert(!playBetaApplication.search&&!playBetaApplication.hash&&!playBeta.includes('data-play-beta-email-help'));
 }
 verifyLessonAudio(dist);
-console.log(`Verified 3 lesson tracks, 9 pages, ${checked} local references, store CTAs, Bach PDF, Play beta intake, screenshot hashes and GA configuration`);
+console.log(`Verified 3 lesson tracks, 10 pages, ${checked} local references, store CTAs, score PDFs, Play beta intake, screenshot hashes and GA configuration`);

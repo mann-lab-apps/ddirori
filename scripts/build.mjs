@@ -20,8 +20,8 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-bach-prelude','play','play-beta','studio','support','privacy','play-privacy'];
-const nestedRoutes={'play-privacy':'play/privacy','play-beta':'play/beta','score-ipad-pdf':'score/guides/ipad-pdf','score-bach-prelude':'score/sheet-music/bach-bwv-846'};
+const routes=['index','score','score-ipad-pdf','score-bach-prelude','score-hometown-spring','play','play-beta','studio','support','privacy','play-privacy'];
+const nestedRoutes={'play-privacy':'play/privacy','play-beta':'play/beta','score-ipad-pdf':'score/guides/ipad-pdf','score-bach-prelude':'score/sheet-music/bach-bwv-846','score-hometown-spring':'score/sheet-music/gohyangui-bom'};
 // Update only when the guide's main content changes.
 const guideLastModified = '2026-11-27';
 const routePath=name=>nestedRoutes[name]??name;
