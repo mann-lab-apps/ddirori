@@ -74,6 +74,10 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
  assert.equal(fs.readFileSync(path.join(dist,'assets',slug+'.pdf')).subarray(0,5).toString(),'%PDF-');
  const preview = fs.readFileSync(path.join(dist,'assets',slug+'.png'));
  assert.deepEqual([preview.readUInt32BE(16),preview.readUInt32BE(20)],[width,height],`${slug} image dimensions`);
+ if (slug === 'jingle-bells') {
+   assert(page.includes('<meta property="og:image" content="https://ddirori.com/assets/jingle-bells.png">'));
+   assert(page.includes(`<img src="${base}/assets/jingle-bells.png"`), 'The preferred image is visible on the page');
+ }
 }
 const recruitment=score.match(/<section id="android-test"[\s\S]*?<\/section>/)?.[0]??'';
 const applicationUrl=new URL(recruitment.match(/href="(mailto:[^"]+)"/)?.[1]?.replaceAll('&amp;','&')??'about:blank');

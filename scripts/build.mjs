@@ -74,9 +74,10 @@ function rewrite(html,name){
     .replaceAll('https://in-c.mannlab.app/support.html',destination('support'))
     .replaceAll('https://in-c.mannlab.app/privacy.html',destination('privacy'));
   const canonical=`https://ddirori.com${name==='index'?'/':'/'+routePath(name)+'/'}`;
+  const previewImage = name === 'score-jingle-bells' ? 'jingle-bells.png' : 'social-preview.png';
   html=html.replace(/(<link rel="canonical" href=")[^"]*(")/,'$1'+canonical+'$2')
     .replace(/(<meta property="og:url" content=")[^"]*(")/,'$1'+canonical+'$2')
-    .replace(/(<meta property="og:image" content=")[^"]*(")/,'$1https://ddirori.com/assets/social-preview.png$2');
+    .replace(/(<meta property="og:image" content=")[^"]*(")/,`$1https://ddirori.com/assets/${previewImage}$2`);
   // The GitHub project URL is a staging address while the domain is pending.
   html=html.replace(/(<meta name="robots" content=")[^"]*(")/,'$1'+(base||name==='play-beta'?'noindex,nofollow':'index,follow')+'$2');
   if(name==='play-beta'&&betaForm){
