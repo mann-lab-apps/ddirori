@@ -65,6 +65,10 @@ try{
  check('contact copy reports success',(await page.locator('.copy-status').textContent()).includes('복사했어요'));
  await page.goto(new URL('play.html',base).href);
  check('Play leads back to Studio',(await page.locator('.next-service a').getAttribute('href')).endsWith('/studio/'));
+ const playDownloads=page.getByRole('link',{name:'App Store에서 다운로드',exact:true});
+ check('Play offers two visible download links to its Korean App Store listing',
+  await playDownloads.count()===2&&await playDownloads.first().isVisible()&&await playDownloads.last().isVisible()&&
+  await playDownloads.evaluateAll(links=>links.every(link=>link.href==='https://apps.apple.com/kr/app/id6828809673')));
  await page.getByRole('link',{name:'안드로이드 베타 참여'}).click();
  check('Play beta link opens the recruitment page',new URL(page.url()).pathname.endsWith('/play/beta/'));
  for(const width of [320,390,768,1440]){

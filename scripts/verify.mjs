@@ -145,6 +145,9 @@ assert(fs.existsSync(path.join(dist, 'lessons/share.jpg')));
 assert(fs.existsSync(path.join(dist, 'lessons/home/index.html')));
 const play=fs.readFileSync(path.join(dist,'play/index.html'),'utf8');
 const playBeta=fs.readFileSync(path.join(dist,'play/beta/index.html'),'utf8');
+assert.equal((play.match(/href="https:\/\/apps\.apple\.com\/kr\/app\/id6828809673"/g)||[]).length,2,
+ 'Play download links point to its Korean App Store listing');
+assert(play.includes('iOS 15 또는 iPadOS 15')&&!play.includes('공개 준비 중'));
 assert(play.includes(`href="${base}/play/beta/"`),'Play links to its Android beta page');
 assert(!sitemap.includes('/play/beta/'),'Keep the temporary recruitment route out of the sitemap');
 assert(!/<form\b|<script\b|<iframe\b/i.test(playBeta),'No intake, embedded form, or analytics on the website');
