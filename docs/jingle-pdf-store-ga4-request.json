@@ -1,0 +1,295 @@
+{
+  "property_id": 563700721,
+  "date_ranges": [{"start_date": "2026-11-29","end_date": "2026-11-29"}],
+  "funnel_steps": [
+    {
+      "name": "Jingle Bells PDF click",
+      "filter_expression": {
+        "and_group": {
+          "expressions": [
+            {"funnel_event_filter": {"event_name": "score_pdf_download_click"}},
+            {
+              "funnel_field_filter": {
+                "field_name": "pageLocation",
+                "string_filter": {
+                  "value": "^https://(www\\.)?ddirori\\.com/score(/sheet-music/jingle-bells(/(index(\\.html)?)?)?|-jingle-bells\\.html)([?#].*)?$",
+                  "match_type": "FULL_REGEXP",
+                  "case_sensitive": true
+                }
+              }
+            },
+            {
+              "funnel_field_filter": {
+                "field_name": "countryId",
+                "string_filter": {"value": "KR","match_type": "EXACT","case_sensitive": true}
+              }
+            },
+            {
+              "not_expression": {
+                "funnel_field_filter": {
+                  "field_name": "sessionSource",
+                  "string_filter": {"value": "codex_setup","match_type": "EXACT","case_sensitive": true}
+                }
+              }
+            },
+            {
+              "not_expression": {
+                "funnel_field_filter": {
+                  "field_name": "sessionSource",
+                  "string_filter": {"value": "release_check","match_type": "EXACT","case_sensitive": true}
+                }
+              }
+            },
+            {
+              "not_expression": {
+                "funnel_field_filter": {
+                  "field_name": "sessionMedium",
+                  "string_filter": {"value": "qa","match_type": "EXACT","case_sensitive": true}
+                }
+              }
+            },
+            {
+              "not_expression": {
+                "funnel_field_filter": {
+                  "field_name": "sessionMedium",
+                  "string_filter": {"value": "internal_validation","match_type": "EXACT","case_sensitive": true}
+                }
+              }
+            },
+            {
+              "not_expression": {
+                "funnel_field_filter": {
+                  "field_name": "sessionCampaignName",
+                  "string_filter": {"value": "studio_release_validation_","match_type": "BEGINS_WITH","case_sensitive": true}
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "segments": [
+    {
+      "name": "PDF click users",
+      "user_segment": {
+        "user_inclusion_criteria": {
+          "and_condition_groups": [
+            {
+              "condition_scoping": "USER_CRITERIA_WITHIN_SAME_EVENT",
+              "segment_filter_expression": {
+                "and_group": {
+                  "expressions": [
+                    {"segment_event_filter": {"event_name": "score_pdf_download_click"}},
+                    {
+                      "segment_filter": {
+                        "field_name": "pageLocation",
+                        "string_filter": {
+                          "value": "^https://(www\\.)?ddirori\\.com/score(/sheet-music/jingle-bells(/(index(\\.html)?)?)?|-jingle-bells\\.html)([?#].*)?$",
+                          "match_type": "FULL_REGEXP",
+                          "case_sensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "segment_filter": {
+                        "field_name": "countryId",
+                        "string_filter": {"value": "KR","match_type": "EXACT","case_sensitive": true}
+                      }
+                    },
+                    {
+                      "not_expression": {
+                        "segment_filter": {
+                          "field_name": "sessionSource",
+                          "string_filter": {"value": "codex_setup","match_type": "EXACT","case_sensitive": true}
+                        }
+                      }
+                    },
+                    {
+                      "not_expression": {
+                        "segment_filter": {
+                          "field_name": "sessionSource",
+                          "string_filter": {"value": "release_check","match_type": "EXACT","case_sensitive": true}
+                        }
+                      }
+                    },
+                    {
+                      "not_expression": {
+                        "segment_filter": {
+                          "field_name": "sessionMedium",
+                          "string_filter": {"value": "qa","match_type": "EXACT","case_sensitive": true}
+                        }
+                      }
+                    },
+                    {
+                      "not_expression": {
+                        "segment_filter": {
+                          "field_name": "sessionMedium",
+                          "string_filter": {"value": "internal_validation","match_type": "EXACT","case_sensitive": true}
+                        }
+                      }
+                    },
+                    {
+                      "not_expression": {
+                        "segment_filter": {
+                          "field_name": "sessionCampaignName",
+                          "string_filter": {"value": "studio_release_validation_","match_type": "BEGINS_WITH","case_sensitive": true}
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "PDF then store in same session",
+      "user_segment": {
+        "user_inclusion_criteria": {
+          "and_sequence_groups": [
+            {
+              "sequence_scoping": "USER_CRITERIA_WITHIN_SAME_SESSION",
+              "user_sequence_steps": [
+                {
+                  "step_scoping": "USER_CRITERIA_WITHIN_SAME_EVENT",
+                  "segment_filter_expression": {
+                    "and_group": {
+                      "expressions": [
+                        {"segment_event_filter": {"event_name": "score_pdf_download_click"}},
+                        {
+                          "segment_filter": {
+                            "field_name": "pageLocation",
+                            "string_filter": {
+                              "value": "^https://(www\\.)?ddirori\\.com/score(/sheet-music/jingle-bells(/(index(\\.html)?)?)?|-jingle-bells\\.html)([?#].*)?$",
+                              "match_type": "FULL_REGEXP",
+                              "case_sensitive": true
+                            }
+                          }
+                        },
+                        {
+                          "segment_filter": {
+                            "field_name": "countryId",
+                            "string_filter": {"value": "KR","match_type": "EXACT","case_sensitive": true}
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionSource",
+                              "string_filter": {"value": "codex_setup","match_type": "EXACT","case_sensitive": true}
+                            }
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionSource",
+                              "string_filter": {"value": "release_check","match_type": "EXACT","case_sensitive": true}
+                            }
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionMedium",
+                              "string_filter": {"value": "qa","match_type": "EXACT","case_sensitive": true}
+                            }
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionMedium",
+                              "string_filter": {"value": "internal_validation","match_type": "EXACT","case_sensitive": true}
+                            }
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionCampaignName",
+                              "string_filter": {"value": "studio_release_validation_","match_type": "BEGINS_WITH","case_sensitive": true}
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "step_scoping": "USER_CRITERIA_WITHIN_SAME_EVENT",
+                  "segment_filter_expression": {
+                    "and_group": {
+                      "expressions": [
+                        {"segment_event_filter": {"event_name": "score_store_click"}},
+                        {
+                          "segment_filter": {
+                            "field_name": "pageLocation",
+                            "string_filter": {
+                              "value": "^https://(www\\.)?ddirori\\.com/score(/sheet-music/jingle-bells(/(index(\\.html)?)?)?|-jingle-bells\\.html)([?#].*)?$",
+                              "match_type": "FULL_REGEXP",
+                              "case_sensitive": true
+                            }
+                          }
+                        },
+                        {
+                          "segment_filter": {
+                            "field_name": "countryId",
+                            "string_filter": {"value": "KR","match_type": "EXACT","case_sensitive": true}
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionSource",
+                              "string_filter": {"value": "codex_setup","match_type": "EXACT","case_sensitive": true}
+                            }
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionSource",
+                              "string_filter": {"value": "release_check","match_type": "EXACT","case_sensitive": true}
+                            }
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionMedium",
+                              "string_filter": {"value": "qa","match_type": "EXACT","case_sensitive": true}
+                            }
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionMedium",
+                              "string_filter": {"value": "internal_validation","match_type": "EXACT","case_sensitive": true}
+                            }
+                          }
+                        },
+                        {
+                          "not_expression": {
+                            "segment_filter": {
+                              "field_name": "sessionCampaignName",
+                              "string_filter": {"value": "studio_release_validation_","match_type": "BEGINS_WITH","case_sensitive": true}
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

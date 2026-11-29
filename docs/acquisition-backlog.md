@@ -371,3 +371,9 @@ curl -sS --max-time 20 --get -o /dev/null -w 'IndexNow HTTP %{http_code}\n' \
 - [운영 징글벨](https://ddirori.com/score/sheet-music/jingle-bells/)에서 PDF 버튼이 화면에 모두 보이는 위치를 기준으로 App Store 버튼 전체가 보이기까지의 추가 스크롤을 측정했다. iPhone 15 WebKit은 599px, iPad Pro 11 WebKit은 433px, 1440px 데스크톱 Chromium은 569px였다. 브라우저 화면 에뮬레이션 기준의 CSS 픽셀이며 실제 사용자의 스크롤은 아직 관찰 전이다.
 - 로컬 브랜치 `experiment/jingle-store-cta-20261129`의 `5a5055d`에서 징글벨의 기존 App Store 버튼 한 개를 PDF 바로 뒤로 옮겼다. 같은 조건에서 추가 스크롤은 iPhone 42px, iPad와 데스크톱 0px였다. PDF 다운로드, 기존 App Store 주소, 이벤트 이름 `score_store_click`, 다른 네 곡과 목록의 HTML 구조, 기존 브라우저 검사 392개를 확인했다. 사용자 반응을 비교하기 위해 운영 배포는 보류했다.
 - 12/2에 GA4에서 징글벨의 PDF 버튼 클릭과 App Store 이동을 같은 경로로 조회한다. PDF 클릭이 확인되고 스토어 이동 신호가 계속 약한 경우, 징글벨의 버튼 위치 한 곳만 바꾸는 실험으로 진행한다.
+
+### 11/29 징글벨 PDF 이후 같은 방문의 App Store 클릭 조회
+
+- [저장한 요청](jingle-pdf-store-ga4-request.json)을 GA4 MCP `run_funnel_report`로 실행한다. 대한민국·운영 호스트·기존 QA 제외 조건에서 징글벨 PDF 버튼을 누른 활성 사용자와, 같은 세션에서 그 뒤 **징글벨 페이지의** App Store 버튼을 누른 활성 사용자를 비교한다. 둘 사이에 다른 이벤트가 있어도 되고, 다른 곡이나 가이드의 스토어 클릭은 이 집계 범위 밖이다. 두 수치는 활성 사용자 수이며 세션 수, 파일 저장 완료, 최초 다운로드와 구분한다. [GA4 사용자 순서 세그먼트](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1alpha/properties/runFunnelReport#usersegmentsequencegroup)
+- 두 구간 모두 필터를 적용해 MCP 실제 응답을 확인했다. 11/29 KST 잠정값은 PDF 버튼 활성 사용자 1명이고, 같은 세션의 후속 스토어 클릭은 행이 없었다. 11/21~27 KST에는 두 그룹 모두 행이 없었다. 빈 행은 그대로 기록하며 전환율은 판단을 보류한다.
+- 12/2에는 저장한 11/29 요청을 재실행한다. `funnel_table`의 `Jingle Bells PDF click` 단계에서 `PDF click users`와 `PDF then store in same session`의 `activeUsers`를 읽고 [기존 곡별 이벤트 조회](sheet-music-ga4-request.json)의 PDF·스토어 클릭 건수와 대조한다. 버튼 위치 후보는 성숙한 수치를 본 뒤 판단한다.
