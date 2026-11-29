@@ -186,7 +186,7 @@ try {
       await select(page, 'windows');
       assert.deepEqual(await events(page), []);
       release('/analytics.js');
-      await page.waitForFunction(() => !window.takeEarlyStudioDownloadClicks);
+      await page.waitForFunction(() => !window.takeEarlyDownloadClicks);
       await activateInstaller(page, primaryLink(page), 'windows', true);
       assert.deepEqual(await events(page), []);
       release('/analytics-config.json');
@@ -206,6 +206,30 @@ try {
         assert.deepEqual(requests, ['windows']);
       });
   }
+
+  await exercise('Score PDF tap is counted once before and after analytics loads', { device: mobile, hold: ['/analytics.js'] },
+    async ({ page, release }) => {
+      const path = '/score/sheet-music/gohyangui-bom/';
+      await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
+      const pdf = page.getByRole('link', { name: '무료 PDF 받기' });
+      const pdfEvents = () => page.evaluate(() => (window.dataLayer ?? [])
+        .filter(row => row[0] === 'event' && row[1] === 'score_pdf_download_click')
+        .map(([, , params]) => [params.file_name, params.content_slug, params.link_url]));
+
+      for (const expectedCount of [1, 2]) {
+        const [download] = await Promise.all([page.waitForEvent('download'), pdf.tap()]);
+        assert.equal(download.suggestedFilename(), 'gohyangui-bom.pdf');
+        assert.equal(await download.failure(), null);
+        assert.equal(new URL(page.url()).pathname, path);
+        if (expectedCount === 1) {
+          assert.deepEqual(await pdfEvents(), []);
+          release('/analytics.js');
+          await configured(page);
+        }
+        const payload = ['gohyangui-bom.pdf', 'gohyangui-bom', origin + '/assets/gohyangui-bom.pdf'];
+        assert.deepEqual(await pdfEvents(), Array.from({length: expectedCount}, () => payload));
+      }
+    });
 
   await exercise('QA exclusion discards early events without loading Google', { device: mobile, hold: ['/analytics.js'] },
     async ({ page, release, googleTags }) => {

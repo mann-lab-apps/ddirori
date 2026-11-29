@@ -158,7 +158,7 @@ const trackLink = ({ dataset, href, textContent }) => {
 }
 
 export const bindTrackedLinks = () => {
-  const earlyDownloads = window.takeEarlyStudioDownloadClicks?.() ?? []
+  const earlyDownloads = window.takeEarlyDownloadClicks?.() ?? []
   const trackLinkClick = (event) => {
     if (!(event.target instanceof Element)) {
       return
@@ -172,8 +172,7 @@ export const bindTrackedLinks = () => {
 
     if (event.type === 'auxclick' && (
       event.button !== 1 ||
-      !link.closest('[data-download-panel]') ||
-      !['download_primary', 'download_platform'].includes(link.dataset.trackEvent)
+      !link.closest('[data-track-early-download]')
     )) return
 
     trackLink(link)
