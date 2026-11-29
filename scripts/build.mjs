@@ -32,7 +32,7 @@ const nestedRoutes={
   ...Object.fromEntries(Object.entries(sheetMusic).map(([name,sheet])=>[name,`score/sheet-music/${sheet.slug}`])),
 };
 // Update only when the guide's main content changes.
-const guideLastModified = '2026-11-27';
+const guideLastModified = '2026-11-29';
 const routePath=name=>nestedRoutes[name]??name;
 const destination=name=>name==='index'?`${base}/`:`${base}/${routePath(name)}/`;
 const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
