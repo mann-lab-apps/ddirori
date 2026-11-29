@@ -8,9 +8,10 @@ let checked=0;
 const index=fs.readFileSync(path.join(dist,'index.html'),'utf8');
 const base=(index.match(/href="([^\"]*)\/score\//)?.[1]??'');
 const sheetPath = 'score/sheet-music/bach-bwv-846/';
+const catalogPath = 'score/sheet-music/';
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',catalogPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -29,6 +30,11 @@ for(const name of checkedPages){
  }
 }
 const score=fs.readFileSync(path.join(dist,'score/index.html'),'utf8');
+const catalog=fs.readFileSync(path.join(dist,catalogPath,'index.html'),'utf8');
+assert(score.includes(`href="${base}/${catalogPath}"`), 'Score links to the free sheet catalog');
+assert(catalog.includes('<title>무료 피아노 악보 PDF | 띠로리</title>'));
+assert(catalog.includes('name="description" content="징글벨, 나비야, 고향의 봄'));
+assert(catalog.includes(`href="${base}/${sheetPath}"`));
 assert.equal((score.match(/data-track-event="score_store_click"/g)||[]).length,3);
 assert.equal((score.match(/href="https:\/\/apps.apple.com\/kr\/app\/id6808164371"/g)||[]).length,3);
 assert(!score.includes('공개 준비 중'));
@@ -48,6 +54,7 @@ for(const [, {slug,width,height}] of sheetMusic){
  const urlPath = `score/sheet-music/${slug}/`;
  const page = fs.readFileSync(path.join(dist,urlPath,'index.html'),'utf8');
  assert(score.includes(`href="${base}/${urlPath}"`), `Score links to ${slug}`);
+ assert(catalog.includes(`href="${base}/${urlPath}"`), `The catalog links to ${slug}`);
  assert(page.includes(`<link rel="canonical" href="https://ddirori.com/${urlPath}">`));
  assert(page.includes(`href="${base}/${guidePath}#import-pdf"`));
  assert(page.includes(`href="${base}/assets/${slug}.pdf" download data-track-early-download`));
@@ -114,6 +121,8 @@ const sharing=studio.match(/<section id="sharing"[\s\S]*?<\/section>/)?.[0]??'';
 assert(sharing.includes('href="https://in-c.mannlab.app/studio/part-pdf.html"'),
   'Studio sharing section links directly to the part PDF guide');
 const sitemap=fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8');
+assert(sitemap.includes(`<loc>https://ddirori.com/${catalogPath}</loc>`));
+assert(!sitemap.includes('/score-catalog.html'));
 assert(sitemap.includes('<loc>https://ddirori.com/studio/</loc>'));
 assert(sitemap.includes(`<loc>https://ddirori.com/${guidePath}</loc>`));
 assert(!sitemap.includes('/score-ipad-pdf.html'));

@@ -9,10 +9,11 @@ const out=path.resolve(process.env.DDIRORI_LANDING_EVIDENCE??'out/ddirori-landin
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.DDIRORI_BROWSER?{executablePath:process.env.DDIRORI_BROWSER}:{})});
 const scoreGuidePath='score/guides/ipad-pdf/';
+const catalogPath='score/sheet-music/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-catalog','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -26,7 +27,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-catalog':catalogPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -38,7 +39,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-catalog','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const menu=page.locator('.mobile-toggle');await menu.click();
@@ -110,6 +111,13 @@ try{
  await page.getByRole('link',{name:'악보에서 쓰는 연습 도구 보기'}).click();
  await page.waitForURL(new URL('score/#practice-tools',base).href);
  check('Guide leads back to the Score practice tools',await page.locator('#practice-tools').isVisible());
+ await page.getByRole('link',{name:'무료 피아노 악보 모아보기'}).click();
+ await page.waitForURL(new URL(catalogPath,base).href);
+ check('Free sheet catalog has all published scores',await page.locator('.score-catalog-list a').count()===Object.keys(sheetMusic).length+1);
+ await page.getByRole('link',{name:/^징글벨/}).focus();
+ await page.keyboard.press('Enter');
+ await page.waitForURL(new URL(catalogPath+'jingle-bells/',base).href);
+ check('Catalog opens Jingle Bells by keyboard without tracking parameters',new URL(page.url()).search==='');
  const guide=page.getByRole('link',{name:'MusicXML 예제',exact:true});
  await page.goto(new URL('studio/',base).href);
  await guide.click();

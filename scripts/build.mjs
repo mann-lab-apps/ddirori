@@ -23,11 +23,12 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-catalog','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
   'score-ipad-pdf':'score/guides/ipad-pdf',
+  'score-catalog':'score/sheet-music',
   'score-bach-prelude':'score/sheet-music/bach-bwv-846',
   ...Object.fromEntries(Object.entries(sheetMusic).map(([name,sheet])=>[name,`score/sheet-music/${sheet.slug}`])),
 };
@@ -49,6 +50,14 @@ function rewrite(html,name){
     .filter(([route])=>route!==name)
     .map(([route,sheet])=>`<a class="text-link" href="./${route}.html">${escapeHtml(sheet.title)} 쉬운 피아노 악보 <span aria-hidden="true">→</span></a>`)
     .join('\n      '));
+  html=html.replace('<!-- score catalog links -->',()=>Object.entries(sheetMusic)
+    .map(([route,sheet])=>`<li>
+          <a href="./${route}.html">
+            <strong>${escapeHtml(sheet.title)}</strong>
+            <span>${escapeHtml(sheet.credits)} · ${escapeHtml(sheet.measures)}마디 · ${escapeHtml(sheet.meter)}박자</span>
+          </a>
+        </li>`)
+    .join('\n        '));
   html=html.replace(/(href|src)="\.\/([^\"]+)"/g,(_,attribute,value)=>{
     const page=value.match(/^([a-z-]+)\.html(.*)$/);
     return `${attribute}="${page&&routes.includes(page[1])?destination(page[1])+page[2]:base+'/'+value}"`;

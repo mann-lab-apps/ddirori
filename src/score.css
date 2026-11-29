@@ -52,6 +52,51 @@ figure{margin:0}
   line-height: 1.8;
 }
 
+.score-catalog .score-guide-intro {
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.score-catalog section + section {
+  margin-top: clamp(32px, 5vw, 48px);
+}
+.score-catalog-description {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+.score-catalog-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 54rem;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.score-catalog-list a {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+.score-catalog-list strong {
+  color: var(--action);
+  font-size: 18px;
+}
+.score-catalog-list a:hover strong,
+.score-catalog-list a:focus-visible strong {
+  text-decoration: underline;
+}
+.score-catalog-list span {
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 620px) {
+  .score-catalog-list { grid-template-columns: minmax(0, 1fr); }
+}
+
 .score-sheet-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
