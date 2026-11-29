@@ -51,3 +51,37 @@ figure{margin:0}
   margin-top: 16px;
   line-height: 1.8;
 }
+
+.score-sheet-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  margin-bottom: clamp(30px, 5vw, 66px);
+}
+.score-sheet-hero .score-guide-intro {
+  margin-bottom: 0;
+}
+.score-sheet-hero .actions {
+  margin-top: 24px;
+}
+.score-sheet-preview {
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--surface-muted);
+  border-radius: 20px;
+}
+.score-sheet-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.score-sheet-preview figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  .score-sheet-hero { grid-template-columns: minmax(0, 1fr); }
+}
