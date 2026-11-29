@@ -365,3 +365,9 @@ curl -sS --max-time 20 --get -o /dev/null -w 'IndexNow HTTP %{http_code}\n' \
   --data-urlencode "keyLocation=$score_indexnow_key_url" \
   https://searchadvisor.naver.com/indexnow
 ```
+
+### 11/29 징글벨 PDF에서 App Store까지의 이동 거리
+
+- [운영 징글벨](https://ddirori.com/score/sheet-music/jingle-bells/)에서 PDF 버튼이 화면에 모두 보이는 위치를 기준으로 App Store 버튼 전체가 보이기까지의 추가 스크롤을 측정했다. iPhone 15 WebKit은 599px, iPad Pro 11 WebKit은 433px, 1440px 데스크톱 Chromium은 569px였다. 브라우저 화면 에뮬레이션 기준의 CSS 픽셀이며 실제 사용자의 스크롤은 아직 관찰 전이다.
+- 로컬 브랜치 `experiment/jingle-store-cta-20261129`의 `5a5055d`에서 징글벨의 기존 App Store 버튼 한 개를 PDF 바로 뒤로 옮겼다. 같은 조건에서 추가 스크롤은 iPhone 42px, iPad와 데스크톱 0px였다. PDF 다운로드, 기존 App Store 주소, 이벤트 이름 `score_store_click`, 다른 네 곡과 목록의 HTML 구조, 기존 브라우저 검사 392개를 확인했다. 사용자 반응을 비교하기 위해 운영 배포는 보류했다.
+- 12/2에 GA4에서 징글벨의 PDF 버튼 클릭과 App Store 이동을 같은 경로로 조회한다. PDF 클릭이 확인되고 스토어 이동 신호가 계속 약한 경우, 징글벨의 버튼 위치 한 곳만 바꾸는 실험으로 진행한다.
