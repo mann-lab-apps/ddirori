@@ -123,3 +123,5 @@ Search Console에서 태평양 시간 11/25~27의 확정 데이터에 대한민�
 대표 실험을 [고향의 봄 쉬운 피아노 악보](https://ddirori.com/score/sheet-music/gohyangui-bom/)로 바꾼다. 스코어 소개에서 연결하며, 제목과 작곡가 아래 첫 화면부터 다장조 오른손 선율 16마디 전체와 한글 계이름이 보인다. PDF와 설치 링크는 악보 아래에 둔다. 작곡은 홍난파이며 원곡 선율의 권리 상태는 한국저작권위원회 공유마당에서 확인했다. 한 손 연습용으로 새로 조판했으며 노랫말은 판본에 포함하지 않았다. [원곡 정보](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200030&wrtSn=9021794) · [편집 원본](scores/gohyangui-bom.musicxml)
 
 색인 뒤 첫 7일의 국내 웹 검색 노출·클릭과 이 페이지의 PDF 버튼 및 스토어 클릭을 본다. 곡과 열람 방식이 함께 바뀌므로 바흐와의 차이를 어느 한쪽의 효과로 해석하지 않는다. 스튜디오에서 편집 가능한 MusicXML 원본을 보관하고, 작곡가가 악보를 내보내면 같은 형식의 웹 페이지로 공유하는 흐름은 다음 후보로 둔다. 사용자 반응은 관찰 전이다.
+
+11/29 [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46211664391)가 완료됐다. 운영 페이지와 전체 악보, PDF, 사이트맵을 확인했다. 브라우저 QA 282개 검사와 MusicXML 4.0 스키마 검증을 통과했다. 배포 직후 URL 검사에서는 Google에 아직 알려지지 않은 주소였다.
