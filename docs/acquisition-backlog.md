@@ -291,3 +291,9 @@ Apple 공개 iTunes Search API에 `country=KR`, `media=software`, `entity=softwa
 
 - [징글벨 페이지](https://ddirori.com/score/sheet-music/jingle-bells/)가 대표 이미지(`og:image`)로 공통 로고 대신 실제 스튜디오 악보의 첫 페이지를 제공하도록 바꿨다. 운영·스테이징 검사를 통과했고 16:33 KST GitHub Pages 배포 후 운영 HTML과 이미지가 빌드본과 일치하는 것을 확인했다. 징글벨의 배포 전 HTML과 대조했을 때 대표 이미지 주소 한 곳만 바뀌었다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46238538044) · [Google 대표 이미지 안내](https://developers.google.com/search/docs/appearance/google-images#specify-a-preferred-image-with-metadata)
 - 변경 전 Search Console에서 태평양 시간 11/26~28 확정 데이터에 대한민국과 징글벨 대표 URL을 적용했다. 이미지 검색과 웹 검색의 합계는 각각 노출 0회·클릭 0회였다. 색인 및 배포 후 크롤링이 확인되면 첫 7일의 확정 노출·클릭을 같은 URL과 국가에서 검색 유형별로 본다. 색인 이전 기준값과 바로 비교해 대표 이미지의 효과를 판단하기는 어렵다. 검색 결과의 이미지 표시 여부는 관찰 전이다. [Search Console 검색 유형](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
+
+### 11/29 무료 악보 목록과 다섯 곡의 GA4 조회
+
+- [기존 MCP 조회 요청](sheet-music-ga4-request.json)에 악보 목록과 바흐를 추가해 현재 공개된 페이지 6곳의 대표 경로와 기존 별칭을 포함했다. 대한민국(`countryId=KR`), 운영 호스트, 기존 홈→악보 목록 조회와 동일한 QA 제외 조건을 사용한다. 유입 소스·캠페인별 페이지 조회, PDF 버튼 클릭, App Store 이동에 해당하는 세션 수와 이벤트 수를 읽는다. 같은 세션이 여러 경로와 이벤트에 잡힐 수 있어 행별 세션 수를 합산하지 않는다. [GA4 측정기준과 지표](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema)
+- MCP에서 11/29 KST 당일을 조회한 결과는 악보 목록 조회 1회, 바흐 조회 2회·PDF 버튼 클릭 1회, 징글벨 조회 1회·PDF 버튼 클릭 1회였다. 다섯 행 모두 `(direct) / (none)`으로 분류됐다. 나비야·고요한 밤·고향의 봄의 행과 App Store 이동 행은 아직 없었다. 11/21~27 KST 기본 기간도 반환 행이 없었다. 알려진 QA 조건을 걸렀지만 출처가 없는 세션의 실제 경로는 확인할 수 없다.
+- 12/2에 11/29 KST를 동일 조건으로 다시 조회한다. 당일 값과 빈 행은 집계 대기로 두며, PDF 버튼 클릭은 파일 저장 완료나 앱의 최초 다운로드로 집계하지 않는다. [GA4 데이터 처리 시간](https://support.google.com/analytics/answer/11198161?hl=ko)

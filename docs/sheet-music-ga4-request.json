@@ -33,9 +33,24 @@
         },
         {
           "filter": {
+            "field_name": "countryId",
+            "string_filter": {
+              "match_type": 1,
+              "value": "KR",
+              "case_sensitive": true
+            }
+          }
+        },
+        {
+          "filter": {
             "field_name": "pagePath",
             "in_list_filter": {
               "values": [
+                "/score/sheet-music",
+                "/score/sheet-music/",
+                "/score/sheet-music/index",
+                "/score/sheet-music/index.html",
+                "/score-catalog.html",
                 "/score/sheet-music/jingle-bells",
                 "/score/sheet-music/jingle-bells/",
                 "/score/sheet-music/jingle-bells/index",
@@ -55,7 +70,12 @@
                 "/score/sheet-music/gohyangui-bom/",
                 "/score/sheet-music/gohyangui-bom/index",
                 "/score/sheet-music/gohyangui-bom/index.html",
-                "/score-hometown-spring.html"
+                "/score-hometown-spring.html",
+                "/score/sheet-music/bach-bwv-846",
+                "/score/sheet-music/bach-bwv-846/",
+                "/score/sheet-music/bach-bwv-846/index",
+                "/score/sheet-music/bach-bwv-846/index.html",
+                "/score-bach-prelude.html"
               ],
               "case_sensitive": true
             }
@@ -94,8 +114,21 @@
               "field_name": "sessionSource",
               "in_list_filter": {
                 "values": [
-                  "codex_setup"
+                  "codex_setup",
+                  "release_check"
                 ],
+                "case_sensitive": true
+              }
+            }
+          }
+        },
+        {
+          "not_expression": {
+            "filter": {
+              "field_name": "sessionCampaignName",
+              "string_filter": {
+                "match_type": 2,
+                "value": "studio_release_validation_",
                 "case_sensitive": true
               }
             }
