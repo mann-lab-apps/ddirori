@@ -338,3 +338,10 @@ codex mcp add ddirori-search-console \
 - 홈 첫 화면에서 ‘PDF 악보 앱 살펴보기’를 누르면 `score_home_intro_click`, ‘무료 피아노 악보 모아보기’를 누르면 `score_home_catalog_click`을 보낸다. 기존 GA4 링크 측정을 사용하며 화면 문구·배치, 목적지 `/score/`·`/score/sheet-music/`, 내부 링크의 UTM 없는 이동은 그대로다. 이벤트명으로 바로 구분하므로 추가 맞춤 측정기준은 필요하지 않다. [GA4 맞춤 이벤트](https://developers.google.com/analytics/devguides/collection/ga4/events)
 - 운영·스테이징 빌드와 브라우저 검사 392개를 통과했다. 17:34 KST에 GitHub Pages 배포 성공을 확인했다. 운영 모바일·데스크톱에서 클릭별 올바른 목적지와 기본 GA 수집 요청을 한 건씩 확인했다. 해당 전송은 테스트 브라우저에서 차단했고, `?qa=1`을 사용한 이동에서는 GA 요청이 없었다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46243240301)
 - [기존 홈→목록 GA4 요청](home-sheet-catalog-ga4-request.json)의 운영 호스트·대한민국·QA 제외 조건을 재사용한다. 페이지 경로를 `/`·`/index.html`, 이벤트를 위 두 이름으로 한정하고 `eventName`별 `eventCount`와 `sessions`를 읽는다. 11/29 배포 전 이 조건을 MCP로 검증했으며 반환 행은 없었다. 12/2에는 배포일의 새 이벤트를 확인한다. 기존 홈 이동 비교는 원래의 페이지 조회·referrer 기준으로 계속 읽으며 App Store 클릭과 다운로드는 별도 지표다.
+
+### 11/29 네이버에서 악보 목록과 징글벨 발견 여부 확인
+
+- 네이버 공개 검색의 `site:ddirori.com`과 ‘띠로리 스코어’에서 홈·스코어 소개 등 띠로리 링크를 확인했다. 악보 목록과 징글벨 주소를 각각 `site:`로 검색하자 검색 결과 없음이 표시됐고 ‘징글벨 쉬운 피아노 악보’에서도 띠로리 링크를 찾지 못했다. 검색 테스트에서 확인한 결과이며 실제 색인 상태는 웹마스터도구 조회가 필요하다. [네이버 검색 미노출 안내](https://searchadvisor.naver.com/guide/faq-serpmissing)
+- 운영 홈·스코어 소개·악보 목록·징글벨에 Yeti 사용자 에이전트로 요청했을 때 모두 HTTP 200과 각자의 대표 URL, `index,follow`를 반환했다. `X-Robots-Tag` 차단이 없었고 운영 robots.txt에서 Yeti 접근을 허용한다. 네 주소 모두 사이트맵에 있으며 홈에서 네이버 소유확인 태그를 확인했다. 이 검사는 운영 응답 기준이며 네이버의 실제 크롤링 이력은 아니다. [네이버 검색로봇 안내](https://searchadvisor.naver.com/guide/seo-basic-firewall) · [운영 사이트맵](https://ddirori.com/sitemap.xml)
+- GA4 MCP에서 운영 호스트·대한민국·기존 QA 제외 조건, 소스가 `naver` 또는 `naver.com` 계열, 매체가 `organic`인 세션을 조회했다. 11/12~26 KST와 아직 집계 중인 11/29 KST에 모두 반환 행이 없었다. 이는 GA에서 식별한 네이버 자연 검색 방문의 조회 결과다.
+- **다음 조치는 네이버 서치어드바이저에서 `https://ddirori.com/sitemap.xml`의 제출·처리 상태를 확인하는 것이다.** 공식 웹마스터도구가 네이버 로그인으로 연결돼 현재 세션에서는 처리 상태가 미확인이다. 공개 점검에서 수정할 크롤링 차단은 확인되지 않았다. [네이버 사이트맵 제출 안내](https://searchadvisor.naver.com/guide/request-feed)
