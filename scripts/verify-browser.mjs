@@ -9,7 +9,8 @@ const out=path.resolve(process.env.DDIRORI_LANDING_EVIDENCE??'out/ddirori-landin
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.DDIRORI_BROWSER?{executablePath:process.env.DDIRORI_BROWSER}:{})});
 const scoreGuidePath='score/guides/ipad-pdf/';
-const pages=['index','studio','score','score-ipad-pdf','play','support','privacy'];
+const sheetPath='score/sheet-music/bach-bwv-846/';
+const pages=['index','studio','score','score-ipad-pdf','score-bach-prelude','play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -22,7 +23,8 @@ try{
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))result.errors.push(`${r.status()} ${r.url()}`);});
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
-  await page.goto(new URL(name==='score-ipad-pdf'?scoreGuidePath:name+'.html',base).href);
+  const route = {'score-ipad-pdf':scoreGuidePath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+  await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
   const id=`${name}-${width}`;
@@ -33,7 +35,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&['index','studio','score','score-ipad-pdf','play'].includes(name))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&['index','studio','score','score-ipad-pdf','score-bach-prelude','play'].includes(name))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const menu=page.locator('.mobile-toggle');await menu.click();
@@ -134,6 +136,14 @@ try{
  await noJs.getByRole('link',{name:'아이패드에서 PDF 악보를 열고 필기하는 방법'}).click();
  await noJs.waitForURL(new URL(scoreGuidePath,base).href);
  check('Guide directions and install link work without JavaScript',await noJs.locator('#import-pdf').isVisible()&&await noJs.locator('#annotate-pdf').isVisible()&&await noJs.locator('[data-track-location="guide"]').isVisible());
+ await noJs.goto(new URL('score/',base).href);
+ await noJs.getByRole('link',{name:'바흐 전주곡 무료 PDF 악보'}).click();
+ await noJs.waitForURL(new URL(sheetPath,base).href);
+ const pdfLink = noJs.getByRole('link',{name:'무료 PDF 받기'});
+ const [pdfDownload] = await Promise.all([noJs.waitForEvent('download'),pdfLink.click()]);
+ check('Bach prelude downloads without JavaScript',pdfDownload.suggestedFilename()==='bach-bwv-846-prelude.pdf' && (await pdfDownload.failure())===null);
+ await noJs.getByRole('link',{name:'아이패드에서 PDF 가져오는 법'}).click();
+ await noJs.waitForURL(new URL(scoreGuidePath+'#import-pdf',base).href);
  // Exercise the real production-host gate without sending any QA hits to Google.
  const measured=await browser.newPage();
  await measured.route('https://ddirori.com/**',async route=>{
@@ -160,6 +170,22 @@ try{
  check('Guide uses the existing Score store click with its own location',await measured.evaluate(()=>{
    const events=window.dataLayer.filter(args=>args[0]==='event'&&args[1]==='score_store_click');
    return events.length===1&&events[0][2].location==='guide'&&events[0][2].content_type==='score'&&events[0][2].link_url==='https://apps.apple.com/kr/app/id6808164371';
+ }));
+ await measured.goto(new URL(sheetPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('a[data-track-event]')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:'무료 PDF 받기'}).click();
+ await measured.locator('[data-track-location="sheet_practice"]').click();
+ check('Bach prelude tracks the PDF and app actions separately',await measured.evaluate(()=>{
+   const events = window.dataLayer.filter(args=>args[0]==='event');
+   return events.length===2 &&
+     events[0][1]==='score_pdf_download_click' &&
+     events[0][2].link_url.endsWith('/bach-bwv-846-prelude.pdf') &&
+     events[1][1]==='score_store_click' &&
+     events[1][2].link_url==='https://apps.apple.com/kr/app/id6808164371' &&
+     events.every(args=>args[2].content_slug==='bach-bwv-846');
  }));
  await measured.goto('https://ddirori.com/?utm_source=qa&utm_medium=test&utm_campaign=studio_discovery');
  await measured.locator('.hero-home-actions a[href$="/studio/#download"]').click();
