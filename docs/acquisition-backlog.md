@@ -377,3 +377,9 @@ curl -sS --max-time 20 --get -o /dev/null -w 'IndexNow HTTP %{http_code}\n' \
 - [저장한 요청](jingle-pdf-store-ga4-request.json)을 GA4 MCP `run_funnel_report`로 실행한다. 대한민국·운영 호스트·기존 QA 제외 조건에서 징글벨 PDF 버튼을 누른 활성 사용자와, 같은 세션에서 그 뒤 **징글벨 페이지의** App Store 버튼을 누른 활성 사용자를 비교한다. 둘 사이에 다른 이벤트가 있어도 되고, 다른 곡이나 가이드의 스토어 클릭은 이 집계 범위 밖이다. 두 수치는 활성 사용자 수이며 세션 수, 파일 저장 완료, 최초 다운로드와 구분한다. [GA4 사용자 순서 세그먼트](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1alpha/properties/runFunnelReport#usersegmentsequencegroup)
 - 두 구간 모두 필터를 적용해 MCP 실제 응답을 확인했다. 11/29 KST 잠정값은 PDF 버튼 활성 사용자 1명이고, 같은 세션의 후속 스토어 클릭은 행이 없었다. 11/21~27 KST에는 두 그룹 모두 행이 없었다. 빈 행은 그대로 기록하며 전환율은 판단을 보류한다.
 - 12/2에는 저장한 11/29 요청을 재실행한다. `funnel_table`의 `Jingle Bells PDF click` 단계에서 `PDF click users`와 `PDF then store in same session`의 `activeUsers`를 읽고 [기존 곡별 이벤트 조회](sheet-music-ga4-request.json)의 PDF·스토어 클릭 건수와 대조한다. 버튼 위치 후보는 성숙한 수치를 본 뒤 판단한다.
+
+### 11/29 징글벨 미리보기에서 웹 뷰어로 바뀔 때의 PDF 버튼 위치
+
+- [운영 징글벨](https://ddirori.com/score/sheet-music/jingle-bells/)에서 스튜디오 뷰어 스크립트 요청을 지연시켰다. 첫 페이지 이미지가 표시됐고 뷰어를 기다리기 전에도 PDF 다운로드가 됐다. 뷰어로 전환되면서 PDF 버튼의 문서 기준 세로 위치는 iPhone 15 화면에서 26px 아래로, iPad Pro 11 화면에서 약 279px 위로, 1440px 데스크톱 화면에서 약 567px 위로 이동했다. Chromium 브라우저 화면 에뮬레이션 결과다.
+- 로컬 브랜치 `fix/score-viewer-layout-shift-20261129`의 `9414660`에서 첫 페이지 이미지와 뷰어에 같은 높이를 적용했다. 이미지는 비율을 유지하며 넓은 화면에서는 지정 높이에 맞춰 축소된다. 재검사한 세 화면의 버튼 이동은 0px였고 스크립트 지연 중 미리보기와 PDF 다운로드가 작동했다. iPhone·iPad WebKit에서도 전환 전후 위치가 일치했다. 운영·스테이징 빌드와 기존 브라우저 검사 392개를 통과했다.
+- 후보는 별도 작업본에 보관했다. 12/2의 기존 유입 관찰 뒤 이 CSS 변경의 운영 반영을 판단하고, 반영 시점을 기록한다.
