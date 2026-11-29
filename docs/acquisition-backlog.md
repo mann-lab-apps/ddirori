@@ -151,3 +151,5 @@ PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 �
 같은 세 곡이 두 조회에서 상위권이었다. 캐럴 2곡과 동요 1곡을 다장조 오른손 선율로 조판했다. 곡마다 한글 계이름 전체 악보, PDF, 한글 연습 팁, 기존 iPad 가이드와 스토어 링크를 둔다. 캐럴 두 곡은 CC0로 공개된 선율 판본을 참고했고, 나비야는 한국에서 알려진 독일 전래 선율을 쓰고 한국어 가사는 싣지 않았다. [징글벨 판본](https://www.kinder-wollen-singen.de/lieder/jingle-bells/) · [고요한 밤 판본](https://www.kinder-wollen-singen.de/lieder/stille-nacht-heilige-nacht/) · [나비야 선율](https://www.liederprojekt.org/lied30300-Haenschen_klein_ging_allein.html)
 
 스코어 소개와 각 곡에서 서로 이동할 수 있다. 색인된 시점부터 첫 7일의 곡별 검색 노출·클릭과 PDF·스토어 클릭을 본다. [악보 페이지 GA4 MCP 요청](sheet-music-ga4-request.json)에서 `pagePath`, 세션 유입, 이벤트를 확인한다. PDF 클릭은 기존 `score_pdf_download_click` 하나로 보고, 최초 앱 다운로드는 App Store Connect에서 본다. 사용자 반응은 관찰 전이다.
+
+11/29 [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46213336919)가 성공했다. 운영 주소 세 곳의 악보 이미지, PDF와 사이트맵 항목을 확인했다. 브라우저 48개 화면 조합과 360개 검사, 편집용 MusicXML 4.0 검증을 통과했다. 배포 직후 URL 검사에서는 Google이 아직 세 주소 모두 발견하지 않은 상태였다.
