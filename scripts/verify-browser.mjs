@@ -188,6 +188,20 @@ try{
    await route.fulfill({response});
  });
  await measured.route('https://www.googletagmanager.com/**',route=>route.fulfill({contentType:'application/javascript',body:'/* QA stub: no analytics sent */'}));
+ await measured.goto('https://ddirori.com/');
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('.hero-score-action a')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:'PDF 악보 앱 살펴보기'}).click();
+ await measured.getByRole('link',{name:'무료 피아노 악보 모아보기'}).click();
+ check('each home Score link records one event for its own destination',await measured.evaluate(()=>{
+   const events=window.dataLayer.filter(([command,name])=>command==='event'&&name.startsWith('score_home_'));
+   return events.length===2 &&
+     events[0][1]==='score_home_intro_click' && events[0][2].link_url==='https://ddirori.com/score/' &&
+     events[1][1]==='score_home_catalog_click' && events[1][2].link_url==='https://ddirori.com/score/sheet-music/' &&
+     events.every(([, , params])=>params.location==='hero'&&params.content_type==='score');
+ }));
  await measured.goto('https://ddirori.com/score.html?utm_source=qa&utm_medium=test&utm_campaign=score_acquisition');
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  check('Score uses its independently configured GA4 property once',await measured.evaluate(id=>window.dataLayer.filter(args=>args[0]==='config'&&args[1]===id).length===1,expectedMeasurementId));
