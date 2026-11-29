@@ -187,3 +187,7 @@ PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 �
 [징글벨 악보 보기](https://ddirori.com/score/sheet-music/jingle-bells/?utm_source=daangn_cafe&utm_medium=referral&utm_campaign=jingle_bells_sheet_trial)
 
 공유 링크의 도착 주소, PDF 버튼과 측정값을 확인했다. 게시 후 72시간 기준 [GA4 MCP 요청](sheet-music-ga4-request.json)에 `sessionCampaignName = jingle_bells_sheet_trial`, `sessionSourceMedium = daangn_cafe / referral` 조건을 적용한다. 게시 전 이 조건의 GA4 조회는 행이 없었다. 문의와 글은 초안 상태다.
+
+**운영자 연락 경로 확인 · 11/29**
+
+카페 이용 안내 작성자 `PianistJ`가 운영자 문의를 쪽지로 받는다고 안내한다. [해당 공지](https://cafe.daangn.com/pianosalang/posts/%ED%95%84%EB%8F%85-%EC%B9%B4%ED%8E%98-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%EC%9D%B4%EC%9A%A9-%EC%95%88%EB%82%B4-Pm09b33A)는 공개 웹에서 열렸고, 비로그인 화면의 작성자 이름에 프로필·쪽지 조작 요소가 없었다. 이 세션에는 인증된 당근 계정 연결이 없다. 당근 앱에서 개인 계정으로 카페 공지를 열어 운영자 쪽지에서 위 문의 초안과 검토용 주소를 사용한다. 당근비즈니스 업무용 계정은 일반 카페 기능이 조회로 제한된다. 문의 발송과 게시 상태는 초안이다. [당근 계정별 이용 조건](https://business.daangn.com/notice/detail/405)
