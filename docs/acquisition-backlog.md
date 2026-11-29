@@ -153,3 +153,21 @@ PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 �
 스코어 소개와 각 곡에서 서로 이동할 수 있다. 색인된 시점부터 첫 7일의 곡별 검색 노출·클릭과 PDF·스토어 클릭을 본다. [악보 페이지 GA4 MCP 요청](sheet-music-ga4-request.json)에서 `pagePath`, 세션 유입, 이벤트를 확인한다. PDF 클릭은 기존 `score_pdf_download_click` 하나로 보고, 최초 앱 다운로드는 App Store Connect에서 본다. 사용자 반응은 관찰 전이다.
 
 11/29 [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46213336919)가 성공했다. 운영 주소 세 곳의 악보 이미지, PDF와 사이트맵 항목을 확인했다. 브라우저 48개 화면 조합과 360개 검사, 편집용 MusicXML 4.0 검증을 통과했다. 배포 직후 URL 검사에서는 Google이 아직 세 주소 모두 발견하지 않은 상태였다.
+
+### 11/29 새 악보 초기 조회와 징글벨 공유 실험
+
+한국 시간 11/29 오전 10시 57분에 세 주소를 다시 조회했다. URL 검사 API는 징글벨·나비야·고요한 밤 거룩한 밤 모두 Google에 알려지지 않은 주소로 반환했고 마지막 크롤링과 Google 대표 주소는 없었다. 국내·웹 검색·곡 URL 일치 조건의 확정 데이터 요청(11/28 태평양 시간)은 세 곡 모두 실적 행이 없었다. GA4 MCP에서 11/29 한국 시간의 새 악보 경로와 방문·PDF 버튼·스토어 클릭 이벤트를 조회한 결과도 행이 없었다. 초기 상태이며 실제 건수가 0이라는 판단은 보류한다.
+
+**다음 실험은 〈징글벨〉 한 곡을 무료 자료 게시가 허용되는 국내 피아노 취미 네이버 카페 한 곳에 공유하는 것이다.** 다섯 후보 중 최근 검색지수가 가장 높았고 연말 연습에 맞는 소재다. [공유용 링크](https://ddirori.com/score/sheet-music/jingle-bells/?utm_source=naver_cafe&utm_medium=referral&utm_campaign=jingle_bells_sheet_trial)가 운영 페이지와 PDF 버튼을 정상적으로 여는 것을 확인했다. 게시 상태는 초안이다.
+
+**게시 제목**
+
+징글벨 쉬운 피아노 악보 · 한글 계이름과 무료 PDF
+
+**게시 본문**
+
+띠로리에서 징글벨을 한 손으로 연습할 수 있게 다장조 악보를 정리했습니다. 링크를 열면 한글 계이름과 악보 전체가 바로 보여요. 익숙한 멜로디부터 치고 싶다면 17마디 후렴의 ‘미·미·미’부터 시작해 보세요. 인쇄해서 보고 싶으면 페이지 아래에서 무료 PDF를 받을 수 있어요.
+
+[징글벨 악보 보기](https://ddirori.com/score/sheet-music/jingle-bells/?utm_source=naver_cafe&utm_medium=referral&utm_campaign=jingle_bells_sheet_trial)
+
+게시 시각을 기록하고 72시간이 지난 뒤 [GA4 MCP 요청](sheet-music-ga4-request.json)에 `sessionCampaignName = jingle_bells_sheet_trial` 조건을 추가해 방문·PDF 클릭·스토어 이동 세션을 읽는다. 방문 행이 없으면 공유 위치를 점검하고, 방문이 생기는데 PDF 클릭이 없으면 게시 문구와 첫 화면이 같은 내용을 약속하는지 확인한다.
