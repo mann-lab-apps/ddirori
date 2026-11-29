@@ -253,3 +253,9 @@ PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 �
 - [홈페이지](https://ddirori.com/) 첫 화면의 스코어 앱 소개 아래에 ‘무료 피아노 악보 모아보기’를 추가했다. 앱 설명을 먼저 열지 않고도 홈에서 [악보 목록](https://ddirori.com/score/sheet-music/)과 곡으로 이동할 수 있다. 새 링크는 기존 페이지 조회로 관찰한다. 11/29 16:02 KST에 운영 배포가 완료됐다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46236144358)
 - 로컬 브라우저 검사 391개를 통과했다. 운영 사이트의 모바일·데스크톱에서 홈 → 목록 → 징글벨로 이동해 PDF 버튼을 확인했다. 홈 메타데이터와 GA 설정을 배포 전과 대조했고, 기존 스코어 소개와 Studio 다운로드 주소도 확인했다.
 - 이후 GA4에서 홈페이지를 거쳐 목록에 도달한 경로가 관찰되는지 확인한다. 웹 검색은 Search Console에서 목록과 징글벨의 정확한 URL로 색인을 확인하고, 색인 후 확정된 7일의 대한민국 검색 노출·클릭을 읽는다. 사용자 반응은 관찰 전이다.
+
+### 11/29 홈에서 악보 목록으로 이동한 GA4 조회 기준
+
+- 운영 사이트의 모바일·데스크톱 QA에서 홈 링크를 누르자 목록의 브라우저 referrer가 `https://ddirori.com/`으로 확인됐다. 내부 링크는 UTM 없이 열렸고 두 QA 이동에서 GA 요청은 0건이었다.
+- [재사용할 GA4 조회 요청](home-sheet-catalog-ga4-request.json)은 대한민국, 운영 호스트 및 기존 QA 제외 조건으로 `page_view`의 분·페이지 경로·referrer를 읽는다. 악보 목록 경로들의 `eventCount`가 전체 조회이며, 그중 `pageReferrer`가 ddirori.com 또는 www.ddirori.com의 홈 경로인 조회를 합산한다. 홈 경로는 `/`와 `/index.html`이며 쿼리 문자열은 허용한다. 집계 단위는 목록 조회 건수다. [GA4 측정기준](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema)
+- GA4 보고서의 시간대는 `Asia/Seoul`이다. 목록이 운영에 올라간 뒤의 11:44~16:01 KST에는 현재 집계에서 목록 조회 1회가 있었고, 그 행의 referrer는 비어 있었다. 16:03 이후에는 아직 목록 조회 행이 없어서 배포 후 수치는 집계 대기로 둔다. 12/2에 같은 요청으로 11:44~16:01과 16:03~20:20의 258분씩을 비교한다. 두 구간의 목록 전체 조회와 홈을 referrer로 받은 조회를 함께 읽는다.
