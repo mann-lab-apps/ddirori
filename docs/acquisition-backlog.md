@@ -105,3 +105,7 @@ GA4 MCP에서 한국 시간 11/26~28의 운영 호스트를 대상으로 기존 
 API 활성화 뒤 세 요청을 다시 실행한다. 검색 실적은 Search Console의 태평양 시간 기준으로 가이드 최초 공개일인 11/25부터, 대한민국·웹 검색·가이드 URL 정확히 일치 조건으로 조회한다. `common`을 `totals` 또는 `queries`와 합쳐 각각 요청하고, 재조회 시 집계가 반영된 종료일로 조정한다. 노출·클릭 합계는 검색어별 행을 더해 계산하지 않는다. URL 검사 API는 Google이 저장한 상태를 읽는다. 실시간 URL 검사와 색인 요청은 Search Console 화면에서 진행한다. [검색 실적 API](https://developers.google.com/webmaster-tools/v1/searchanalytics/query) · [URL 검사 API](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect)
 
 2026-11-29 API 활성화 후 같은 계정으로 재조회했다. 속성 목록은 HTTP 200을 반환했지만 `ddirori.com` 속성이 없었다. URL 검사와 국내 웹 검색 실적은 속성 접근 권한 부족으로 HTTP 403을 반환했다. 도메인 속성 소유자가 서비스 계정을 제한된 사용자로 추가하면 기존 읽기 전용 요청을 재실행한다. 색인 상태와 실적 수치는 미확인이다.
+
+2026-11-29 제한된 사용자 추가 후 URL 검사와 검색 실적 조회가 모두 HTTP 200으로 성공했다. 가이드는 **제출 및 색인 완료** 상태다. 마지막 크롤링은 한국 시간 11/28 14:10이며, Google이 선택한 대표 URL은 `https://ddirori.com/score/guides/ipad-pdf/`이다.
+
+Search Console에서 태평양 시간 11/25~27의 확정 데이터에 대한민국·웹 검색·가이드 URL 일치 조건을 적용했다. 합계 행은 **노출 0회·클릭 0회**를 반환했고 검색어별 행은 없었다. 마지막 크롤링이 조회 기간 끝 무렵이므로 가이드를 유지하고, 태평양 시간 11/28~12/4의 확정 데이터가 반영되면 같은 조건으로 한 번 더 본다. 다음 유입 실험 후보는 Velog 제작기 한 편이다.
