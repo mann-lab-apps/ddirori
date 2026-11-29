@@ -1,0 +1,62 @@
+{
+  "score-jingle-bells": {
+    "slug": "jingle-bells",
+    "title": "징글벨",
+    "credits": "작곡 제임스 로드 피어폰트",
+    "meter": "2/4",
+    "description": "크리스마스 캐럴 징글벨을 다장조 한 손 피아노로 연주해 보세요. 절과 후렴 전체, 한글 계이름, 무료 PDF를 제공합니다.",
+    "measures": 32,
+    "legend": "계이름 뒤의 ↓는 한 옥타브 낮은 음을 뜻해요. 17마디부터 익숙한 후렴이 시작됩니다.",
+    "practiceTitle": "17마디 후렴부터 연습해 보세요",
+    "practice": "미·미·미를 칠 때 앞의 두 음은 짧게, 세 번째 음은 그 두 배 길이로 쳐 보세요. 17~20마디가 익숙해지면 같은 리듬을 25마디에서도 찾아보세요.",
+    "sourceName": "Kinder wollen singen · 공개 선율 판본",
+    "sourceUrl": "https://www.kinder-wollen-singen.de/lieder/jingle-bells/",
+    "width": 1614,
+    "height": 1698
+  },
+  "score-nabiya": {
+    "slug": "nabiya",
+    "title": "나비야",
+    "credits": "독일 전래 선율",
+    "meter": "2/4",
+    "description": "동요 나비야를 다장조 한 손 피아노로 연주해 보세요. 도부터 솔까지 다섯 음으로 된 전체 악보와 한글 계이름, 무료 PDF를 제공합니다.",
+    "measures": 16,
+    "legend": "도·레·미·파·솔 다섯 음으로 연주할 수 있어요.",
+    "practiceTitle": "도부터 솔까지 손가락 다섯 개 놓기",
+    "practice": "오른손 엄지를 도에, 새끼손가락을 솔에 올려 두세요. 첫 마디의 솔·미·미를 5번·3번·3번 손가락으로 쳐 보고, 마지막 미를 한 박 동안 유지해 보세요.",
+    "sourceName": "Liederprojekt · 전래 선율 자료",
+    "sourceUrl": "https://www.liederprojekt.org/lied30300-Haenschen_klein_ging_allein.html",
+    "width": 1614,
+    "height": 781
+  },
+  "score-silent-night": {
+    "slug": "silent-night",
+    "title": "고요한 밤 거룩한 밤",
+    "credits": "작곡 프란츠 크사버 그루버",
+    "meter": "6/8",
+    "description": "캐럴 고요한 밤 거룩한 밤을 다장조 한 손 피아노로 연주해 보세요. 6/8박자 전체 악보와 한글 계이름, 무료 PDF를 제공합니다.",
+    "measures": 12,
+    "legend": "계이름 뒤의 ′는 한 옥타브 높은 음을 뜻해요.",
+    "practiceTitle": "한 마디를 두 덩어리로 느껴 보세요",
+    "practice": "8분음표 여섯 개를 셋씩 묶어 크게 두 박으로 세어 보세요. 첫 마디에서는 솔·라·솔을 첫 묶음에 넣고, 미를 두 번째 묶음 내내 유지해 보세요.",
+    "sourceName": "Kinder wollen singen · 공개 선율 판본",
+    "sourceUrl": "https://www.kinder-wollen-singen.de/lieder/stille-nacht-heilige-nacht/",
+    "width": 1614,
+    "height": 576
+  },
+  "score-hometown-spring": {
+    "slug": "gohyangui-bom",
+    "title": "고향의 봄",
+    "credits": "작곡 홍난파",
+    "meter": "4/4",
+    "description": "홍난파의 동요 고향의 봄을 다장조 한 손 피아노 악보로 읽어 보세요. 한글 계이름이 들어간 악보 전체를 바로 볼 수 있고 무료 PDF로 받을 수 있어요.",
+    "measures": 16,
+    "width": 1614,
+    "height": 786,
+    "legend": "계이름 뒤의 ′는 한 옥타브 높은 음을 뜻해요. 악보는 한 손으로 연습하기 쉽게 정리한 선율판입니다.",
+    "practiceTitle": "한 마디에 네 박씩 세어 보세요",
+    "practice": "마디 끝에 나오는 점2분음표는 세 박 동안 누르고, 4분쉼표에서는 한 박 쉬세요. 첫 네 마디가 익숙해지면 다음 줄도 같은 속도로 이어서 쳐 보세요.",
+    "sourceName": "한국저작권위원회 공유마당",
+    "sourceUrl": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200030&wrtSn=9021794"
+  }
+}

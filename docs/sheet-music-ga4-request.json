@@ -1,0 +1,108 @@
+{
+  "property_id": 563700721,
+  "date_ranges": [
+    {
+      "start_date": "8daysAgo",
+      "end_date": "2daysAgo"
+    }
+  ],
+  "dimensions": [
+    "pagePath",
+    "eventName",
+    "sessionSourceMedium",
+    "sessionCampaignName"
+  ],
+  "metrics": [
+    "sessions",
+    "eventCount"
+  ],
+  "dimension_filter": {
+    "and_group": {
+      "expressions": [
+        {
+          "filter": {
+            "field_name": "hostName",
+            "in_list_filter": {
+              "values": [
+                "ddirori.com",
+                "www.ddirori.com"
+              ],
+              "case_sensitive": true
+            }
+          }
+        },
+        {
+          "filter": {
+            "field_name": "pagePath",
+            "in_list_filter": {
+              "values": [
+                "/score/sheet-music/jingle-bells",
+                "/score/sheet-music/jingle-bells/",
+                "/score/sheet-music/jingle-bells/index",
+                "/score/sheet-music/jingle-bells/index.html",
+                "/score-jingle-bells.html",
+                "/score/sheet-music/nabiya",
+                "/score/sheet-music/nabiya/",
+                "/score/sheet-music/nabiya/index",
+                "/score/sheet-music/nabiya/index.html",
+                "/score-nabiya.html",
+                "/score/sheet-music/silent-night",
+                "/score/sheet-music/silent-night/",
+                "/score/sheet-music/silent-night/index",
+                "/score/sheet-music/silent-night/index.html",
+                "/score-silent-night.html",
+                "/score/sheet-music/gohyangui-bom",
+                "/score/sheet-music/gohyangui-bom/",
+                "/score/sheet-music/gohyangui-bom/index",
+                "/score/sheet-music/gohyangui-bom/index.html",
+                "/score-hometown-spring.html"
+              ],
+              "case_sensitive": true
+            }
+          }
+        },
+        {
+          "filter": {
+            "field_name": "eventName",
+            "in_list_filter": {
+              "values": [
+                "page_view",
+                "score_pdf_download_click",
+                "score_store_click"
+              ],
+              "case_sensitive": true
+            }
+          }
+        },
+        {
+          "not_expression": {
+            "filter": {
+              "field_name": "sessionMedium",
+              "in_list_filter": {
+                "values": [
+                  "qa",
+                  "internal_validation"
+                ],
+                "case_sensitive": true
+              }
+            }
+          }
+        },
+        {
+          "not_expression": {
+            "filter": {
+              "field_name": "sessionSource",
+              "in_list_filter": {
+                "values": [
+                  "codex_setup"
+                ],
+                "case_sensitive": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limit": 500
+}

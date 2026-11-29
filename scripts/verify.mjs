@@ -8,8 +8,10 @@ let checked=0;
 const index=fs.readFileSync(path.join(dist,'index.html'),'utf8');
 const base=(index.match(/href="([^\"]*)\/score\//)?.[1]??'');
 const sheetPath = 'score/sheet-music/bach-bwv-846/';
-const hometownPath = 'score/sheet-music/gohyangui-bom/';
-for(const name of ['index','score','score/guides/ipad-pdf',sheetPath.slice(0,-1),hometownPath.slice(0,-1),'play','play/beta','studio','support','privacy']){
+const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
+const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
+const checkedPages = ['index','score','score/guides/ipad-pdf',sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
  assert(html.includes(`https://ddirori.com${name==='index'?'/':'/'+name+'/'}`),`${name}: canonical`);
@@ -42,12 +44,19 @@ assert(sheet.includes(`<link rel="canonical" href="https://ddirori.com/${sheetPa
 assert(sheet.includes(`href="${base}/${guidePath}#import-pdf"`));
 assert(sheet.includes(`href="${base}/assets/bach-bwv-846-prelude.pdf" download`));
 assert.equal(fs.readFileSync(path.join(dist,'assets/bach-bwv-846-prelude.pdf')).subarray(0,5).toString(), '%PDF-');
-const hometown = fs.readFileSync(path.join(dist, hometownPath, 'index.html'), 'utf8');
-assert(score.includes(`href="${base}/${hometownPath}"`), 'Score links to the Korean sheet music pilot');
-assert(hometown.includes(`<link rel="canonical" href="https://ddirori.com/${hometownPath}">`));
-assert(hometown.includes(`href="${base}/${guidePath}#import-pdf"`));
-assert(hometown.includes(`href="${base}/assets/gohyangui-bom.pdf" download`));
-assert.equal(fs.readFileSync(path.join(dist,'assets/gohyangui-bom.pdf')).subarray(0,5).toString(), '%PDF-');
+for(const [, {slug,width,height}] of sheetMusic){
+ const urlPath = `score/sheet-music/${slug}/`;
+ const page = fs.readFileSync(path.join(dist,urlPath,'index.html'),'utf8');
+ assert(score.includes(`href="${base}/${urlPath}"`), `Score links to ${slug}`);
+ assert(page.includes(`<link rel="canonical" href="https://ddirori.com/${urlPath}">`));
+ assert(page.includes(`href="${base}/${guidePath}#import-pdf"`));
+ assert(page.includes(`href="${base}/assets/${slug}.pdf" download data-track-early-download`));
+ assert(page.includes('data-track-event="score_pdf_download_click"') && page.includes(`data-track-content-slug="${slug}"`));
+ assert(page.includes(`data-track-file="${slug}.pdf"`));
+ assert.equal(fs.readFileSync(path.join(dist,'assets',slug+'.pdf')).subarray(0,5).toString(),'%PDF-');
+ const preview = fs.readFileSync(path.join(dist,'assets',slug+'.png'));
+ assert.deepEqual([preview.readUInt32BE(16),preview.readUInt32BE(20)],[width,height],`${slug} image dimensions`);
+}
 const recruitment=score.match(/<section id="android-test"[\s\S]*?<\/section>/)?.[0]??'';
 const applicationUrl=new URL(recruitment.match(/href="(mailto:[^"]+)"/)?.[1]?.replaceAll('&amp;','&')??'about:blank');
 assert.equal(applicationUrl.protocol,'mailto:','Score has an Android application draft');
@@ -110,8 +119,10 @@ assert(sitemap.includes(`<loc>https://ddirori.com/${guidePath}</loc>`));
 assert(!sitemap.includes('/score-ipad-pdf.html'));
 assert(sitemap.includes(`<loc>https://ddirori.com/${sheetPath}</loc>`));
 assert(!sitemap.includes('/score-bach-prelude.html'));
-assert(sitemap.includes(`<loc>https://ddirori.com/${hometownPath}</loc>`));
-assert(!sitemap.includes('/score-hometown-spring.html'));
+for(const [name, {slug}] of sheetMusic){
+ assert(sitemap.includes(`<loc>https://ddirori.com/score/sheet-music/${slug}/</loc>`));
+ assert(!sitemap.includes(`/${name}.html`));
+}
 const lessons = fs.readFileSync(path.join(dist, 'lessons/index.html'), 'utf8');
 assert(lessons.includes('href="https://ddirori.com/lessons/"'));
 assert.equal(lessons.includes('name="robots" content="noindex,nofollow"'), Boolean(base));
@@ -139,4 +150,4 @@ if(playBetaApplication.protocol==='mailto:'){
  assert(!playBetaApplication.search&&!playBetaApplication.hash&&!playBeta.includes('data-play-beta-email-help'));
 }
 verifyLessonAudio(dist);
-console.log(`Verified 3 lesson tracks, 10 pages, ${checked} local references, store CTAs, score PDFs, Play beta intake, screenshot hashes and GA configuration`);
+console.log(`Verified 3 lesson tracks, ${checkedPages.length} pages, ${checked} local references, store CTAs, score PDFs, Play beta intake, screenshot hashes and GA configuration`);

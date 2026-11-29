@@ -1,5 +1,38 @@
 [
   {
+    "asset": "jingle-bells.pdf",
+    "source": "docs/scores/jingle-bells.musicxml",
+    "kind": "New Korean-named melody edition",
+    "reference": "https://www.kinder-wollen-singen.de/lieder/jingle-bells/"
+  },
+  {
+    "asset": "jingle-bells.png",
+    "source": "jingle-bells.pdf",
+    "kind": "All systems of the single-page score"
+  },
+  {
+    "asset": "nabiya.pdf",
+    "source": "docs/scores/nabiya.musicxml",
+    "kind": "New Korean-named melody edition",
+    "reference": "https://www.liederprojekt.org/lied30300-Haenschen_klein_ging_allein.html"
+  },
+  {
+    "asset": "nabiya.png",
+    "source": "nabiya.pdf",
+    "kind": "All systems of the single-page score"
+  },
+  {
+    "asset": "silent-night.pdf",
+    "source": "docs/scores/silent-night.musicxml",
+    "kind": "New Korean-named melody edition",
+    "reference": "https://www.kinder-wollen-singen.de/lieder/stille-nacht-heilige-nacht/"
+  },
+  {
+    "asset": "silent-night.png",
+    "source": "silent-night.pdf",
+    "kind": "All systems of the single-page score"
+  },
+  {
     "asset": "gohyangui-bom.pdf",
     "source": "docs/scores/gohyangui-bom.musicxml",
     "kind": "New Korean-named melody edition; original melody by Hong Nan-pa, lyrics omitted"
