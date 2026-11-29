@@ -205,3 +205,9 @@ PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 �
 - **실행**은 11/28 14:10 KST에 마지막으로 크롤링된 [iPad PDF 가이드](https://ddirori.com/score/guides/ipad-pdf/)의 가져오기 단계에 징글벨 무료 PDF 안내와 정적 링크를 추가한 것이다. Search Console 연결은 `siteRestrictedUser` 조회 권한이며 네이버 웹마스터도구는 로그인 화면으로 연결됐다. 개별 색인·수집 요청은 제출 전이다. [Google 색인 요청 권한](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) · [Google 내부 링크 안내](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
 - **검증**은 기존 빌드와 검증 스크립트 및 [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46215439679) 성공으로 확인했다. 운영 가이드에서 새 링크와 링크 대상의 HTTP 200, 동일 대표 URL, 내려받을 PDF, 사이트맵의 가이드 수정일을 확인했다.
 - **다음 관찰**은 징글벨의 Google 색인 상태와 마지막 크롤링을 다시 읽는 것이다. 색인 확인 후 집계가 끝난 7일의 대한민국 웹 검색 노출·클릭·검색어를 해당 URL 기준으로 조회한다. 현 시점의 사용자 반응은 관찰 전이다.
+
+### 11/29 재확인 · 웹 관찰 대기 및 App Store 기준선
+
+- **웹 검색**은 11/29 11:22 KST 배포 뒤 다시 조회했다. iPad 가이드의 마지막 크롤링은 11/28 14:10 KST이고, 징글벨은 여전히 Google에 알려지지 않은 URL이었다. 징글벨의 국내 웹 검색 확정 실적(11/28 태평양 시간, 정확한 URL)은 합계와 검색어 모두 행이 없었다. 조회 기간은 배포 전이고 검색로봇의 재방문도 확인되지 않아 효과 판정을 보류한다. 징글벨 색인 후 확정된 7일의 노출·클릭·검색어를 읽는다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46215439679)
+- **App Store**는 한국 공개 버전 1.1.2(앱 ID `6808164371`)를 확인했다. 이 세션에서는 App Store Connect 분석 화면이 로그인으로 연결됐고, 전용 플러그인이나 보고서 조회용으로 설정된 인증도 확인되지 않았다. 한국 전체 노출·검색 노출·최초 다운로드는 모두 미조회다. 기존 목표는 전체 노출 32→100회와 최초 다운로드 3→5건이다. [한국 상품 페이지](https://apps.apple.com/kr/app/id6808164371) · [Apple 유입 소스 안내](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/)
+- **다음 실행**은 App Store Connect Analytics Reports 읽기 연결로 한국 스토어 기준선을 확보하는 것이다. `SALES_AND_REPORTS` 권한으로 기존 보고서 요청을 조회할 수 있고, 요청이 없다면 관리자가 최초로 생성해야 한다. 같은 7일과 대한민국 조건에서 Discovery and Engagement의 전체 노출과 `App Store search` 소스 노출, App Store Downloads의 최초 다운로드를 비교한다. 부제 실험 전 기존 부제로 집계가 완료된 기간을 확보한다. [Apple 보고서 권한 및 조회 절차](https://developer.apple.com/documentation/appstoreconnectapi/downloading-analytics-reports)
