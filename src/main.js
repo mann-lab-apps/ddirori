@@ -6,7 +6,7 @@ if(['ddirori.com','www.ddirori.com'].includes(location.hostname)){
     void configureAnalytics();
   }).catch(()=>{
     // Stop buffering if analytics cannot load, without affecting the links.
-    window.takeEarlyStudioDownloadClicks?.();
+    window.takeEarlyDownloadClicks?.();
   });
 }
 const header=document.querySelector('.site-header');

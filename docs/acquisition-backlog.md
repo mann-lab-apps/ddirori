@@ -125,3 +125,11 @@ Search Console에서 태평양 시간 11/25~27의 확정 데이터에 대한민�
 색인 뒤 첫 7일의 국내 웹 검색 노출·클릭과 이 페이지의 PDF 버튼 및 스토어 클릭을 본다. 곡과 열람 방식이 함께 바뀌므로 바흐와의 차이를 어느 한쪽의 효과로 해석하지 않는다. 스튜디오에서 편집 가능한 MusicXML 원본을 보관하고, 작곡가가 악보를 내보내면 같은 형식의 웹 페이지로 공유하는 흐름은 다음 후보로 둔다. 사용자 반응은 관찰 전이다.
 
 11/29 [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46211664391)가 완료됐다. 운영 페이지와 전체 악보, PDF, 사이트맵을 확인했다. 브라우저 QA 282개 검사와 MusicXML 4.0 스키마 검증을 통과했다. 배포 직후 URL 검사에서는 Google에 아직 알려지지 않은 주소였다.
+
+### 〈고향의 봄〉 다운로드 수집
+
+GA4에서 곡 페이지 방문 세션, PDF 버튼을 누른 세션(`score_pdf_download_click`), App Store로 이동한 세션(`score_store_click`)을 유입 출처·캠페인별로 조회한다. [GA4 MCP 요청](hometown-spring-ga4-request.json)의 기간을 관찰 기간에 맞춰 `run_report`에 전달한다. 보고서에는 세션 수와 반복 클릭을 포함하는 이벤트 수를 함께 남긴다. 같은 클릭으로 들어올 수 있는 GA4 향상된 측정의 `file_download`는 PDF 수치에 합산하지 않는다.
+
+PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 코드가 늦게 로드되면 같은 페이지 안에서 전송을 대기한다. 클릭은 저장 성공 여부를 알려주지 않는다. 앱의 최초 다운로드는 App Store Connect에서 읽으며, 페이지별 귀속은 Apple의 발급된 캠페인 링크를 연결한 뒤 확인한다. [GA4 자동 이벤트](https://support.google.com/analytics/answer/9234069) · [App Store Connect 캠페인 링크](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)
+
+2026-11-29 첫 조회에서 운영 호스트와 곡 페이지 경로를 지정한 결과는 행 없음이었다. 같은 날 수집·집계 상태가 반영되는지 다음 조회에서 확인한다.

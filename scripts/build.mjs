@@ -5,6 +5,7 @@ import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
 const dist=path.join(root,'dist');
+const earlyDownloadAnalytics=fs.readFileSync(new URL('./early-download-analytics.js',import.meta.url),'utf8');
 const rawBase=process.env.PAGES_BASE_PATH??'';
 if(rawBase && !/^\/[a-zA-Z0-9_-]+\/?$/.test(rawBase))throw Error('Invalid Pages base path');
 const base=rawBase.replace(/\/$/,'');
@@ -27,6 +28,7 @@ const guideLastModified = '2026-11-27';
 const routePath=name=>nestedRoutes[name]??name;
 const destination=name=>name==='index'?`${base}/`:`${base}/${routePath(name)}/`;
 function rewrite(html,name){
+  html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
   html=html.replace(/(href|src)="\.\/([^\"]+)"/g,(_,attribute,value)=>{
     const page=value.match(/^([a-z-]+)\.html(.*)$/);
     return `${attribute}="${page&&routes.includes(page[1])?destination(page[1])+page[2]:base+'/'+value}"`;
