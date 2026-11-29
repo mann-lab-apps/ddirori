@@ -297,3 +297,15 @@ Apple 공개 iTunes Search API에 `country=KR`, `media=software`, `entity=softwa
 - [기존 MCP 조회 요청](sheet-music-ga4-request.json)에 악보 목록과 바흐를 추가해 현재 공개된 페이지 6곳의 대표 경로와 기존 별칭을 포함했다. 대한민국(`countryId=KR`), 운영 호스트, 기존 홈→악보 목록 조회와 동일한 QA 제외 조건을 사용한다. 유입 소스·캠페인별 페이지 조회, PDF 버튼 클릭, App Store 이동에 해당하는 세션 수와 이벤트 수를 읽는다. 같은 세션이 여러 경로와 이벤트에 잡힐 수 있어 행별 세션 수를 합산하지 않는다. [GA4 측정기준과 지표](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema)
 - MCP에서 11/29 KST 당일을 조회한 결과는 악보 목록 조회 1회, 바흐 조회 2회·PDF 버튼 클릭 1회, 징글벨 조회 1회·PDF 버튼 클릭 1회였다. 다섯 행 모두 `(direct) / (none)`으로 분류됐다. 나비야·고요한 밤·고향의 봄의 행과 App Store 이동 행은 아직 없었다. 11/21~27 KST 기본 기간도 반환 행이 없었다. 알려진 QA 조건을 걸렀지만 출처가 없는 세션의 실제 경로는 확인할 수 없다.
 - 12/2에 11/29 KST를 동일 조건으로 다시 조회한다. 당일 값과 빈 행은 집계 대기로 두며, PDF 버튼 클릭은 파일 저장 완료나 앱의 최초 다운로드로 집계하지 않는다. [GA4 데이터 처리 시간](https://support.google.com/analytics/answer/11198161?hl=ko)
+
+### 11/29 Search Console을 MCP로 조회
+
+- [조회 도구](../scripts/search-console-mcp.py)를 로컬 Codex에 `ddirori-search-console`로 등록했다. 새 Codex 세션에서 `get_score_search_status`에 대표 경로(예: `/score/sheet-music/jingle-bells/`)와 시작일·종료일을 전달한다. 기존 서비스 계정과 `webmasters.readonly`를 사용한다. 색인 상태·마지막 크롤링·Google 대표 URL, 사이트맵 마지막 수집 시각, 대한민국 웹·이미지 검색의 합계와 검색어를 읽는다. 검색 기간은 미국 태평양 시간 기준이며 양 끝 날짜를 포함한다. [URL 검사](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect) · [검색 실적](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
+- 실제 MCP 호출로 징글벨의 색인 상태가 ‘Google에 아직 알려지지 않은 URL’, 사이트맵 마지막 수집 시각이 11/27 18:14 KST로 반환되는 것을 확인했다. 11/26~28 태평양 시간의 국내 웹·이미지 검색 합계는 각각 노출 0회·클릭 0회였고 검색어 행은 없었다. 등록된 설정으로 다시 시작한 MCP는 iPad 가이드의 색인 통과와 Google 대표 URL도 반환했다. 모의 응답에서 권한 오류와 빈 행, 명시적 0을 구분하는 것도 확인했다.
+- 12/2에는 목록과 징글벨 경로를 이 도구로 읽어 사이트맵 재수집·색인 상태를 확인한다. 새 환경에 등록할 때는 기존 Search Console 읽기 권한이 있는 서비스 계정 파일 경로를 `GOOGLE_APPLICATION_CREDENTIALS`로 전달한다.
+
+```sh
+codex mcp add ddirori-search-console \
+  --env "GOOGLE_APPLICATION_CREDENTIALS=$GOOGLE_APPLICATION_CREDENTIALS" \
+  -- "$(command -v uv)" run "$PWD/scripts/search-console-mcp.py"
+```
