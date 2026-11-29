@@ -1,5 +1,15 @@
 [
   {
+    "asset": "gohyangui-bom.pdf",
+    "source": "docs/scores/gohyangui-bom.musicxml",
+    "kind": "New Korean-named melody edition; original melody by Hong Nan-pa, lyrics omitted"
+  },
+  {
+    "asset": "gohyangui-bom.png",
+    "source": "gohyangui-bom.pdf",
+    "kind": "All four systems of the single-page score"
+  },
+  {
     "asset": "bach-bwv-846-prelude.pdf",
     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5",
     "kind": "Public Domain score; typeset by Tobias Erbsland, Mutopia-2011/09/12-5"
