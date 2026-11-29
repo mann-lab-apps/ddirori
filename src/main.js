@@ -10,6 +10,14 @@ if(['ddirori.com','www.ddirori.com'].includes(location.hostname)){
   });
 }
 const header=document.querySelector('.site-header');
+const scoreFrame=document.querySelector('.studio-sheet-frame');
+if(scoreFrame){
+  window.addEventListener('message',event=>{
+    if(event.origin===location.origin&&event.source===scoreFrame.contentWindow&&event.data?.type==='ddirori-studio-score-ready'){
+      scoreFrame.parentElement.dataset.viewerReady='true';
+    }
+  });
+}
 const toggle=document.querySelector('.mobile-toggle');
 const navigation=document.querySelector('.header-nav');
 const serviceMenu=document.querySelector('.service-menu');

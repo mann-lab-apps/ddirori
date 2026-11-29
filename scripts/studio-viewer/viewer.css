@@ -1,0 +1,45 @@
+:root, body {
+  min-height: 0;
+  background: white;
+}
+.sheet-viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.sheet-viewer-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 12px;
+  border-bottom: 1px solid #e2e2e2;
+  font-weight: 650;
+}
+.sheet-viewer-toolbar button {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  color: #1971c2;
+  cursor: pointer;
+}
+.sheet-viewer-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.sheet-viewer-paper {
+  position: relative;
+  margin-inline: auto;
+  overflow: hidden;
+}
+.sheet-viewer-scale {
+  transform-origin: top left;
+}
+.sheet-viewer-paper .studio-pdf-snapshot {
+  position: relative;
+  inset: auto;
+}

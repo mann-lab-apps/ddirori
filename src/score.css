@@ -162,6 +162,26 @@ figure{margin:0}
   font-size: 14px;
   line-height: 1.6;
 }
+.studio-sheet-view {
+  position: relative;
+}
+.studio-sheet-frame {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  width: 100%;
+  height: clamp(420px, 75svh, 760px);
+  border: 0;
+  background: white;
+}
+.studio-sheet-view[data-viewer-ready] > img {
+  display: none;
+}
+.studio-sheet-view[data-viewer-ready] > .studio-sheet-frame {
+  position: relative;
+  visibility: visible;
+  display: block;
+}
 .score-reader-actions {
   gap: 12px 24px;
   align-items: center;

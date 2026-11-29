@@ -210,7 +210,6 @@
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes" />
       <note>
         <pitch>
           <step>A</step>
@@ -441,7 +440,6 @@
       </note>
     </measure>
     <measure number="9">
-      <print new-system="yes" />
       <note>
         <pitch>
           <step>D</step>

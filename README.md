@@ -38,6 +38,18 @@ python3 -m venv /tmp/ddirori-font-tools
 /tmp/ddirori-font-tools/bin/python scripts/subset-font.py
 ```
 
+## 공개 악보와 스튜디오 웹 열람
+
+공개 악보의 MusicXML 원본은 `docs/scores/`에 있고, PDF와 첫 페이지 미리보기의 제작 출처는 `src/assets/sources.json`에 있다. 곡별 페이지는 스튜디오의 악보 렌더러와 저장된 악보 모델을 읽기 전용으로 연다. PDF는 같은 스튜디오 버전의 **PDF 변환**에서 출력한다. 브라우저 열람이 지연되면 PDF의 첫 페이지를 먼저 보여준다.
+
+뷰어 소스는 `scripts/studio-viewer/`에 있다. 스크립트에 고정된 스튜디오 소스 체크아웃에서 `npm ci`를 끝낸 뒤 다음 명령으로 정적 번들을 갱신한다. GitHub Pages는 저장소에 포함된 번들로 배포한다.
+
+```sh
+node scripts/build-studio-viewer.mjs /path/to/studio-checkout
+node scripts/build.mjs
+node scripts/verify.mjs
+```
+
 ## 새 GA4 연결
 
 GA4 속성 `Ddirori`, 웹 스트림 `Ddirori Web`, 시간대 대한민국, 통화 KRW를 생성합니다. 웹 URL은 https://ddirori.com 입니다. 기존 계정을 사용해도 되며 하위 서비스별 앱/Firebase 프로젝트는 지금 생성하지 않습니다.

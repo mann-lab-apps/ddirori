@@ -35,8 +35,12 @@
     </header>
 
     <figure class="score-reader-notation">
-      <img src="./assets/{{slug}}.png" width="{{width}}" height="{{height}}" fetchpriority="high"
-           alt="{{title}} 전체 {{measures}}마디. 높은음자리표 아래에 한글 계이름을 표시한 한 손 피아노 악보.">
+      <div class="studio-sheet-view">
+        <img src="./assets/{{slug}}.png" width="{{width}}" height="{{height}}" fetchpriority="high"
+             alt="띠로리 스튜디오에서 조판한 {{title}} 한 손 피아노 악보의 첫 페이지.">
+        <iframe class="studio-sheet-frame" src="./studio-viewer/index.html?score={{slug}}"
+                title="{{title}} · 띠로리 스튜디오 악보 열람"></iframe>
+      </div>
       <figcaption>{{legend}}</figcaption>
     </figure>
 
@@ -45,7 +49,7 @@
          data-track-event="score_pdf_download_click" data-track-location="sheet_download"
          data-track-content-type="score" data-track-content-slug="{{slug}}"
          data-track-file="{{slug}}.pdf">무료 PDF 받기 <span aria-hidden="true">↓</span></a>
-      <a class="text-link" href="./assets/{{slug}}.png">큰 악보로 보기 <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="./studio-viewer/index.html?score={{slug}}">스튜디오 웹에서 크게 보기 <span aria-hidden="true">↗</span></a>
     </div>
 
     <section class="score-guide-step score-guide-sharing" aria-labelledby="practice-tip">

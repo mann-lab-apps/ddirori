@@ -122,6 +122,12 @@ try{
  await page.keyboard.press('Enter');
  await page.waitForURL(new URL(catalogPath+'jingle-bells/',base).href);
  check('Catalog opens Jingle Bells by keyboard without tracking parameters',new URL(page.url()).search==='');
+ const viewerFrame=page.frameLocator('.studio-sheet-frame');
+ await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
+ check('The embedded Studio viewer renders actual notation',await viewerFrame.locator('.notation-preview svg .vf-notehead').count()===98);
+ check('Studio renders the Korean note names',await viewerFrame.locator('.notation-lyric').count()===97);
+ await viewerFrame.getByRole('button',{name:'원본 크기'}).click();
+ check('The embedded score can return to fit width',await viewerFrame.getByRole('button',{name:'폭 맞춤'}).isVisible());
  const guide=page.getByRole('link',{name:'MusicXML 예제',exact:true});
  await page.goto(new URL('studio/',base).href);
  await guide.click();

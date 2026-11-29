@@ -2,55 +2,62 @@
   {
     "asset": "jingle-bells.pdf",
     "source": "docs/scores/jingle-bells.musicxml",
-    "kind": "New Korean-named melody edition",
-    "reference": "https://www.kinder-wollen-singen.de/lieder/jingle-bells/"
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "reference": "https://www.kinder-wollen-singen.de/lieder/jingle-bells/",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5"
   },
   {
     "asset": "jingle-bells.png",
     "source": "jingle-bells.pdf",
-    "kind": "All systems of the single-page score"
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
     "asset": "nabiya.pdf",
     "source": "docs/scores/nabiya.musicxml",
-    "kind": "New Korean-named melody edition",
-    "reference": "https://www.liederprojekt.org/lied30300-Haenschen_klein_ging_allein.html"
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "reference": "https://www.liederprojekt.org/lied30300-Haenschen_klein_ging_allein.html",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5"
   },
   {
     "asset": "nabiya.png",
     "source": "nabiya.pdf",
-    "kind": "All systems of the single-page score"
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
     "asset": "silent-night.pdf",
     "source": "docs/scores/silent-night.musicxml",
-    "kind": "New Korean-named melody edition",
-    "reference": "https://www.kinder-wollen-singen.de/lieder/stille-nacht-heilige-nacht/"
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "reference": "https://www.kinder-wollen-singen.de/lieder/stille-nacht-heilige-nacht/",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5"
   },
   {
     "asset": "silent-night.png",
     "source": "silent-night.pdf",
-    "kind": "All systems of the single-page score"
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
     "asset": "gohyangui-bom.pdf",
     "source": "docs/scores/gohyangui-bom.musicxml",
-    "kind": "New Korean-named melody edition; original melody by Hong Nan-pa, lyrics omitted"
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5"
   },
   {
     "asset": "gohyangui-bom.png",
     "source": "gohyangui-bom.pdf",
-    "kind": "All four systems of the single-page score"
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
     "asset": "bach-bwv-846-prelude.pdf",
-    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5",
-    "kind": "Public Domain score; typeset by Tobias Erbsland, Mutopia-2011/09/12-5"
+    "source": "docs/scores/bach-bwv-846.musicxml",
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5",
+    "reference": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5",
+    "edition": "MusicXML derived from Mutopia-2011/09/12-5 public-domain LilyPond source, typesetting Tobias Erbsland and contributors"
   },
   {
     "asset": "bach-bwv-846-preview.png",
     "source": "bach-bwv-846-prelude.pdf",
-    "kind": "Public Domain score preview; measures 1–6 cropped from page 1"
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
     "asset": "wordmark.svg",

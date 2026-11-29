@@ -181,7 +181,6 @@
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes" />
       <note>
         <pitch>
           <step>A</step>
@@ -310,7 +309,6 @@
       </note>
     </measure>
     <measure number="9">
-      <print new-system="yes" />
       <note>
         <pitch>
           <step>G</step>
@@ -452,7 +450,6 @@
       </note>
     </measure>
     <measure number="13">
-      <print new-system="yes" />
       <note>
         <pitch>
           <step>A</step>
@@ -622,7 +619,6 @@
       </note>
     </measure>
     <measure number="17">
-      <print new-system="yes" />
       <note>
         <pitch>
           <step>E</step>
@@ -764,7 +760,6 @@
       </note>
     </measure>
     <measure number="21">
-      <print new-system="yes" />
       <note>
         <pitch>
           <step>F</step>
@@ -954,7 +949,6 @@
       </note>
     </measure>
     <measure number="25">
-      <print new-system="yes" />
       <note>
         <pitch>
           <step>E</step>
@@ -1096,7 +1090,6 @@
       </note>
     </measure>
     <measure number="29">
-      <print new-system="yes" />
       <note>
         <pitch>
           <step>F</step>

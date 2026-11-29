@@ -46,17 +46,27 @@ assert(guide.includes(`<meta property="og:url" content="https://ddirori.com/${gu
 assert(guide.includes(`href="${base}/score/#practice-tools"`));
 assert.match(guide, /href="https:\/\/apps.apple.com\/kr\/app\/id6808164371" data-track-event="score_store_click" data-track-location="guide" data-track-content-type="score"/);
 const sheet = fs.readFileSync(path.join(dist, sheetPath, 'index.html'), 'utf8');
+const viewer = fs.readFileSync(path.join(dist,'studio-viewer/index.html'),'utf8');
+assert(viewer.includes('name="robots" content="noindex,follow"'));
+const checkStudioScore = (page, slug, measures) => {
+  assert(page.includes(`src="${base}/studio-viewer/index.html?score=${slug}"`), `Studio viewer route for ${slug}`);
+  const payload=JSON.parse(fs.readFileSync(path.join(dist,'assets/studio-scores',slug+'.json'),'utf8'));
+  const staves=payload.score.parts.flatMap(part=>part.staves);
+  assert(staves.length && staves.every(staff=>staff.measures.length===measures), `Complete Studio model for ${slug}`);
+};
+checkStudioScore(sheet,'bach-bwv-846',35);
 assert(sheet.includes(`<link rel="canonical" href="https://ddirori.com/${sheetPath}">`));
 assert(sheet.includes(`href="${base}/${guidePath}#import-pdf"`));
 assert(sheet.includes(`href="${base}/assets/bach-bwv-846-prelude.pdf" download`));
 assert.equal(fs.readFileSync(path.join(dist,'assets/bach-bwv-846-prelude.pdf')).subarray(0,5).toString(), '%PDF-');
-for(const [, {slug,width,height}] of sheetMusic){
+for(const [, {slug,width,height,measures}] of sheetMusic){
  const urlPath = `score/sheet-music/${slug}/`;
  const page = fs.readFileSync(path.join(dist,urlPath,'index.html'),'utf8');
  assert(score.includes(`href="${base}/${urlPath}"`), `Score links to ${slug}`);
  assert(catalog.includes(`href="${base}/${urlPath}"`), `The catalog links to ${slug}`);
  assert(page.includes(`<link rel="canonical" href="https://ddirori.com/${urlPath}">`));
  assert(page.includes(`href="${base}/${guidePath}#import-pdf"`));
+ checkStudioScore(page,slug,measures);
  assert(page.includes(`href="${base}/assets/${slug}.pdf" download data-track-early-download`));
  assert(page.includes('data-track-event="score_pdf_download_click"') && page.includes(`data-track-content-slug="${slug}"`));
  assert(page.includes(`data-track-file="${slug}.pdf"`));
