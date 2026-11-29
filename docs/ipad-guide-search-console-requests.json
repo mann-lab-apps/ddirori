@@ -1,0 +1,45 @@
+{
+  "scope": "https://www.googleapis.com/auth/webmasters.readonly",
+  "inspection": {
+    "url": "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+    "body": {
+      "inspectionUrl": "https://ddirori.com/score/guides/ipad-pdf/",
+      "siteUrl": "sc-domain:ddirori.com",
+      "languageCode": "ko-KR"
+    }
+  },
+  "searchAnalytics": {
+    "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Addirori.com/searchAnalytics/query",
+    "common": {
+      "startDate": "2026-11-25",
+      "endDate": "2026-11-27",
+      "type": "web",
+      "dataState": "final",
+      "dimensionFilterGroups": [
+        {
+          "filters": [
+            {
+              "dimension": "country",
+              "operator": "equals",
+              "expression": "kor"
+            },
+            {
+              "dimension": "page",
+              "operator": "equals",
+              "expression": "https://ddirori.com/score/guides/ipad-pdf/"
+            }
+          ]
+        }
+      ]
+    },
+    "totals": {
+      "rowLimit": 1
+    },
+    "queries": {
+      "dimensions": [
+        "query"
+      ],
+      "rowLimit": 25
+    }
+  }
+}

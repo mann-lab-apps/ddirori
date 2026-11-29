@@ -99,3 +99,7 @@ Ddirori GA4 MCP에서 속성 ID를 지정해 Data API 보고서를 읽었다. �
 GA4 MCP에서 한국 시간 11/26~28의 운영 호스트를 대상으로 기존 G4의 QA 제외 조건과 가이드 경로 변형을 적용했다. 가이드 조회·활성 사용자와 가이드에서 발생한 `score_store_click`은 모두 행이 없었다. 같은 조건의 사이트 전체에는 11/26 3회, 11/27 1회 조회 행이 있었으며 11/28은 행이 없고 집계 대기다. App Store 노출·최초 다운로드는 App Store Connect 미조회 상태다.
 
 현재 Search Console에 직접 접근할 수 없어 색인 상태, 마지막 크롤링, Google이 선택한 대표 URL, 국내 웹 검색 노출·클릭·검색어는 미확인이다. 가이드의 URL 검사와 **대한민국·웹 검색·가이드 주소 일치** 조건의 실적 보고서를 확인한 다음 SEO 변경을 결정한다. 운영 응답에서 차단 증거가 없어 이번에는 사이트 변경과 색인 요청을 보류했다. [URL 검사 안내](https://support.google.com/webmasters/answer/9012289?hl=ko) · [실적 보고서 안내](https://support.google.com/webmasters/answer/7576553?hl=ko)
+
+같은 날 기존 Google 서비스 계정에 읽기 범위 `webmasters.readonly`를 사용해 [Search Console 조회 요청](ipad-guide-search-console-requests.json)을 시도했다. URL 검사, 검색 실적 합계, 검색어별 조회 모두 HTTP 403 `SERVICE_DISABLED`를 반환했다. Google Cloud 프로젝트에서 Search Console API가 꺼진 상태로, Search Console 속성의 접근 권한과 실제 수치는 아직 확인하지 못했다.
+
+API 활성화 뒤 세 요청을 다시 실행한다. 검색 실적은 Search Console의 태평양 시간 기준으로 가이드 최초 공개일인 11/25부터, 대한민국·웹 검색·가이드 URL 정확히 일치 조건으로 조회한다. `common`을 `totals` 또는 `queries`와 합쳐 각각 요청하고, 재조회 시 집계가 반영된 종료일로 조정한다. 노출·클릭 합계는 검색어별 행을 더해 계산하지 않는다. URL 검사 API는 Google이 저장한 상태를 읽는다. 실시간 URL 검사와 색인 요청은 Search Console 화면에서 진행한다. [검색 실적 API](https://developers.google.com/webmaster-tools/v1/searchanalytics/query) · [URL 검사 API](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect)
