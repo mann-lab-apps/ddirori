@@ -14,6 +14,8 @@ const base=rawBase.replace(/\/$/,'');
 const measurementId=(process.env.GA4_MEASUREMENT_ID??'').trim();
 if(measurementId && !/^G-[A-Z0-9]+$/.test(measurementId))throw Error('Invalid GA4 measurement ID');
 if(measurementId==='G-1BY2PWFWXR')throw Error('Use the new Ddirori stream, not the legacy in-c ID');
+const indexNowKey = (process.env.SCORE_INDEXNOW_KEY ?? '').trim();
+if (indexNowKey && !/^[a-fA-F0-9-]{8,128}$/.test(indexNowKey)) throw Error('Invalid Score IndexNow key');
 const rawBetaForm=(process.env.PLAY_BETA_FORM_URL??'').trim();
 let betaForm='';
 if(rawBetaForm){
@@ -109,6 +111,9 @@ for(const name of routes){
   fs.writeFileSync(path.join(directory,'index.html'),html);
   // Existing shared links and bookmarks remain usable too.
   fs.writeFileSync(path.join(dist,name+'.html'),html);
+}
+if (!base && indexNowKey) {
+  fs.writeFileSync(path.join(dist, routePath('score-catalog'), indexNowKey + '.txt'), indexNowKey);
 }
 const config=JSON.parse(fs.readFileSync(path.join(dist,'site-config.json'),'utf8'));
 config.origin='https://ddirori.com';config.supportUrl=destination('support');config.privacyUrl=destination('privacy');config.services.score.pageUrl='https://ddirori.com/score/';
