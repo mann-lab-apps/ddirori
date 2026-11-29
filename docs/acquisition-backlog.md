@@ -286,3 +286,8 @@ Apple 공개 iTunes Search API에 `country=KR`, `media=software`, `entity=softwa
 - [운영 사이트맵](https://ddirori.com/sitemap.xml)의 무료 피아노 악보 목록과 징글벨·나비야·고요한 밤 거룩한 밤·고향의 봄·바흐 전주곡에 `lastmod=2026-11-29`를 추가했다. 날짜는 목록 공개와 다섯 곡의 스튜디오 악보 교체 기록을 따른다. 검색엔진이 갱신된 페이지를 파악할 수 있게 하는 변경이며, 날짜는 각 페이지의 주요 내용이 바뀔 때 갱신한다. [Google 사이트맵 안내](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [네이버 사이트맵 안내](https://searchadvisor.naver.com/guide/request-feed)
 - 운영·스테이징 빌드 검사를 통과했고, 배포 전후 사이트맵의 대표 URL 15개와 추가된 날짜 6개를 대조했다. 16:30 KST에 GitHub Pages 배포 성공과 운영 XML이 빌드본과 일치함을 확인했다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46238241197)
 - 12/2 검색 점검 때 Search Console의 사이트맵 마지막 읽은 시각과 목록·징글벨의 색인 상태를 확인한다. 검색 노출과 클릭은 해당 URL에서 집계가 시작된 뒤 확인한다. 배포 시점의 색인·노출 증가는 미확인이다.
+
+### 11/29 징글벨 검색 미리보기용 이미지
+
+- [징글벨 페이지](https://ddirori.com/score/sheet-music/jingle-bells/)가 대표 이미지(`og:image`)로 공통 로고 대신 실제 스튜디오 악보의 첫 페이지를 제공하도록 바꿨다. 운영·스테이징 검사를 통과했고 16:33 KST GitHub Pages 배포 후 운영 HTML과 이미지가 빌드본과 일치하는 것을 확인했다. 징글벨의 배포 전 HTML과 대조했을 때 대표 이미지 주소 한 곳만 바뀌었다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46238538044) · [Google 대표 이미지 안내](https://developers.google.com/search/docs/appearance/google-images#specify-a-preferred-image-with-metadata)
+- 변경 전 Search Console에서 태평양 시간 11/26~28 확정 데이터에 대한민국과 징글벨 대표 URL을 적용했다. 이미지 검색과 웹 검색의 합계는 각각 노출 0회·클릭 0회였다. 색인 및 배포 후 크롤링이 확인되면 첫 7일의 확정 노출·클릭을 같은 URL과 국가에서 검색 유형별로 본다. 색인 이전 기준값과 바로 비교해 대표 이미지의 효과를 판단하기는 어렵다. 검색 결과의 이미지 표시 여부는 관찰 전이다. [Search Console 검색 유형](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
