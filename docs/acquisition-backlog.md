@@ -211,3 +211,8 @@ PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 �
 - **웹 검색**은 11/29 11:22 KST 배포 뒤 다시 조회했다. iPad 가이드의 마지막 크롤링은 11/28 14:10 KST이고, 징글벨은 여전히 Google에 알려지지 않은 URL이었다. 징글벨의 국내 웹 검색 확정 실적(11/28 태평양 시간, 정확한 URL)은 합계와 검색어 모두 행이 없었다. 조회 기간은 배포 전이고 검색로봇의 재방문도 확인되지 않아 효과 판정을 보류한다. 징글벨 색인 후 확정된 7일의 노출·클릭·검색어를 읽는다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46215439679)
 - **App Store**는 한국 공개 버전 1.1.2(앱 ID `6808164371`)를 확인했다. 이 세션에서는 App Store Connect 분석 화면이 로그인으로 연결됐고, 전용 플러그인이나 보고서 조회용으로 설정된 인증도 확인되지 않았다. 한국 전체 노출·검색 노출·최초 다운로드는 모두 미조회다. 기존 목표는 전체 노출 32→100회와 최초 다운로드 3→5건이다. [한국 상품 페이지](https://apps.apple.com/kr/app/id6808164371) · [Apple 유입 소스 안내](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/)
 - **다음 실행**은 App Store Connect Analytics Reports 읽기 연결로 한국 스토어 기준선을 확보하는 것이다. `SALES_AND_REPORTS` 권한으로 기존 보고서 요청을 조회할 수 있고, 요청이 없다면 관리자가 최초로 생성해야 한다. 같은 7일과 대한민국 조건에서 Discovery and Engagement의 전체 노출과 `App Store search` 소스 노출, App Store Downloads의 최초 다운로드를 비교한다. 부제 실험 전 기존 부제로 집계가 완료된 기간을 확보한다. [Apple 보고서 권한 및 조회 절차](https://developer.apple.com/documentation/appstoreconnectapi/downloading-analytics-reports)
+
+### 11/29 App Store 기준선용 MCP 준비
+
+- `ddirori-app-store` MCP를 구현해 로컬 Codex에 등록했다. 띠로리 스코어의 대한민국 목록 노출·검색 소스 목록 노출·상품 페이지 조회·최초 다운로드를 같은 기간으로 읽는다. 빈 행과 명시적 0, 집계 대기 날짜를 구분하고 동일 날짜의 뒤늦은 보정을 반영한다. [조회와 인증 설정](app-store-analytics.md)
+- 합성 Apple 응답으로 페이지네이션, 압축 세그먼트 합산, 보정, 지역·소스 필터, 조회 전용 호출을 검증했다. MCP 표준 입출력 연결과 인증 없음 응답도 확인했다. 실제 기준선은 조회 전이다. 다음에는 로컬에 조회용 팀 API 키를 연결하고, 보고서가 준비되면 동일한 7일에 기존 대시보드 집계와 처음으로 대조한다. 대시보드 노출에는 상품 페이지 조회가 포함되므로 API의 목록 노출을 기존 **32→100회** 목표에 바로 대입하지 않는다. 최초 다운로드 **3→5건** 목표는 유지한다. [Apple 노출 지표 정의](https://developer.apple.com/help/app-store-connect-analytics/reference/metrics-definitions/)
