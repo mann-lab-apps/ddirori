@@ -42,6 +42,11 @@ try{
   if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-catalog','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
+ const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
+ await homeScores.click();
+ await page.waitForURL(new URL(catalogPath,base).href);
+ check('Home opens the free sheet catalog without tracking parameters',new URL(page.url()).search==='');
+ await page.goto(base);
  const menu=page.locator('.mobile-toggle');await menu.click();
  check('mobile menu expanded',await menu.getAttribute('aria-expanded')==='true');
  await page.getByText('서비스',{exact:true}).first().click();
