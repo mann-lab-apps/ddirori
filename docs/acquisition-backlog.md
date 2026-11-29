@@ -332,3 +332,9 @@ codex mcp add ddirori-search-console \
 배포 후 11/23은 조건을 모두 풀어도 속성 전체에서 이벤트 행이 없었다. 미방문과 수집 누락은 이 응답으로 구분할 수 없다. 해당 날짜 쌍을 빼고 화~목만 보면 홈 조회는 6→7회다. 표본이 작고 같은 배포에서 무료 음악수업 버튼도 추가됐으므로 스코어 버튼의 효과는 판단 보류다.
 
 **다음 결정**은 홈 버튼을 유지하고 12/1경 월~토 6일 비교를 마치는 것이다. GA4의 스토어 링크 클릭과 별개로 App Store 노출·최초 다운로드는 이번에 조회하지 않았다.
+
+### 11/29 홈 첫 화면의 두 악보 링크를 클릭별로 측정
+
+- 홈 첫 화면에서 ‘PDF 악보 앱 살펴보기’를 누르면 `score_home_intro_click`, ‘무료 피아노 악보 모아보기’를 누르면 `score_home_catalog_click`을 보낸다. 기존 GA4 링크 측정을 사용하며 화면 문구·배치, 목적지 `/score/`·`/score/sheet-music/`, 내부 링크의 UTM 없는 이동은 그대로다. 이벤트명으로 바로 구분하므로 추가 맞춤 측정기준은 필요하지 않다. [GA4 맞춤 이벤트](https://developers.google.com/analytics/devguides/collection/ga4/events)
+- 운영·스테이징 빌드와 브라우저 검사 392개를 통과했다. 17:34 KST에 GitHub Pages 배포 성공을 확인했다. 운영 모바일·데스크톱에서 클릭별 올바른 목적지와 기본 GA 수집 요청을 한 건씩 확인했다. 해당 전송은 테스트 브라우저에서 차단했고, `?qa=1`을 사용한 이동에서는 GA 요청이 없었다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/46243240301)
+- [기존 홈→목록 GA4 요청](home-sheet-catalog-ga4-request.json)의 운영 호스트·대한민국·QA 제외 조건을 재사용한다. 페이지 경로를 `/`·`/index.html`, 이벤트를 위 두 이름으로 한정하고 `eventName`별 `eventCount`와 `sessions`를 읽는다. 11/29 배포 전 이 조건을 MCP로 검증했으며 반환 행은 없었다. 12/2에는 배포일의 새 이벤트를 확인한다. 기존 홈 이동 비교는 원래의 페이지 조회·referrer 기준으로 계속 읽으며 App Store 클릭과 다운로드는 별도 지표다.
