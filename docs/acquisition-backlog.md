@@ -115,3 +115,5 @@ Search Console에서 태평양 시간 11/25~27의 확정 데이터에 대한민�
 가설은 곡명으로 악보를 찾은 방문자가 PDF를 받은 뒤 띠로리 스코어로 그 곡을 연습해 볼 수 있다는 것이다. [바흐 평균율 1권 1번 전주곡](https://ddirori.com/score/sheet-music/bach-bwv-846/) 한 페이지에 1~6마디 미리보기, 무료 PDF, 첫 네 마디 연습 팁, 기존 iPad 가이드와 App Store 링크를 담는다. [Mutopia Project의 퍼블릭 도메인 판본](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5)을 원본 그대로 제공하고 출처를 표시한다. 스코어 소개에서 페이지로 연결하고 사이트맵에 등록한다.
 
 색인 확인 뒤 7일의 확정 데이터가 모이면 Search Console에서 해당 URL의 대한민국 웹 검색 노출·클릭을 읽는다. GA4에서는 같은 페이지의 조회와 `score_pdf_download_click`, `score_store_click`을 확인한다. PDF 버튼 클릭은 파일을 저장하거나 앱에 가져온 결과와 별개다. 검색 유입이 적으면 곡이나 유입 채널 중 하나를 조정하고, PDF 클릭이 생기지만 스토어 이동이 없으면 설치 안내를 한 번 개선한다. 기존 App Store 노출 100회와 최초 다운로드 5건 목표를 유지한다. 사용자 반응은 관찰 전이다.
+
+11/29 [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46209961283) 성공 후 운영 페이지, PDF·미리보기, 연결 링크와 사이트맵을 확인했다. 브라우저 QA 257개 검사를 통과했다. 배포 직후 URL 검사에서는 Google에 아직 알려지지 않은 URL로 나왔다.
