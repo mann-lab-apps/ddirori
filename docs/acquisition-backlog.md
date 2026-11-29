@@ -259,3 +259,19 @@ PDF 링크 활성화 시점에 곡 식별자와 파일명을 보내며, 분석 �
 - 운영 사이트의 모바일·데스크톱 QA에서 홈 링크를 누르자 목록의 브라우저 referrer가 `https://ddirori.com/`으로 확인됐다. 내부 링크는 UTM 없이 열렸고 두 QA 이동에서 GA 요청은 0건이었다.
 - [재사용할 GA4 조회 요청](home-sheet-catalog-ga4-request.json)은 대한민국, 운영 호스트 및 기존 QA 제외 조건으로 `page_view`의 분·페이지 경로·referrer를 읽는다. 악보 목록 경로들의 `eventCount`가 전체 조회이며, 그중 `pageReferrer`가 ddirori.com 또는 www.ddirori.com의 홈 경로인 조회를 합산한다. 홈 경로는 `/`와 `/index.html`이며 쿼리 문자열은 허용한다. 집계 단위는 목록 조회 건수다. [GA4 측정기준](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema)
 - GA4 보고서의 시간대는 `Asia/Seoul`이다. 목록이 운영에 올라간 뒤의 11:44~16:01 KST에는 현재 집계에서 목록 조회 1회가 있었고, 그 행의 referrer는 비어 있었다. 16:03 이후에는 아직 목록 조회 행이 없어서 배포 후 수치는 집계 대기로 둔다. 12/2에 같은 요청으로 11:44~16:01과 16:03~20:20의 258분씩을 비교한다. 두 구간의 목록 전체 조회와 홈을 referrer로 받은 조회를 함께 읽는다.
+
+### 11/29 한국 App Store 공개 검색에서 띠로리 스코어 확인
+
+Apple 공개 iTunes Search API에 `country=KR`, `media=software`, `entity=software`, `limit=25` 조건으로 검색어를 하나씩 보내고 앱 ID `6808164371`을 대조했다. 한국 공개 상품은 1.1.2, 앱 이름 **띠로리 스코어**, 부제 **악보 필기·튜너·메트로놈**이다. [Apple 공개 검색 API](https://performance-partners.apple.com/search-api) · [한국 App Store 상품 페이지](https://apps.apple.com/kr/app/id6808164371)
+
+| 검색어 | 반환된 앱 수 | 띠로리 스코어의 응답 내 위치 |
+| --- | ---: | --- |
+| 띠로리 스코어 | 1 | 첫 번째 |
+| 띠로리 | 2 | 첫 번째 |
+| PDF 악보 | 25 | 미포함 |
+| 악보 뷰어 | 25 | 미포함 |
+| 아이패드 악보 | 6 | 미포함 |
+
+공개 API 응답은 이 검색 조건으로 반환된 목록의 한 시점 기록이다. App Store Connect 읽기 전용 도구는 인증 대기를 반환했으며, 한국 스토어 노출과 최초 다운로드는 미조회다.
+
+**다음 후보는 한국어 부제를 ‘PDF 악보 뷰어·필기’로 바꾸는 것이다.** 11/29 공개 검색에서 브랜드명으로는 앱이 발견됐고 기능 검색어 응답에는 포함되지 않았다. 부제에서 악보 뷰어의 용도를 먼저 설명하는 가설을 다음 상품 페이지 변경 때 한 가지로 검증한다. 적용 전후 같은 검색 조건을 다시 확인하고, App Store Connect에 접근할 시점에는 동일 길이·국가의 검색 소스 노출을 본다. [Apple의 검색 관련성 안내](https://developer.apple.com/app-store/search/)
