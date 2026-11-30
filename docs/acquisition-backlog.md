@@ -511,3 +511,9 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 - 고정 제품 커밋 `601d5b09c`에서 App Store 배포용 xcarchive와 IPA를 만들고 21:57 KST에 Fastlane의 아카이브·내보내기·대조를 통과했다. 아카이브와 IPA 모두 `1.1.3 (37)`을 표시했다. IPA SHA-256은 `f8ec3d5a69ce2dee81018f2a9778117171c589dcbd9ede146b3ce637f1f0142c`이다.
 - 공개 `1.1.2 (36)` 업로드에 사용한 IPA와 비교해 번들 ID와 앱 이름, 배포 팀·프로필·서명 권한, 디버깅 비활성 상태, iPhone·iPad 지원과 최소 iOS 15.0이 일치했다. 패키지의 아이콘 PNG 2개와 개인정보 매니페스트 7개도 일치했다.
 - 서명 IPA의 실기기 동작과 Apple 업로드·처리는 미확인이다. 한국어 부제 ‘PDF 악보 뷰어·필기’의 App Store 적용은 검수 대기다. 다음 결정은 검증한 IPA의 비공개 TestFlight 업로드 여부다. 부제가 공개되면 표시일을 제외한 전후 7일의 대한민국 App Store 검색 소스 노출을 비교한다.
+
+### 11/30 iOS 1.1.3 빌드 37 TestFlight 사전 점검
+
+- 21:59 KST 기준 App Store Connect의 최신 공개본은 `1.1.2 (36)`이고 빌드 36은 `VALID`다. iOS 빌드 7개 중 가장 큰 번호는 36이며 37번 빌드와 1.1.3 초안은 없었다. 모든 빌드에 접근하는 내부 그룹이 한 곳이므로 처리된 빌드는 기존 내부 그룹에 자동으로 보일 수 있다. [Apple 내부 테스트 도움말](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers)
+- 제품 `601d5b09c`와 서명 IPA의 소스 확인, 공개본 대조, 로컬 메타데이터 생성은 통과했다. PDF 인쇄와 음원 파형이 파일 수정 시각을 읽지만 IPA의 앱 자체 개인정보 매니페스트에는 해당 사용 사유가 없다. Flutter SDK의 매니페스트에는 별도 선언이 있다. 같은 상태가 공개본에도 있었으며 이번 37번의 Apple 처리는 미확인이다. [Apple 필수 사용 사유 안내](https://developer.apple.com/documentation/BundleResources/describing-use-of-required-reason-api)
+- 업로드는 보류다. 다음 작업은 파일 접근 범위를 확인해 앱 자체 매니페스트에 필요한 사용 사유를 확정하는 것이다. 한국어 부제의 공개 시점과 검색 노출 비교 조건은 앞의 기록을 따른다.
