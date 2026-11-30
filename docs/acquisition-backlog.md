@@ -469,3 +469,9 @@ curl -sS --max-time 20 --get -o /dev/null -w 'IndexNow HTTP %{http_code}\n' \
 **선택한 변경은 한국어 부제 ‘PDF 악보 뷰어·필기’ 한 가지다.** 현재 첫 화면에 드러나지 않는 PDF 열람 용도를 앱 이름 바로 아래 전달한다. Apple은 검색 요소로 부제를 포함한다. 로컬 `in-c`의 `experiment/score-ko-subtitle-20261129` 커밋 `54d6dc821`을 다시 검증했다. 부제만 바뀐 커밋이며 Fastlane `prepare_ios_metadata`의 `mode:check`를 통과했다. 출시 소스는 `pending`이며 운영 상품에는 제출 전이다. [Apple의 검색 관련성 안내](https://developer.apple.com/app-store/search/)
 
 App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미설정으로 노출·최초 다운로드는 미조회다. 적용 시 한국 스토어에서 새 부제가 처음 표시된 날을 기록하고, 같은 국가·소스 조건으로 표시일을 뺀 전후 7일씩의 확정 데이터를 비교한다. 첫 판정 지표는 대한민국의 **App Store 검색 소스 노출**이다. 네 공개 검색어도 같은 API 조건으로 재조회한다. 전체 App Store 노출 32→100회와 최초 다운로드 3→5건은 기존 목표로 유지한다. [Apple의 발견 및 참여 보고서](https://developer.apple.com/documentation/analytics-reports/app-store-discovery-and-engagement)
+
+### 11/30 한국 App Store 부제 출시 검토본
+
+- 다음 iOS 출시 기준이 미정이어서 배포 매니페스트가 포함된 최신 로컬 커밋 `48d8a7abe`를 검토 기준으로 선택했다. 더 최근의 스코어 안정화 브랜치 커밋 `bfdaae7d1`에는 해당 매니페스트가 없었다. `54d6dc821`의 부제 한 줄만 별도 작업 트리 `score-ko-subtitle-release-review-20261130`에 적용했다. 로컬 브랜치는 `candidate/score-ko-subtitle-release-review-20261130`, 후보 커밋은 `6c4c5a2b70b3bb97a7b45167f5563bfe59e834be`다.
+- `deployment/apps/clef/ios-metadata.yaml`에서 한국어 부제만 ‘PDF 악보 뷰어·필기’로 바뀐 것을 바이트 단위로 확인했다. Fastlane `prepare_ios_metadata`의 `mode:check`를 통과했다. 한국 공개 상품의 설명에서 PDF 열람과 필기 기능을 재확인했다. 매니페스트는 기존 `1.1.2` 빌드 `36`, `source.state: pending`, `content.reviewed: false` 상태다. 실제 적용 전 다음 출시의 제품 소스 커밋·버전·빌드를 확정하고 메타데이터 검토를 마쳐야 한다. [한국 App Store 상품 페이지](https://apps.apple.com/kr/app/id6808164371)
+- 부제 표시일을 제외한 앞뒤 7일의 대한민국 App Store 검색 소스 노출을 우선 비교한다. `띠로리 스코어`·`PDF 악보`·`악보 뷰어`·`아이패드 악보`의 공개 API 응답은 보조 자료로 남긴다. 11/16~28 App Store Connect 조회는 Sales and Reports 키 미설정으로 미조회다. 전체 노출 32→100회와 최초 다운로드 3→5건은 기존 목표다.
