@@ -494,3 +494,8 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 
 - `22b3b48d7`로 빌드한 기존 iPad 설치본의 바이너리 체크섬을 대조했다. iPad Air 11형(M4)·iPadOS 26.5에서 등록된 파일 제공 위치의 PDF를 가져왔다. 가져오기·필기·닫았다 다시 열기·앱 재실행 후 필기 유지, 필기 포함 PDF 사본을 시스템 미리보기로 여는 XCTest 2개가 통과했다. 사본 첫 쪽의 획과 2~3쪽의 원본 대비 동일한 렌더링을 확인했다. 물리 기기와 파일 앱으로의 사본 저장 완료는 미확인이다.
 - 같은 제품 커밋으로 실행한 전체 Flutter RC 검사 7,906개가 통과했다. ‘PDF 악보 뷰어·필기’가 포함된 로컬 검토본은 `1c396d3d2`이며 Fastlane 검사 기록을 대조했다. **출시 버전·빌드 확정이 다음 결정**이고, 매니페스트는 `pending`이다. 부제 공개일을 제외한 전후 7일의 대한민국 App Store 검색 소스 노출을 비교한다.
+
+### 11/30 App Store Connect 버전·빌드 대조
+
+- 17:29 KST에 띠로리 스코어의 iOS 버전과 빌드를 읽었다. 최신 공개 버전은 `1.1.2`(`READY_FOR_DISTRIBUTION`)이며 연결된 빌드는 `36`(`VALID`)이다. 후속 iOS 버전 초안은 없었고 등록된 iOS 빌드 7개 중 가장 큰 번호는 `36`이었다. [Apple의 App Store 버전 조회](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-appstoreversions) · [Apple의 빌드 조회](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds)
+- 이전 버전 증가 방식과 현재 수정 범위를 기준으로 **iOS 1.1.3 빌드 37**을 다음 후보로 제안한다. 제품 소스 기준안 `22b3b48d7`, 한국어 부제 검토본 `1c396d3d2`, 매니페스트 `pending`을 현재 상태로 기록한다. 버전·빌드가 결정되면 선택한 제품 소스에 맞춰 출시 입력을 준비한다.
