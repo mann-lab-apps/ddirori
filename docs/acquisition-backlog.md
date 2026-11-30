@@ -450,3 +450,22 @@ curl -sS --max-time 20 --get -o /dev/null -w 'IndexNow HTTP %{http_code}\n' \
 같은 날짜 징글벨의 국내 조회 1회와 PDF 버튼 클릭 1회(1세션)를 확인했다. [같은 세션 분석](jingle-pdf-store-ga4-request.json)은 PDF 버튼 클릭 활성 사용자 1명과 후속 App Store 클릭 행 없음을 반환했다. 징글벨의 App Store 클릭 자체도 행이 없었다. 11/29 값은 집계 중이며 PDF 클릭은 파일 저장 완료를 의미하지 않는다.
 
 **4. 결정.** 목록까지는 색인됐으나 개별 곡의 색인이나 반복 PDF 클릭 증거가 아직 부족해 현재 운영 배치를 유지한다. 이번에는 백로그만 갱신했다. **12/2 KST에 징글벨의 첫 색인 여부를 우선 재확인**하고, 같은 점검에서 처리 시간이 지난 11/28~29 GA4를 다시 읽는다. 이때 해당 날짜의 행 유무와 저장된 클릭 비교를 갱신한다. App Store Connect MCP는 Sales and Reports 키 미설정으로 미조회다. App Store 노출 32→100회와 최초 다운로드 3→5건은 기존 목표다.
+
+### 11/30 한국 App Store 발견성과 부제 후보 재검증
+
+한국 공개 상품 1.1.2의 이름은 **띠로리 스코어**, 부제는 **악보 필기·튜너·메트로놈**이다. iPhone과 iPad의 첫 스크린샷에는 악보 보관함과 검색이, 두 번째에는 악보 페이지 위의 형광펜·손글씨와 필기 도구가 보인다. 공개 설명에도 PDF 가져오기·보기·필기가 명시돼 있다. [한국 App Store 상품 페이지](https://apps.apple.com/kr/app/id6808164371)
+
+11/29 기준선과 동일하게 Apple 공개 iTunes Search API에서 `country=KR`, `media=software`, `entity=software`, `limit=25`를 사용했다. 앱 ID `6808164371` 기준의 응답 목록이며 기기의 App Store 검색 순위와 노출 수는 각각 별도 측정값이다. [Apple 공개 검색 API](https://performance-partners.apple.com/search-api)
+
+| 검색어 | 반환된 앱 수 | 띠로리 스코어의 응답 내 위치 |
+| --- | ---: | --- |
+| 띠로리 스코어 | 1 | 첫 번째 |
+| PDF 악보 | 25 | 미포함 |
+| 악보 뷰어 | 24 | 미포함 |
+| 아이패드 악보 | 6 | 미포함 |
+
+같은 응답에서 OpenScore는 이름에 PDF 열람·필기를, SheetCue는 PDF 악보 연습을, CueFlip은 자동 페이지 넘김과 악보 열람을 드러냈다. OpenScore의 앱 이름에는 우리 후보와 같은 ‘PDF 악보 뷰어·필기’라는 기능 문구가 포함돼 있다. [OpenScore](https://apps.apple.com/kr/app/id6806447089) · [SheetCue](https://apps.apple.com/kr/app/id6773944737) · [CueFlip](https://apps.apple.com/kr/app/id6797384070)
+
+**선택한 변경은 한국어 부제 ‘PDF 악보 뷰어·필기’ 한 가지다.** 현재 첫 화면에 드러나지 않는 PDF 열람 용도를 앱 이름 바로 아래 전달한다. Apple은 검색 요소로 부제를 포함한다. 로컬 `in-c`의 `experiment/score-ko-subtitle-20261129` 커밋 `54d6dc821`을 다시 검증했다. 부제만 바뀐 커밋이며 Fastlane `prepare_ios_metadata`의 `mode:check`를 통과했다. 출시 소스는 `pending`이며 운영 상품에는 제출 전이다. [Apple의 검색 관련성 안내](https://developer.apple.com/app-store/search/)
+
+App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미설정으로 노출·최초 다운로드는 미조회다. 적용 시 한국 스토어에서 새 부제가 처음 표시된 날을 기록하고, 같은 국가·소스 조건으로 표시일을 뺀 전후 7일씩의 확정 데이터를 비교한다. 첫 판정 지표는 대한민국의 **App Store 검색 소스 노출**이다. 네 공개 검색어도 같은 API 조건으로 재조회한다. 전체 App Store 노출 32→100회와 최초 다운로드 3→5건은 기존 목표로 유지한다. [Apple의 발견 및 참여 보고서](https://developer.apple.com/documentation/analytics-reports/app-store-discovery-and-engagement)
