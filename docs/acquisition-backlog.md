@@ -499,3 +499,9 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 
 - 17:29 KST에 띠로리 스코어의 iOS 버전과 빌드를 읽었다. 최신 공개 버전은 `1.1.2`(`READY_FOR_DISTRIBUTION`)이며 연결된 빌드는 `36`(`VALID`)이다. 후속 iOS 버전 초안은 없었고 등록된 iOS 빌드 7개 중 가장 큰 번호는 `36`이었다. [Apple의 App Store 버전 조회](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-appstoreversions) · [Apple의 빌드 조회](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds)
 - 이전 버전 증가 방식과 현재 수정 범위를 기준으로 **iOS 1.1.3 빌드 37**을 다음 후보로 제안한다. 제품 소스 기준안 `22b3b48d7`, 한국어 부제 검토본 `1c396d3d2`, 매니페스트 `pending`을 현재 상태로 기록한다. 버전·빌드가 결정되면 선택한 제품 소스에 맞춰 출시 입력을 준비한다.
+
+### 11/30 iOS 1.1.3 빌드 37 로컬 출시 입력
+
+- `22b3b48d7`에 패키지·앱 표시 버전만 적용한 제품 커밋 `601d5b09c`를 만들었다. 매니페스트 커밋 `ea0075cdf`는 그 제품 커밋을 `pinned`로 고정했고, 한국어 부제 ‘PDF 악보 뷰어·필기’와 실제 출시 변경 문구를 담았다.
+- Fastlane으로 메타데이터를 검사하고 App Store 입력·계획을 생성했다. iOS 빌드 계획과 소스·서명 설정 사전 검사도 통과했다. 별도 공통 점검의 실패 코드 5개는 공개본 `1.1.2(36)`과 같았다. App Store 문구·신고·연락처·스크린샷 등의 검수는 대기이며, 37번 서명 IPA는 생성 전이다.
+- 다음 단계는 고정한 소스에서 iOS를 로컬 아카이브하고 공개본 IPA와 대조하는 것이다. 부제 적용 후에는 표시일을 제외한 전후 7일의 대한민국 App Store 검색 소스 노출을 비교한다.
