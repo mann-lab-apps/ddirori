@@ -545,3 +545,9 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 
 - 22:51 KST에 공개 빌드 36의 수출 규정 응답을 다시 읽었다. 빌드 37은 여전히 미등록이며, 두 IPA의 암호화 신고 관련 plist 필드, 포함 프레임워크 및 Runner 링크 목록이 일치했다. 빌드 37 자체의 수출 규정 응답은 처리 상태 조회 시 확인한다. [Apple의 암호화 속성 안내](https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption)
 - 물리 iOS 기기는 로컬 장치 조회에서 발견되지 않았다. 기존 QA 악보로 36→37 업데이트 후 필기·저장 쪽·세트리스트 유지, 필기 사본 공유, 음성 검색 권한을 확인하는 절차를 준비했다. 내부 TestFlight 업로드는 승인 대기다.
+
+### 12/1 한국 App Store 부제 실험의 공개 기준선 갱신
+
+- 22:55 KST 기준 공개 상품은 `1.1.2`, ‘띠로리 스코어’, ‘악보 필기·튜너·메트로놈’이다. 준비된 새 부제는 ‘PDF 악보 뷰어·필기’다. [한국 App Store 상품](https://apps.apple.com/kr/app/id6808164371)
+- Apple 공개 검색 API의 이전 조건을 재사용했다. ‘띠로리 스코어’는 1개 중 첫 번째였고 ‘PDF 악보’, ‘악보 뷰어’, ‘아이패드 악보’는 각각 25·24·6개 응답에 미포함으로 11/30과 같았다. `entity=iPadSoftware` 응답은 같은 순서로 1·24·23·3개였으며 ‘띠로리 스코어’에서만 등장했다. [Apple 공개 검색 API](https://performance-partners.apple.com/search-api)
+- 11/22~28 한국 App Store 노출 및 최초 다운로드는 Sales and Reports 키 미설정으로 미조회다. 다음 판정은 새 부제 표시일을 뺀 앞뒤 7일의 한국 App Store 검색 소스 노출로 한다. App Store 노출 32→100회와 최초 다운로드 3→5건 목표를 유지한다.
