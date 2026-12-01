@@ -540,3 +540,8 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 
 - 22:41 KST에 App Store Connect에서 공개 `1.1.2 (36)`, 빌드 37 미등록과 모든 빌드에 접근하는 내부 그룹 한 곳을 확인했다. 제품 `d56ce8ff1`의 IPA SHA-256 `e2a550a7f38a85730b51b143b34d3820b78a23f4c7b75fe9ad065a48af15bd88`을 기존 내보내기 기록과 대조했고 Fastlane 사전 검사·공개본 대조·메타데이터 생성을 통과했다. [운영 개인정보 처리방침](https://in-c.mannlab.app/clef-and-staff/privacy.html)의 수정 문구도 확인했다.
 - 확인한 IPA의 내부 TestFlight 업로드 승인 대기다. 승인 뒤 빌드 가용성을 다시 읽고, 업로드한 빌드의 Apple 처리와 내부 베타 상태를 확인한다.
+
+### 12/1 빌드 37 수출 규정과 내부 기기 확인 준비
+
+- 22:51 KST에 공개 빌드 36의 수출 규정 응답을 다시 읽었다. 빌드 37은 여전히 미등록이며, 두 IPA의 암호화 신고 관련 plist 필드, 포함 프레임워크 및 Runner 링크 목록이 일치했다. 빌드 37 자체의 수출 규정 응답은 처리 상태 조회 시 확인한다. [Apple의 암호화 속성 안내](https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption)
+- 물리 iOS 기기는 로컬 장치 조회에서 발견되지 않았다. 기존 QA 악보로 36→37 업데이트 후 필기·저장 쪽·세트리스트 유지, 필기 사본 공유, 음성 검색 권한을 확인하는 절차를 준비했다. 내부 TestFlight 업로드는 승인 대기다.
