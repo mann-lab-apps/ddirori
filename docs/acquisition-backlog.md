@@ -535,3 +535,8 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 - 공개 빌드 `1.1.2 (36)`과 후보 `1.1.3 (37)`의 IPA 목적 문구가 둘 다 튜너와 기기 내 음성 검색을 안내하는 것을 확인했다. 두 용도를 공개 정책에도 안내하도록 마이크 문단을 수정했다. 기준과 후보의 빌드 산출물 105개를 대조해 정책 HTML 한 파일의 차이를 확인했고 SEO 검사 20페이지를 통과했다.
 - 사용자 승인 후 `in-c`의 `ae9c2ab91`을 원격 `main`에 반영했다. GitHub Pages 빌드와 배포가 성공했다. 16:34 KST에 운영 URL HTTP 200, 새 마이크 문구와 대표 URL을 확인했다. 운영 본문의 SHA-256은 로컬에서 검증한 정책 HTML과 일치했다. [GitHub Actions](https://github.com/mann-lab-apps/in-c/actions/runs/46599305929) · [운영 정책](https://in-c.mannlab.app/clef-and-staff/privacy.html)
 - 다음 결정은 서명된 빌드 37의 내부 TestFlight 업로드 승인 여부다. 한국어 부제의 공개 후 검색 노출 비교 조건은 앞의 기록을 따른다.
+
+### 12/1 빌드 37 내부 TestFlight 업로드 전 재확인
+
+- 22:41 KST에 App Store Connect에서 공개 `1.1.2 (36)`, 빌드 37 미등록과 모든 빌드에 접근하는 내부 그룹 한 곳을 확인했다. 제품 `d56ce8ff1`의 IPA SHA-256 `e2a550a7f38a85730b51b143b34d3820b78a23f4c7b75fe9ad065a48af15bd88`을 기존 내보내기 기록과 대조했고 Fastlane 사전 검사·공개본 대조·메타데이터 생성을 통과했다. [운영 개인정보 처리방침](https://in-c.mannlab.app/clef-and-staff/privacy.html)의 수정 문구도 확인했다.
+- 확인한 IPA의 내부 TestFlight 업로드 승인 대기다. 승인 뒤 빌드 가용성을 다시 읽고, 업로드한 빌드의 Apple 처리와 내부 베타 상태를 확인한다.
