@@ -605,3 +605,10 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 웹 커밋은 `b90b3d2`다. 09:08 KST [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46776221537)의 빌드와 배포가 성공했다. 운영 아리랑 대표 URL과 사이트맵은 HTTP 200, PDF 범위 요청은 206을 반환했다. 자체 대표 URL, PDF·App Store 이벤트, 목록 링크와 목록·아리랑의 `2026-12-02` 사이트맵 날짜를 확인했다. 운영 IndexNow 확인 파일은 HTTP 200이고 저장된 값과 일치했다. 09:10 KST에 아리랑 대표 URL을 IndexNow로 **한 번** 통지했고 응답은 HTTP 200이었다. 인증 값은 기록하지 않는다.
 
 **다음 판정은 12/9 KST**다. Search Console에서 11/30~12/6 PT의 목록과 색인된 개별 곡의 첫 7일 확정 노출·클릭·검색어, 아리랑의 발견·색인 상태를 읽는다. 개별 곡에 노출 또는 검색어가 한 건이라도 생기면 질문 적합성을 보고 제목이나 본문 한 곳을 개선하고, 계속 0이면 현재 여섯 곡 운영을 유지한다. 같은 날 처리 시간이 지난 11/30~12/1 GA4도 다시 읽어 반복 PDF 세션과 후속 스토어 이동 여부를 분리한다.
+
+### 12/2 아리랑 공개 직후 운영·브라우저 확인
+
+- 14:22 KST에 아리랑 페이지·목록·사이트맵·PDF·Studio 악보 데이터가 모두 HTTP 200인 것을 확인했다. 아리랑의 자체 대표 URL, Studio 뷰어, 두 버튼 이벤트와 목록 링크, 목록·아리랑의 12/2 사이트맵 수정일을 대조했다. 운영 PDF와 Studio JSON은 배포 커밋의 파일과 바이트 단위로 일치했다. 09:10 KST의 IndexNow 접수 기록을 재사용했다. [운영 아리랑](https://ddirori.com/score/sheet-music/arirang/) · [Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/46776221537)
+- 오전 실행의 브라우저 공백을 확인하기 위해 실제 배포 커밋 `b90b3d2`로 로컬 검증을 다시 실행했다. 정적 검증, Chromium 56개 레이아웃의 418개 검사와 Studio 분석 이벤트 브라우저 검사가 통과했다.
+- Search Console에서 아리랑은 Google에 아직 알려지지 않았고 마지막 크롤링과 Google 대표 URL이 없었다. 12/1 PT 확정 실적은 그 날짜가 끝나기 전 조회로 합계·검색어 행이 없었다. GA4의 12/2 KST 한국 조회·PDF 클릭·스토어 이동도 모두 행이 없었고 공개 당일 집계 대기다. [Search Console 확정 데이터 기준](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
+- 다음 판단은 예정된 후속 점검에서 확정 기간을 확인한 뒤 아리랑의 첫 색인과 한국 웹 검색 노출·클릭을 다시 읽는 것이다. 12/8 오전 9시는 후속 예약의 가장 이른 실행 시각이다. 오전 기록의 12/9 판정은 확정 데이터 가용성에 맞춘다.
