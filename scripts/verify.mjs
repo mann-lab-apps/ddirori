@@ -34,7 +34,7 @@ const score=fs.readFileSync(path.join(dist,'score/index.html'),'utf8');
 const catalog=fs.readFileSync(path.join(dist,catalogPath,'index.html'),'utf8');
 assert(score.includes(`href="${base}/${catalogPath}"`), 'Score links to the free sheet catalog');
 assert(catalog.includes('<title>무료 피아노 악보 PDF | 띠로리</title>'));
-assert(catalog.includes('name="description" content="징글벨, 나비야, 고향의 봄'));
+assert(catalog.includes('name="description" content="아리랑, 징글벨, 나비야, 고향의 봄'));
 assert(catalog.includes(`href="${base}/${sheetPath}"`));
 assert.equal((score.match(/data-track-event="score_store_click"/g)||[]).length,3);
 assert.equal((score.match(/href="https:\/\/apps.apple.com\/kr\/app\/id6808164371"/g)||[]).length,3);

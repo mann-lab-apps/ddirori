@@ -37,12 +37,13 @@ const nestedRoutes={
 // Update a route's date when its main content changes, independently of deploys.
 const sitemapLastModified = {
   'score-ipad-pdf': '2026-11-29',
-  'score-catalog': '2026-11-29',
+  'score-catalog': '2026-12-02',
   'score-bach-prelude': '2026-11-29',
   'score-jingle-bells': '2026-11-29',
   'score-nabiya': '2026-11-29',
   'score-silent-night': '2026-11-29',
   'score-hometown-spring': '2026-11-29',
+  'score-arirang': '2026-12-02',
 };
 const routePath=name=>nestedRoutes[name]??name;
 const destination=name=>name==='index'?`${base}/`:`${base}/${routePath(name)}/`;

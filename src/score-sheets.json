@@ -58,5 +58,20 @@
     "practice": "마디 끝에 나오는 점2분음표는 세 박 동안 누르고, 4분쉼표에서는 한 박 쉬세요. 첫 네 마디가 익숙해지면 다음 줄도 같은 속도로 이어서 쳐 보세요.",
     "sourceName": "한국저작권위원회 공유마당",
     "sourceUrl": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200030&wrtSn=9021794"
+  },
+  "score-arirang": {
+    "slug": "arirang",
+    "title": "아리랑",
+    "credits": "한국 민요 · 본조아리랑",
+    "meter": "3/4",
+    "description": "한국 민요 본조아리랑의 후렴과 한 절을 다장조 한 손 피아노로 연주해 보세요. 한글 계이름이 붙은 16마디와 무료 PDF를 제공합니다.",
+    "measures": 16,
+    "legend": "한 손으로 연습하기 쉽게 리듬을 정리한 선율이에요. 솔′은 첫 마디의 솔보다 한 옥타브 높아요.",
+    "practiceTitle": "첫 여덟 마디의 후렴부터 연습해 보세요",
+    "practice": "한 마디를 하나·둘·셋으로 세면서 첫 네 마디를 천천히 쳐 보세요. 8마디의 도와 16마디의 도는 세 박을 모두 누르고, 9마디로 넘어갈 때는 손을 높은 솔 쪽으로 옮기세요.",
+    "sourceName": "국립민속박물관 · 본조아리랑의 유래",
+    "sourceUrl": "https://folkency.nfm.go.kr/topic/detail/6290",
+    "width": 868,
+    "height": 1228
   }
 }

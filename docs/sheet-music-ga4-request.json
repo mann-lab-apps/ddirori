@@ -75,7 +75,12 @@
                 "/score/sheet-music/bach-bwv-846/",
                 "/score/sheet-music/bach-bwv-846/index",
                 "/score/sheet-music/bach-bwv-846/index.html",
-                "/score-bach-prelude.html"
+                "/score-bach-prelude.html",
+                "/score/sheet-music/arirang",
+                "/score/sheet-music/arirang/",
+                "/score/sheet-music/arirang/index",
+                "/score/sheet-music/arirang/index.html",
+                "/score-arirang.html"
               ],
               "case_sensitive": true
             }

@@ -47,6 +47,19 @@
     "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
+    "asset": "arirang.pdf",
+    "source": "docs/scores/arirang.musicxml",
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5",
+    "reference": "https://folkency.nfm.go.kr/topic/detail/6290",
+    "edition": "New one-hand arrangement of the historical Bonjo Arirang melody. Historical melodic comparison: Lee So-young, ART001778638, example 10, Chae Dong-won (1930). Korean note names replace sung text."
+  },
+  {
+    "asset": "arirang.png",
+    "source": "arirang.pdf",
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
+  },
+  {
     "asset": "bach-bwv-846-prelude.pdf",
     "source": "docs/scores/bach-bwv-846.musicxml",
     "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
