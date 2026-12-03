@@ -632,3 +632,10 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 - 배포 전 Search Console의 11/26~12/1 PT 대한민국 확정 데이터에서 여섯 곡 모두 이미지 검색 노출 0회·클릭 0회를 반환했고 검색어별 행은 없었다. 독립적인 웹 검색에서는 고향의 봄이 ‘고향의봄 계이름’으로 노출 1회·클릭 0회였다. 현재 페이지 제목과 본문에 한글 계이름이 이미 안내돼 있다.
 - 커밋 `dd269ae`의 로컬 운영·스테이징 빌드와 기존 정적 검증을 통과했다. [GitHub Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/47029313704)는 12:39 KST에 성공했다. 운영 사이트맵은 빌드본과 일치했고 대표 페이지·PNG 각각 6개가 HTTP 200을 반환했다. 각 페이지의 대표 URL과 HTML 미리보기를 사이트맵의 연결과 대조했다. [운영 사이트맵](https://ddirori.com/sitemap.xml)
 - 12/14 KST에 Google이 배포 뒤 사이트맵을 다시 읽었는지 확인하고, 동일한 여섯 URL·국가에서 12/3~8 PT의 확정 이미지 검색 노출·클릭을 읽는다. 사이트맵 재수집이 늦으면 그 이후의 첫 6일로 관찰 기간을 옮긴다. 이미지 검색에서 첫 클릭이 생기면 해당 곡의 GA4 방문과 PDF 클릭을 함께 확인한다. 현재는 배포 직후 관찰 전이다.
+
+### 12/3 고향의 봄 첫 네 마디 계이름
+
+- 배포 전 11/26~12/1 PT 대한민국 Google 웹 검색에서 [고향의 봄](https://ddirori.com/score/sheet-music/gohyangui-bom/)은 ‘고향의봄 계이름’으로 노출 1회·클릭 0회였다. 제목과 악보에 있던 계이름을 HTML 연습 안내에서도 읽을 수 있게 첫 네 마디와 마지막 마디의 박자를 적었다. 검색어 한 건을 방문자가 찾는 내용의 단서로 사용했다. [Google 콘텐츠 안내](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- Studio JSON과 MusicXML에서 계이름 및 넷째 마디의 세 박 지속·한 박 쉼을 대조했다. 운영·스테이징 빌드와 정적 검증, 320~1440px 브라우저 검증 56개 레이아웃·418개 검사를 통과했다. PDF와 App Store 클릭의 기존 이벤트도 브라우저 검증에 포함했다. 새 문구의 글자는 기존 웹 글꼴에 모두 있었다.
+- 커밋 `866af4a`의 GitHub Pages 배포가 13:03 KST에 성공했다. 공개 HTML·PDF·사이트맵이 각각 HTTP 200이며 빌드본과 일치했다. 사이트맵의 해당 곡 수정일을 12/3으로 갱신했다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/47032236007)
+- 12/14 KST 점검에서 배포 후 재크롤링을 확인하고, 같은 곡의 대한민국 웹 검색 확정분에서 계이름 관련 노출·클릭을 읽는다. 재크롤링이 늦으면 이후 첫 6일을 본다. 이 페이지에도 같은 날 이미지 실험을 적용했으므로 Search Console의 웹·이미지 유형별 실적을 각각 읽고, GA4 조회만으로 각 변경의 효과를 추정하기는 어렵다.
