@@ -707,3 +707,10 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 현재 [아리랑](https://ddirori.com/score/sheet-music/arirang/)은 Google에서 색인됐고 대표 URL이 일치한다. 마지막 크롤링은 12/3 13:57 KST다. 위 표의 노출 기간은 이 크롤링보다 앞선다.
 
 [주간 MCP 요청](score-weekly-metrics-requests.json)에서 `ga4` 항목은 각각 `run_report`, `search_console` 항목은 각각 `get_score_search_status`, `app_store` 항목은 `get_score_acquisition`의 인수로 사용한다. 12/9 KST에는 같은 필터로 날짜를 **11/30~12/6**으로 바꾸고, 아리랑에 국내 검색 노출이 처음 나타났는지 우선 확인한다. 웹 이벤트는 건수를 보고 페이지별 세션을 합산하지 않는다. 스토어 화면을 사용할 수 있을 때 전체 노출과 최초 다운로드를 같은 기간·국가로 읽는다. API 목록 노출을 화면의 전체 노출과 비교할 때는 정의부터 대조한다. [스토어 조회 기준](app-store-analytics.md)
+
+### 12/3 무료 악보 PDF 클릭 이후 같은 세션의 스토어 이동
+
+- [GA4 순서 조회](free-score-pdf-store-ga4-request.json)를 `run_funnel_report`에 전달한다. PDF 단계는 출시된 여섯 곡의 대표 경로와 웹 별칭, 스토어 단계는 운영 사이트 전체의 `score_store_click`이다. 대한민국·운영 호스트·기존 QA 제외 조건을 두 단계에 적용한다. 이후 이벤트는 같은 세션에서 순서대로 발생해야 하며 사이에 다른 이벤트가 있어도 된다. [GA4 사용자 순서 세그먼트](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1alpha/properties/runFunnelReport#usersegmentsequencegroup)
+- 양성 대조에서 11/29 KST 징글벨 페이지 조회 후 같은 세션에서 PDF 버튼을 누른 활성 사용자 **1명**이 확인됐다. 같은 기간의 독립 이벤트 보고서에서는 징글벨 PDF 클릭 1회였다.
+- 11/23~29 KST 전체 곡의 PDF 클릭 **2회·2세션·활성 사용자 1명**을 확인했다. 같은 세션에서 PDF 클릭 뒤 스토어 버튼을 누른 사용자 세그먼트에는 행이 없었다. 주간 이벤트 집계의 지원 페이지 스토어 클릭 1회는 해당 순서 조회에서 연결이 확인되지 않았다. 12/1~3 조회는 두 세그먼트 모두 빈 행·집계 대기다.
+- `funnel_table`의 `Published score PDF click` 단계에서 `PDF click users`와 `PDF then store in same session`의 활성 사용자 수를 읽는다. 클릭·세션·사용자 수를 따로 기록한다. 12/9 KST 주간 점검에서 기간을 11/30~12/6으로 바꾸어 재조회한다. 현재 배치를 유지하고, PDF 클릭이 여러 사용자에서 반복된 뒤 후속 스토어 이동이 계속 비어 있으면 버튼 동선을 다시 검토한다.
