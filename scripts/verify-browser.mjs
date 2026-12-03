@@ -14,6 +14,7 @@ const carolPath='score/sheet-music/christmas-carols/';
 const metronomePath='score/tools/metronome/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
+const twinklePath='score/sheet-music/twinkle-twinkle/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
 const pages=['index','studio','score','score-ipad-pdf','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
@@ -147,6 +148,13 @@ try{
  check('Studio renders the Korean note names',await viewerFrame.locator('.notation-lyric').count()===97);
  await viewerFrame.getByRole('button',{name:'원본 크기'}).click();
  check('The embedded score can return to fit width',await viewerFrame.getByRole('button',{name:'폭 맞춤'}).isVisible());
+ await page.goto(new URL(catalogPath,base).href);
+ await page.locator('[aria-labelledby="beginner-scores"]').getByRole('link',{name:'작은별',exact:true}).click();
+ await page.waitForURL(new URL(twinklePath,base).href);
+ await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
+ check('Twinkle Twinkle renders all 42 notes and Korean labels in the Studio viewer',
+   await viewerFrame.locator('.notation-preview svg .vf-notehead').count()===42 &&
+   await viewerFrame.locator('.notation-lyric').count()===42);
  await page.addInitScript(()=>{
    window.scheduledClicks=[];
    const makeOscillator=AudioContext.prototype.createOscillator;
@@ -280,22 +288,24 @@ try{
    return events.length===1&&events[0][2].location==='web_metronome';
  }));
  await measured.getByRole('button',{name:'정지',exact:true}).click();
- await measured.goto(new URL(hometownPath,'https://ddirori.com/').href);
- await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
- await measured.evaluate(()=>document.addEventListener('click',event=>{
-   if(event.target.closest('a[data-track-event]')) event.preventDefault();
- }));
- await measured.getByRole('link',{name:'무료 PDF 받기'}).click();
- await measured.locator('[data-track-location="sheet_practice"]').click();
- check('Korean score tracks the PDF and app actions separately',await measured.evaluate(()=>{
-   const events = window.dataLayer.filter(args=>args[0]==='event');
-   return events.length===2 &&
-     events[0][1]==='score_pdf_download_click' &&
-     events[0][2].link_url.endsWith('/gohyangui-bom.pdf') &&
-     events[1][1]==='score_store_click' &&
-     events[1][2].link_url==='https://apps.apple.com/kr/app/id6808164371' &&
-     events.every(args=>args[2].content_slug==='gohyangui-bom');
- }));
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle']]) {
+   await measured.goto(new URL(route,'https://ddirori.com/').href);
+   await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+   await measured.evaluate(()=>document.addEventListener('click',event=>{
+     if(event.target.closest('a[data-track-event]')) event.preventDefault();
+   }));
+   await measured.getByRole('link',{name:'무료 PDF 받기'}).click();
+   await measured.locator('[data-track-location="sheet_practice"]').click();
+   check(`${slug} tracks the PDF and app actions separately`,await measured.evaluate(slug=>{
+     const events = window.dataLayer.filter(args=>args[0]==='event');
+     return events.length===2 &&
+       events[0][1]==='score_pdf_download_click' &&
+       events[0][2].link_url.endsWith(`/${slug}.pdf`) &&
+       events[1][1]==='score_store_click' &&
+       events[1][2].link_url==='https://apps.apple.com/kr/app/id6808164371' &&
+       events.every(args=>args[2].content_slug===slug);
+   },slug));
+ }
  await measured.goto('https://ddirori.com/?utm_source=qa&utm_medium=test&utm_campaign=studio_discovery');
  await measured.locator('.hero-home-actions a[href$="/studio/#download"]').click();
  await measured.waitForURL('https://ddirori.com/studio/#download');

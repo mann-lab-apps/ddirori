@@ -37,7 +37,7 @@ const catalog=fs.readFileSync(path.join(dist,catalogPath,'index.html'),'utf8');
 assert(score.includes(`href="${base}/${catalogPath}"`), 'Score links to the free sheet catalog');
 assert(catalog.includes('<title>쉬운 피아노 악보 · 무료 PDF와 계이름 | 띠로리</title>'));
 const beginner = catalog.match(/<section[^>]+aria-labelledby="beginner-scores"[\s\S]*?<\/section>/)?.[0] ?? '';
-for (const slug of ['nabiya', 'jingle-bells', 'gohyangui-bom']) {
+for (const slug of ['nabiya', 'twinkle-twinkle', 'jingle-bells', 'gohyangui-bom']) {
   assert(beginner.includes(`href="${base}/${catalogPath}${slug}/"`), `Beginners can open ${slug}`);
 }
 assert(beginner.includes(`href="${base}/${metronomePath}"`));

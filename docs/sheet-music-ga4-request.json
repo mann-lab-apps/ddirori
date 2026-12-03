@@ -80,7 +80,12 @@
                 "/score/sheet-music/arirang/",
                 "/score/sheet-music/arirang/index",
                 "/score/sheet-music/arirang/index.html",
-                "/score-arirang.html"
+                "/score-arirang.html",
+                "/score/sheet-music/twinkle-twinkle",
+                "/score/sheet-music/twinkle-twinkle/",
+                "/score/sheet-music/twinkle-twinkle/index",
+                "/score/sheet-music/twinkle-twinkle/index.html",
+                "/score-twinkle-twinkle.html"
               ],
               "case_sensitive": true
             }

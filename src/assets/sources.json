@@ -60,6 +60,19 @@
     "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
+    "asset": "twinkle-twinkle.pdf",
+    "source": "docs/scores/twinkle-twinkle.musicxml",
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5",
+    "reference": "https://dme.mozarteum.at/DME/nma/nma_cont.php?gen=edition&l=1&p1=49&vsep=199",
+    "edition": "New one-hand, C-major arrangement of the French traditional melody also used in Mozart K.265. The score uses simplified rhythm and Korean note names."
+  },
+  {
+    "asset": "twinkle-twinkle.png",
+    "source": "twinkle-twinkle.pdf",
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
+  },
+  {
     "asset": "bach-bwv-846-prelude.pdf",
     "source": "docs/scores/bach-bwv-846.musicxml",
     "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
