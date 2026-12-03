@@ -171,6 +171,25 @@ figure{margin:0}
 .score-metronome-panel .actions { gap: 10px; }
 .score-metronome-panel .caption { margin-top: 14px; }
 
+.score-bpm .score-guide-intro { margin-bottom: clamp(24px, 4vw, 48px); }
+.score-bpm-reading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--action);
+  font-variant-numeric: tabular-nums;
+}
+.score-bpm-reading output {
+  color: var(--ink);
+  font-size: clamp(56px, 10vw, 92px);
+  font-weight: 720;
+  line-height: 1;
+}
+.score-bpm-reading span { font-weight: 700; }
+.score-bpm-panel [data-bpm-tap] { touch-action: manipulation; }
+.score-bpm-panel .score-bpm-practice { margin-top: 12px; }
+.score-bpm-examples { margin-top: clamp(24px, 4vw, 48px); }
+
 .score-sheet-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);

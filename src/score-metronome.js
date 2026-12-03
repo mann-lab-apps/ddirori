@@ -1,4 +1,5 @@
 import { trackEvent } from './analytics.js';
+import { createTapTempo } from './tap-tempo.js';
 
 const bpmInput = document.querySelector('#metronome-bpm');
 const range = document.querySelector('#metronome-range');
@@ -14,7 +15,7 @@ let context;
 let timer = null;
 let nextTime;
 let nextBeat = 0;
-let tapTimes = [];
+const tapTempo = createTapTempo();
 
 function renderBeats() {
   const beats = Array.from({ length: Number(meter.value) }, () => document.createElement('span'));
@@ -137,16 +138,16 @@ meter.addEventListener('change', () => {
   if (timer !== null) resetBeatClock();
 });
 tap.addEventListener('click', () => {
-  const now = performance.now();
-  if (!tapTimes.length || now - tapTimes.at(-1) > 1600) tapTimes = [];
-  tapTimes.push(now);
-  tapTimes = tapTimes.slice(-5);
-  if (tapTimes.length > 1) {
-    const duration = now - tapTimes[0];
-    if (duration > 0) setTempo(60000 * (tapTimes.length - 1) / duration);
-  }
+  const { bpm } = tapTempo.tap();
+  if (bpm !== null) setTempo(bpm);
 });
 window.addEventListener('pagehide', () => {
   if (timer !== null) stop();
 });
 renderBeats();
+const requestedTempo = new URLSearchParams(location.search).get('bpm') ?? '';
+if (/^\d{2,3}$/.test(requestedTempo) &&
+    Number(requestedTempo) >= Number(range.min) &&
+    Number(requestedTempo) <= Number(range.max)) {
+  setTempo(Number(requestedTempo));
+}

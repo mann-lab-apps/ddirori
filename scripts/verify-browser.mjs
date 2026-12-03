@@ -11,6 +11,7 @@ const browser=await chromium.launch({headless:true,...(process.env.DDIRORI_BROWS
 const scoreGuidePath='score/guides/ipad-pdf/';
 const chordsPath='score/guides/piano-chords/';
 const guitarPath='score/guides/guitar-tuning/';
+const bpmPath='score/guides/bpm/';
 const catalogPath='score/sheet-music/';
 const carolPath='score/sheet-music/christmas-carols/';
 const metronomePath='score/tools/metronome/';
@@ -18,7 +19,7 @@ const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
 const twinklePath='score/sheet-music/twinkle-twinkle/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-guitar-tuning','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -32,7 +33,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-guitar-tuning':guitarPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-guitar-tuning':guitarPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -44,7 +45,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-guitar-tuning','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
@@ -250,6 +251,10 @@ try{
  await noJs.goto(new URL(guitarPath,base).href);
  check('The six guitar pitches have native, non-autoplay audio controls without JavaScript',
    await noJs.locator('audio[controls][preload="none"]:not([autoplay])').count()===6);
+ await noJs.goto(new URL(bpmPath,base).href);
+ check('Without JavaScript the BPM instructions and metronome link remain available',
+   await noJs.getByRole('button',{name:'박에 맞춰 누르기'}).isDisabled() &&
+   await noJs.getByRole('link',{name:'메트로놈에서 연습하기'}).isVisible());
  // Exercise the real production-host gate without sending any QA hits to Google.
  const measured=await browser.newPage();
  await measured.route('https://ddirori.com/**',async route=>{
@@ -347,6 +352,49 @@ try{
      events[2][1]==='score_store_click' && events[2][2].link_url.endsWith('/id6808164371') &&
      events.every(([, , params])=>params.location==='guitar_tuning_guide');
  }));
+ await measured.goto(new URL(bpmPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.evaluate(()=>{
+   window.bpmTapTime=0;
+   performance.now=()=>window.bpmTapTime;
+   document.addEventListener('click',event=>{
+     if(event.target.closest('[data-bpm-practice]'))event.preventDefault();
+   });
+ });
+ const tapBpm=measured.getByRole('button',{name:'박에 맞춰 누르기'});
+ const bpmValue=measured.locator('[data-bpm-value]');
+ const practiceBpm=measured.getByRole('link',{name:'메트로놈에서 연습하기'});
+ await tapBpm.focus(); await measured.keyboard.press('Enter');
+ check('First tap leaves BPM blank and the practice link untracked',await bpmValue.textContent()==='—' &&
+   await practiceBpm.getAttribute('data-track-event')===null);
+ for(const time of [500,1000,1500]){
+   await measured.evaluate(time=>{window.bpmTapTime=time;},time);
+   await measured.keyboard.press('Enter');
+ }
+ const practiceHref=await practiceBpm.getAttribute('href');
+ check('Repeated half-second keyboard taps measure 120 BPM',await bpmValue.textContent()==='120');
+ check('The measured tempo is carried in the metronome URL',practiceHref==='https://ddirori.com/score/tools/metronome/?bpm=120');
+ await practiceBpm.click();
+ check('One reading per sequence and one practice link click are tracked',await measured.evaluate(()=>{
+   const events=window.dataLayer.filter(([command])=>command==='event');
+   return events.length===2 && events[0][1]==='score_bpm_measure' &&
+     events[1][1]==='score_bpm_metronome_click' && events[1][2].link_url.endsWith('/metronome/?bpm=120') &&
+     events.every(([, , params])=>params.location==='bpm_guide');
+ }));
+ await measured.evaluate(()=>{window.bpmTapTime=3201;});
+ await tapBpm.click();
+ check('A gap beyond 1.6 seconds begins a new sequence',await bpmValue.textContent()==='—' &&
+   !(await practiceBpm.getAttribute('href')).includes('?bpm=') && await practiceBpm.getAttribute('data-track-event')===null);
+ await measured.evaluate(()=>{window.bpmTapTime=3301;});
+ await tapBpm.click();
+ check('An out-of-range tempo is explained without forwarding it',await bpmValue.textContent()==='—' &&
+   (await measured.locator('[data-bpm-help]').textContent()).includes('40~220'));
+ await measured.getByRole('button',{name:'다시 재기'}).click();
+ check('Reset clears the reading and returns keyboard focus',await bpmValue.textContent()==='—' &&
+   await tapBpm.evaluate(element=>document.activeElement===element));
+ await measured.goto(practiceHref);
+ check('Metronome applies the passed 120 BPM in both controls',await measured.locator('#metronome-bpm').inputValue()==='120' &&
+   await measured.locator('#metronome-range').inputValue()==='120');
  for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
