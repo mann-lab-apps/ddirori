@@ -722,3 +722,12 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 - [쉬운 피아노 악보](https://ddirori.com/score/sheet-music/)에는 나비야 첫 네 마디, 징글벨 17~20마디, 고향의 봄 첫 네 마디 순서와 연습 포인트를 추가했다. 악보 목록에서 각 곡의 조판 악보와 무료 PDF를 열 수 있다.
 - `9fe6fa8`의 운영·스테이징 정적 검증과 Chromium 64개 레이아웃·474개 검사를 통과했다. iPhone 15·iPad Pro 11 WebKit 에뮬레이션에서도 터치 재생·정지를 확인했다. 14:15 KST GitHub Pages 배포 뒤 두 운영 페이지와 메트로놈 스크립트·사이트맵·세 곡 링크가 빌드본과 일치했다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/47041195053)
 - 검색 실적은 두 대표 URL의 대한민국 확정 노출·클릭을 각각 읽는다. 메트로놈 사용은 실제 재생을 시작했을 때의 `score_metronome_start`, 악보 사용은 기존 곡의 `score_pdf_download_click`을 확인한다. 새 메트로놈 주소는 공개 전 HTTP 404였고 공개 이후 실적은 관찰 전이다.
+
+### 12/3 작은별 한 손 피아노 악보 공개
+
+- ‘작은별 악보’와 ‘작은별 피아노 악보’로 검색한 사람이 한글 계이름을 읽고 악보를 바로 열 수 있다는 가설이다. 네이버 데이터랩의 동일 비교군에서 11/26~12/2의 7일 평균 상대지수는 작은별 15.42, 무료 피아노 악보 15.30, 쉬운 피아노 악보 53.56이었다. 비교군 내 기간 최댓값을 100으로 정규화한 지수다. [데이터랩 원자료](https://datalab.naver.com/keyword/trendResult.naver?hashKey=N_36a98bab41f0f826b5e9ce80cc414f6b)
+- 프랑스 전래 선율을 모차르트 K.265 주제와 대조했다. 다장조 오른손 선율 12마디를 정리해 첫 두 마디를 ‘도·도·솔·솔’, ‘라·라·솔’로 안내했다. 두 번째 마디 마지막 솔은 두 박이다. [원곡 자료](https://dme.mozarteum.at/DME/nma/nma_cont.php?gen=edition&l=1&p1=49&vsep=199) · [MusicXML 소스](scores/twinkle-twinkle.musicxml)
+- Studio 0.1.0-alpha.47(`5609c90a9`)에서 MusicXML을 가져와 출력 설정을 조정하고 프로젝트 저장과 PDF 변환을 실행했다. 스튜디오 웹 뷰어와 A4 한 장 PDF의 42개 계이름을 대조했다. PDF는 네 마디씩 세 줄이다. [작은별 공개 페이지](https://ddirori.com/score/sheet-music/twinkle-twinkle/)를 쉬운 피아노 악보 목록과 이미지 사이트맵에 연결했다.
+- 운영·스테이징 정적 검증과 320~1440px Chromium 68개 레이아웃·502개 검사를 통과했다. `content_slug=twinkle-twinkle`의 PDF 버튼과 App Store 이동 이벤트가 각각 한 번 발생함을 QA에서 확인했다.
+- 제품 커밋 `8143f9e`의 GitHub Pages 배포는 15:51:21 KST에 성공했다. 운영 페이지·목록·뷰어·모델·PDF·PNG·사이트맵은 HTTP 200이며 빌드본과 일치했다. iPhone 15와 iPad Pro 11 WebKit 에뮬레이션에서 목록 → 작은별 → 뷰어 확대 및 무료 PDF 다운로드를 확인했다. 15:51:43 KST에 새 대표 URL 한 건을 IndexNow에 알렸고 HTTP 200을 받았다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/47053176006) · [IndexNow 응답 규격](https://searchadvisor.naver.com/guide/indexnow-request)
+- 12/9 KST에 대표 URL의 색인과 대한민국 Google 웹·이미지 검색의 확정 노출·클릭을 확인한다. GA4는 [곡별 조회 요청](sheet-music-ga4-request.json)으로 같은 대표 경로와 별칭의 `page_view`, `score_pdf_download_click`, `score_store_click`을 확인하고, 필요하면 [같은 세션 순서 조회](free-score-pdf-store-ga4-request.json)를 사용한다. 두 요청에 작은별을 포함했다. GA4는 운영 호스트·대한민국·기존 QA 제외 조건을 적용한다. PDF와 스토어 버튼 클릭은 각각 클릭 횟수로 읽는다. 공개 후 유입은 관찰 전이다.
