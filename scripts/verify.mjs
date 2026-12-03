@@ -136,12 +136,25 @@ const sharing=studio.match(/<section id="sharing"[\s\S]*?<\/section>/)?.[0]??'';
 assert(sharing.includes('href="https://in-c.mannlab.app/studio/part-pdf.html"'),
   'Studio sharing section links directly to the part PDF guide');
 const sitemap=fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8');
+assert(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
 const datedSitemapUrls = new Set(Array.from(
-  sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><\/url>/g),
+  sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
 for (const route of [guidePath, catalogPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
+}
+const sitemapPreviews = Object.fromEntries(Array.from(
+  sitemap.matchAll(/<url><loc>https:\/\/ddirori\.com\/([^<]+)<\/loc>(?:<lastmod>[^<]+<\/lastmod>)?<image:image><image:loc>https:\/\/ddirori\.com\/assets\/([^<]+)<\/image:loc><\/image:image><\/url>/g),
+  ([, route, image]) => [route, image],
+));
+assert.deepEqual(sitemapPreviews, {
+  [sheetPath]: 'bach-bwv-846-preview.png',
+  ...Object.fromEntries(sheetMusic.map(([, {slug}]) => [`score/sheet-music/${slug}/`, `${slug}.png`])),
+});
+for (const [route, image] of Object.entries(sitemapPreviews)) {
+  const page = fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
+  assert(page.includes(`<img src="${base}/assets/${image}"`), `${route}: sitemap image is shown on its page`);
 }
 assert(!sitemap.includes('/score-catalog.html'));
 assert(sitemap.includes('<loc>https://ddirori.com/studio/</loc>'));

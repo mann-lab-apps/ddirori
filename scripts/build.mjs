@@ -125,13 +125,19 @@ const privacyHtml=fs.readFileSync(privacy,'utf8').replaceAll('분석 상태: 설
 fs.writeFileSync(privacy,privacyHtml);fs.writeFileSync(path.join(dist,'privacy.html'),privacyHtml);
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');
 fs.writeFileSync(path.join(dist,'robots.txt'),`User-agent: *\n${base?'Disallow: /':'Allow: /'}\nSitemap: https://ddirori.com/sitemap.xml\n`);
+const scorePreviewImages = {
+  'score-bach-prelude': 'bach-bwv-846-preview.png',
+  ...Object.fromEntries(Object.entries(sheetMusic).map(([name, {slug}]) => [name, `${slug}.png`])),
+};
 const sitemapEntries = [...routes.filter(name=>name!=='play-beta'), 'lessons'].map(name => {
   const url = `https://ddirori.com${destination(name).slice(base.length)}`;
   const modifiedDate = sitemapLastModified[name];
   const lastmod = modifiedDate ? `<lastmod>${modifiedDate}</lastmod>` : '';
-  return `  <url><loc>${url}</loc>${lastmod}</url>`;
+  const preview = scorePreviewImages[name];
+  const image = preview ? `<image:image><image:loc>https://ddirori.com/assets/${escapeHtml(preview)}</image:loc></image:image>` : '';
+  return `  <url><loc>${url}</loc>${lastmod}${image}</url>`;
 });
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
   sitemapEntries.join('\n') + '\n</urlset>\n');
 console.log(`Built ${routes.length} pages; base=${base||'/'}; GA=${measurementId?'configured':'disabled (new stream pending)'}`);
