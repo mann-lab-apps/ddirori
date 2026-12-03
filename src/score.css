@@ -97,6 +97,25 @@ figure{margin:0}
   .score-catalog-list { grid-template-columns: minmax(0, 1fr); }
 }
 
+.score-carol-list a {
+  grid-template-columns: minmax(0, 1fr) clamp(80px, 19vw, 140px);
+  align-items: center;
+  column-gap: 16px;
+}
+.score-carol-list a > div {
+  display: grid;
+  gap: 4px;
+}
+.score-carol-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.score-carol-list + section {
+  margin-top: clamp(28px, 5vw, 48px);
+}
+
 .score-sheet-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);

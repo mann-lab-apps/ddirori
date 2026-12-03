@@ -9,10 +9,11 @@ const index=fs.readFileSync(path.join(dist,'index.html'),'utf8');
 const base=(index.match(/href="([^\"]*)\/score\//)?.[1]??'');
 const sheetPath = 'score/sheet-music/bach-bwv-846/';
 const catalogPath = 'score/sheet-music/';
+const carolPath = 'score/sheet-music/christmas-carols/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',catalogPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',catalogPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -36,6 +37,13 @@ assert(score.includes(`href="${base}/${catalogPath}"`), 'Score links to the free
 assert(catalog.includes('<title>무료 피아노 악보 PDF | 띠로리</title>'));
 assert(catalog.includes('name="description" content="아리랑, 징글벨, 나비야, 고향의 봄'));
 assert(catalog.includes(`href="${base}/${sheetPath}"`));
+assert(catalog.includes(`href="${base}/${carolPath}"`));
+const carols = fs.readFileSync(path.join(dist,carolPath,'index.html'),'utf8');
+assert(carols.includes(`href="${base}/${catalogPath}"`));
+for (const slug of ['jingle-bells', 'silent-night']) {
+  assert(carols.includes(`href="${base}/${catalogPath}${slug}/"`), `Carols link to ${slug}`);
+  assert(carols.includes(`src="${base}/assets/${slug}.png"`), `Carols preview ${slug}`);
+}
 assert.equal((score.match(/data-track-event="score_store_click"/g)||[]).length,3);
 assert.equal((score.match(/href="https:\/\/apps.apple.com\/kr\/app\/id6808164371"/g)||[]).length,3);
 assert(!score.includes('공개 준비 중'));
@@ -141,7 +149,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, catalogPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, catalogPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = Object.fromEntries(Array.from(

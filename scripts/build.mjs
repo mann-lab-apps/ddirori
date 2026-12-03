@@ -25,19 +25,21 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-catalog','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
   'score-ipad-pdf':'score/guides/ipad-pdf',
   'score-catalog':'score/sheet-music',
+  'score-christmas-carols':'score/sheet-music/christmas-carols',
   'score-bach-prelude':'score/sheet-music/bach-bwv-846',
   ...Object.fromEntries(Object.entries(sheetMusic).map(([name,sheet])=>[name,`score/sheet-music/${sheet.slug}`])),
 };
 // Update a route's date when its main content changes, independently of deploys.
 const sitemapLastModified = {
   'score-ipad-pdf': '2026-11-29',
-  'score-catalog': '2026-12-02',
+  'score-catalog': '2026-12-03',
+  'score-christmas-carols': '2026-12-03',
   'score-bach-prelude': '2026-11-29',
   'score-jingle-bells': '2026-11-29',
   'score-nabiya': '2026-11-29',
