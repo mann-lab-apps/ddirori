@@ -42,7 +42,7 @@ const sitemapLastModified = {
   'score-jingle-bells': '2026-11-29',
   'score-nabiya': '2026-11-29',
   'score-silent-night': '2026-11-29',
-  'score-hometown-spring': '2026-11-29',
+  'score-hometown-spring': '2026-12-03',
   'score-arirang': '2026-12-02',
 };
 const routePath=name=>nestedRoutes[name]??name;
