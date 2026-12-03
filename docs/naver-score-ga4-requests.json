@@ -1,0 +1,60 @@
+{
+  "naver_organic_landing_sessions": {
+    "property_id": 563700721,
+    "date_ranges": [{"start_date":"2026-12-01","end_date":"2026-12-06"}],
+    "dimensions": ["date","landingPage","sessionSourceMedium"],
+    "metrics": ["sessions"],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+          {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":false}}}},
+          {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+          {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+          {"filter":{"field_name":"countryId","in_list_filter":{"values":["KR"],"case_sensitive":true}}},
+          {"filter":{"field_name":"sessionSource","string_filter":{"match_type":"FULL_REGEXP","value":"^(?:naver|(?:[a-z0-9-]+\\.)*naver\\.com)$","case_sensitive":false}}},
+          {"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["organic"],"case_sensitive":true}}}
+        ]
+      }
+    },
+    "limit": 200
+  },
+  "naver_search_referrer_views": {
+    "property_id": 563700721,
+    "date_ranges": [{"start_date":"2026-12-01","end_date":"2026-12-06"}],
+    "dimensions": ["pagePath","sessionSourceMedium"],
+    "metrics": ["screenPageViews"],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+          {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":false}}}},
+          {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+          {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+          {"filter":{"field_name":"countryId","in_list_filter":{"values":["KR"],"case_sensitive":true}}},
+          {"filter":{"field_name":"eventName","in_list_filter":{"values":["page_view"],"case_sensitive":true}}},
+          {"filter":{"field_name":"pageReferrer","string_filter":{"match_type":"FULL_REGEXP","value":"^https?://(?:(?:m|www)\\.)?search\\.naver\\.com(?::[0-9]+)?(?:[/?#].*)?$","case_sensitive":false}}}
+        ]
+      }
+    },
+    "limit": 200
+  },
+  "kr_site_views": {
+    "property_id": 563700721,
+    "date_ranges": [{"start_date":"2026-12-01","end_date":"2026-12-06"}],
+    "dimensions": ["date"],
+    "metrics": ["screenPageViews"],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+          {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":false}}}},
+          {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+          {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+          {"filter":{"field_name":"countryId","in_list_filter":{"values":["KR"],"case_sensitive":true}}}
+        ]
+      }
+    },
+    "limit": 200
+  }
+}
