@@ -714,3 +714,11 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 - 양성 대조에서 11/29 KST 징글벨 페이지 조회 후 같은 세션에서 PDF 버튼을 누른 활성 사용자 **1명**이 확인됐다. 같은 기간의 독립 이벤트 보고서에서는 징글벨 PDF 클릭 1회였다.
 - 11/23~29 KST 전체 곡의 PDF 클릭 **2회·2세션·활성 사용자 1명**을 확인했다. 같은 세션에서 PDF 클릭 뒤 스토어 버튼을 누른 사용자 세그먼트에는 행이 없었다. 주간 이벤트 집계의 지원 페이지 스토어 클릭 1회는 해당 순서 조회에서 연결이 확인되지 않았다. 12/1~3 조회는 두 세그먼트 모두 빈 행·집계 대기다.
 - `funnel_table`의 `Published score PDF click` 단계에서 `PDF click users`와 `PDF then store in same session`의 활성 사용자 수를 읽는다. 클릭·세션·사용자 수를 따로 기록한다. 12/9 KST 주간 점검에서 기간을 11/30~12/6으로 바꾸어 재조회한다. 현재 배치를 유지하고, PDF 클릭이 여러 사용자에서 반복된 뒤 후속 스토어 이동이 계속 비어 있으면 버튼 동선을 다시 검토한다.
+
+### 12/3 검색 수요로 고른 메트로놈과 쉬운 피아노 악보
+
+- 네이버 데이터랩 통합검색에서 11/4~12/2 일간 추이를 기기·성별·연령 전체로 비교했다. 11/26~12/2 평균 상대지수는 같은 비교군의 ‘피아노 악보’ 67.79, ‘메트로놈’ 66.97로 다섯 주제 중 가장 높았다. 별도의 악보 비교군에서 ‘쉬운 피아노 악보·초보 피아노 악보’ 묶음은 53.56, ‘무료 피아노 악보·피아노 악보 무료’ 묶음은 15.30이었다. 상대지수는 각 비교군에서 기간 최대값을 100으로 놓은 값이다. [음악 주제 원자료](https://datalab.naver.com/keyword/trendResult.naver?hashKey=N_5f95fd8e47b8e72a7bb4c002266043e7) · [악보 원자료](https://datalab.naver.com/keyword/trendResult.naver?hashKey=N_36a98bab41f0f826b5e9ce80cc414f6b)
+- [무료 온라인 메트로놈](https://ddirori.com/score/tools/metronome/)을 공개했다. 40~220 BPM·한 마디 박 수·탭 속도 설정과 나비야 예제를 제공한다. 데이터랩의 별도 리듬 비교에서는 온라인 메트로놈 묶음의 지수가 2.15였다. [리듬 검색 원자료](https://datalab.naver.com/keyword/trendResult.naver?hashKey=N_51e0d07e78eef646034a3b8394515b5e)
+- [쉬운 피아노 악보](https://ddirori.com/score/sheet-music/)에는 나비야 첫 네 마디, 징글벨 17~20마디, 고향의 봄 첫 네 마디 순서와 연습 포인트를 추가했다. 악보 목록에서 각 곡의 조판 악보와 무료 PDF를 열 수 있다.
+- `9fe6fa8`의 운영·스테이징 정적 검증과 Chromium 64개 레이아웃·474개 검사를 통과했다. iPhone 15·iPad Pro 11 WebKit 에뮬레이션에서도 터치 재생·정지를 확인했다. 14:15 KST GitHub Pages 배포 뒤 두 운영 페이지와 메트로놈 스크립트·사이트맵·세 곡 링크가 빌드본과 일치했다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/47041195053)
+- 검색 실적은 두 대표 URL의 대한민국 확정 노출·클릭을 각각 읽는다. 메트로놈 사용은 실제 재생을 시작했을 때의 `score_metronome_start`, 악보 사용은 기존 곡의 `score_pdf_download_click`을 확인한다. 새 메트로놈 주소는 공개 전 HTTP 404였고 공개 이후 실적은 관찰 전이다.
