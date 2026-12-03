@@ -11,10 +11,11 @@ const browser=await chromium.launch({headless:true,...(process.env.DDIRORI_BROWS
 const scoreGuidePath='score/guides/ipad-pdf/';
 const catalogPath='score/sheet-music/';
 const carolPath='score/sheet-music/christmas-carols/';
+const metronomePath='score/tools/metronome/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -28,7 +29,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-catalog':catalogPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -40,7 +41,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-catalog','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
@@ -136,7 +137,7 @@ try{
  check('Carols open the Jingle Bells PDF and Studio viewer',await page.getByRole('link',{name:'무료 PDF 받기'}).getAttribute('href')==='/assets/jingle-bells.pdf' &&
    await page.locator('.studio-sheet-frame').getAttribute('src')==='/studio-viewer/index.html?score=jingle-bells');
  await page.goto(new URL(catalogPath,base).href);
- await page.getByRole('link',{name:/^징글벨/}).focus();
+ await page.locator('.score-catalog-list').getByRole('link',{name:/^징글벨/}).focus();
  await page.keyboard.press('Enter');
  await page.waitForURL(new URL(catalogPath+'jingle-bells/',base).href);
  check('Catalog opens Jingle Bells by keyboard without tracking parameters',new URL(page.url()).search==='');
@@ -146,6 +147,45 @@ try{
  check('Studio renders the Korean note names',await viewerFrame.locator('.notation-lyric').count()===97);
  await viewerFrame.getByRole('button',{name:'원본 크기'}).click();
  check('The embedded score can return to fit width',await viewerFrame.getByRole('button',{name:'폭 맞춤'}).isVisible());
+ await page.addInitScript(()=>{
+   window.scheduledClicks=[];
+   const makeOscillator=AudioContext.prototype.createOscillator;
+   AudioContext.prototype.createOscillator=function(){
+     const tone=makeOscillator.call(this);
+     const start=tone.start.bind(tone);
+     tone.start=at=>{window.scheduledClicks.push({at,frequency:tone.frequency.value});start(at);};
+     return tone;
+   };
+ });
+ await page.goto(new URL(catalogPath,base).href);
+ await page.getByRole('link',{name:'메트로놈으로 박자 맞추기'}).click();
+ await page.waitForURL(new URL(metronomePath,base).href);
+ await page.locator('#metronome-meter').selectOption('3');
+ const bpm=page.locator('#metronome-bpm');
+ await bpm.fill('180');
+ await bpm.press('Tab');
+ check('Metronome syncs numeric BPM and beat count',await page.locator('#metronome-range').inputValue()==='180' &&
+   await page.locator('[data-metronome-pulse] span').count()===3);
+ await page.getByRole('button',{name:'시작',exact:true}).click();
+ await page.waitForFunction(()=>window.scheduledClicks.length>=4);
+ check('Metronome schedules 180 BPM and accents the first beat in each group of three',await page.evaluate(()=>{
+   const [first,second,third,fourth]=window.scheduledClicks;
+   return first.frequency>second.frequency && second.frequency===third.frequency && first.frequency===fourth.frequency &&
+     Math.abs(second.at-first.at-1/3)<0.001;
+ }));
+ await page.getByRole('button',{name:'정지',exact:true}).click();
+ const scheduledCount=await page.evaluate(()=>window.scheduledClicks.length);
+ await page.waitForTimeout(380);
+ check('Stopping the metronome clears its clock and indicator',await page.evaluate(()=>window.scheduledClicks.length)===scheduledCount &&
+   await page.locator('[data-metronome-pulse] [data-active]').count()===0);
+ await page.evaluate(async ()=>{
+   const tap=document.querySelector('[data-metronome-tap]');
+   tap.click();
+   await new Promise(resolve=>setTimeout(resolve,500));
+   tap.click();
+ });
+ const tapped=Number(await bpm.inputValue());
+ check('Tapping sets a tempo near 120 BPM',tapped>=100&&tapped<=130);
  const guide=page.getByRole('link',{name:'MusicXML 예제',exact:true});
  await page.goto(new URL('studio/',base).href);
  await guide.click();
@@ -231,6 +271,15 @@ try{
    const events=window.dataLayer.filter(args=>args[0]==='event'&&args[1]==='score_store_click');
    return events.length===1&&events[0][2].location==='guide'&&events[0][2].content_type==='score'&&events[0][2].link_url==='https://apps.apple.com/kr/app/id6808164371';
  }));
+ await measured.goto(new URL(metronomePath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.getByRole('button',{name:'시작',exact:true}).click();
+ await measured.getByRole('button',{name:'정지',exact:true}).waitFor();
+ check('Metronome play sends one start event',await measured.evaluate(()=>{
+   const events=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_metronome_start');
+   return events.length===1&&events[0][2].location==='web_metronome';
+ }));
+ await measured.getByRole('button',{name:'정지',exact:true}).click();
  await measured.goto(new URL(hometownPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  await measured.evaluate(()=>document.addEventListener('click',event=>{

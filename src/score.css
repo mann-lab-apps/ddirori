@@ -116,6 +116,61 @@ figure{margin:0}
   margin-top: clamp(28px, 5vw, 48px);
 }
 
+.score-metronome .score-guide-intro {
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+.score-metronome-panel {
+  max-width: 38rem;
+  margin-bottom: clamp(32px, 6vw, 64px);
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface-muted);
+}
+.score-metronome-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.score-metronome-settings > div {
+  display: grid;
+  gap: 6px;
+}
+.score-metronome-settings input,
+.score-metronome-settings select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+#metronome-range {
+  width: 100%;
+  min-height: 32px;
+  margin: 18px 0;
+  accent-color: var(--action);
+}
+.score-metronome-pulse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 22px;
+}
+.score-metronome-pulse span {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--action);
+  border-radius: 50%;
+  background: #fff;
+}
+.score-metronome-pulse span[data-active] { background: var(--action); }
+.score-metronome-panel .actions { gap: 10px; }
+.score-metronome-panel .caption { margin-top: 14px; }
+
 .score-sheet-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
