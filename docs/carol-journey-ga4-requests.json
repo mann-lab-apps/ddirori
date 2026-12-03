@@ -1,0 +1,63 @@
+{
+  "landing_sessions": {
+    "property_id": 563700721,
+    "date_ranges": [{"start_date":"2026-12-03","end_date":"2026-12-06"}],
+    "dimensions": ["landingPage","sessionSourceMedium"],
+    "metrics": ["sessions"],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+          {"filter":{"field_name":"countryId","string_filter":{"match_type":1,"value":"KR","case_sensitive":true}}},
+          {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+          {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+          {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":true}}}},
+          {"filter":{"field_name":"landingPage","in_list_filter":{"values":["/score/sheet-music/christmas-carols","/score/sheet-music/christmas-carols/","/score/sheet-music/christmas-carols/index","/score/sheet-music/christmas-carols/index.html","/score-christmas-carols.html"],"case_sensitive":true}}}
+        ]
+      }
+    },
+    "limit": 500
+  },
+  "referred_song_views": {
+    "property_id": 563700721,
+    "date_ranges": [{"start_date":"2026-12-03","end_date":"2026-12-06"}],
+    "dimensions": ["pagePath","sessionSourceMedium"],
+    "metrics": ["screenPageViews"],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+          {"filter":{"field_name":"countryId","string_filter":{"match_type":1,"value":"KR","case_sensitive":true}}},
+          {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+          {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+          {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":true}}}},
+          {"filter":{"field_name":"pagePath","in_list_filter":{"values":["/score/sheet-music/jingle-bells","/score/sheet-music/jingle-bells/","/score/sheet-music/jingle-bells/index","/score/sheet-music/jingle-bells/index.html","/score-jingle-bells.html","/score/sheet-music/silent-night","/score/sheet-music/silent-night/","/score/sheet-music/silent-night/index","/score/sheet-music/silent-night/index.html","/score-silent-night.html"],"case_sensitive":true}}},
+          {"filter":{"field_name":"eventName","in_list_filter":{"values":["page_view"],"case_sensitive":true}}},
+          {"filter":{"field_name":"pageReferrer","string_filter":{"match_type":"FULL_REGEXP","value":"^https://(www\\.)?ddirori\\.com/score(/sheet-music/christmas-carols(/(index(\\.html)?)?)?|-christmas-carols\\.html)([?#].*)?$","case_sensitive":true}}}
+        ]
+      }
+    },
+    "limit": 500
+  },
+  "song_activity_in_landing_sessions": {
+    "property_id": 563700721,
+    "date_ranges": [{"start_date":"2026-12-03","end_date":"2026-12-06"}],
+    "dimensions": ["pagePath","eventName","sessionSourceMedium"],
+    "metrics": ["sessions","eventCount"],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+          {"filter":{"field_name":"countryId","string_filter":{"match_type":1,"value":"KR","case_sensitive":true}}},
+          {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+          {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+          {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":true}}}},
+          {"filter":{"field_name":"landingPage","in_list_filter":{"values":["/score/sheet-music/christmas-carols","/score/sheet-music/christmas-carols/","/score/sheet-music/christmas-carols/index","/score/sheet-music/christmas-carols/index.html","/score-christmas-carols.html"],"case_sensitive":true}}},
+          {"filter":{"field_name":"pagePath","in_list_filter":{"values":["/score/sheet-music/jingle-bells","/score/sheet-music/jingle-bells/","/score/sheet-music/jingle-bells/index","/score/sheet-music/jingle-bells/index.html","/score-jingle-bells.html","/score/sheet-music/silent-night","/score/sheet-music/silent-night/","/score/sheet-music/silent-night/index","/score/sheet-music/silent-night/index.html","/score-silent-night.html"],"case_sensitive":true}}},
+          {"filter":{"field_name":"eventName","in_list_filter":{"values":["page_view","score_pdf_download_click","score_store_click"],"case_sensitive":true}}}
+        ]
+      }
+    },
+    "limit": 500
+  }
+}
