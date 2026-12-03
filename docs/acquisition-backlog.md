@@ -731,3 +731,13 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 - 운영·스테이징 정적 검증과 320~1440px Chromium 68개 레이아웃·502개 검사를 통과했다. `content_slug=twinkle-twinkle`의 PDF 버튼과 App Store 이동 이벤트가 각각 한 번 발생함을 QA에서 확인했다.
 - 제품 커밋 `8143f9e`의 GitHub Pages 배포는 15:51:21 KST에 성공했다. 운영 페이지·목록·뷰어·모델·PDF·PNG·사이트맵은 HTTP 200이며 빌드본과 일치했다. iPhone 15와 iPad Pro 11 WebKit 에뮬레이션에서 목록 → 작은별 → 뷰어 확대 및 무료 PDF 다운로드를 확인했다. 15:51:43 KST에 새 대표 URL 한 건을 IndexNow에 알렸고 HTTP 200을 받았다. [배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/47053176006) · [IndexNow 응답 규격](https://searchadvisor.naver.com/guide/indexnow-request)
 - 12/9 KST에 대표 URL의 색인과 대한민국 Google 웹·이미지 검색의 확정 노출·클릭을 확인한다. GA4는 [곡별 조회 요청](sheet-music-ga4-request.json)으로 같은 대표 경로와 별칭의 `page_view`, `score_pdf_download_click`, `score_store_click`을 확인하고, 필요하면 [같은 세션 순서 조회](free-score-pdf-store-ga4-request.json)를 사용한다. 두 요청에 작은별을 포함했다. GA4는 운영 호스트·대한민국·기존 QA 제외 조건을 적용한다. PDF와 스토어 버튼 클릭은 각각 클릭 횟수로 읽는다. 공개 후 유입은 관찰 전이다.
+
+### 12/3 다장조 피아노 코드표 공개
+
+- 다장조 코드표를 찾는 초보자가 구성음과 소리를 확인한 뒤 실제 악보에서 반주를 시도한다는 가설이다. 네이버 데이터랩의 동일 비교군에서 11/26~12/2의 7일 평균 상대지수는 ‘피아노 코드표·피아노 화음표’ 70.48, ‘피아노 코드’ 50.63, ‘피아노 계이름·악보 계이름’ 16.83이었다. 지수는 11/4~12/2 비교군의 최댓값을 100으로 놓은 값이다. [데이터랩 원자료](https://datalab.naver.com/keyword/trendResult.naver?hashKey=N_d315a4636dd874edc078ee01f2378d51)
+- [피아노 코드표](https://ddirori.com/score/guides/piano-chords/)에 C·Dm·Em·F·G·Am·Bdim의 계이름, 건반 위치, 소리 듣기를 제공한다. 첫 두 마디에 만든 연습용 반주 예시 C → F·C에서 작은별 악보와 PDF로 이어진다. 스코어의 연습 도구와 쉬운 악보 목록에서 코드표로 연결했다. [다장조 3화음 참고](https://musictheory.pugetsound.edu/hw/MusicTheory.pdf#page=58)
+- 공개 전 HTTP 404였고 Google에는 아직 알려지지 않은 주소였다. Search Console의 11/30~12/1 PT 대한민국 확정 웹 검색은 노출 0회·클릭 0회였고 검색어 행이 없었다. 12/2 KST GA4의 이 경로 이벤트 조회는 빈 행을 반환했다.
+- 운영·스테이징 정적 검증과 320~1440px Chromium 72개 레이아웃·529개 검사를 통과했다. 자바스크립트 없이도 코드표 읽기와 작은별 이동이 가능하고, 소리 재생·작은별 이동·App Store 이동은 QA에서 각각 한 건의 이벤트를 확인했다.
+- `10314c1`의 Pages 배포가 15:56:19 KST에 성공했다. 운영 코드표·악보 목록·스코어 소개·CSS·스크립트·사이트맵·작은별 페이지·PDF가 빌드본과 일치했다. iPhone 15와 iPad Pro 11 WebKit 에뮬레이션에서 일곱 코드의 음높이와 작은별 PDF 다운로드를 검증했다. [콘텐츠 배포 기록](https://github.com/mann-lab-apps/ddirori/actions/runs/47053816670)
+- 네이버 IndexNow가 코드표와 같은 디렉터리의 확인 파일로 보낸 요청에 HTTP 422를 반환했다. 확인 파일을 상위 `/score/guides/`에 배포한 `aee94fb`에서 대표 주소를 다시 확인한 뒤 새 URL 한 건을 통지했고 15:58 KST에 HTTP 200을 받았다. [확인 파일 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/47053972765) · [IndexNow 경로 규격](https://www.indexnow.org/documentation)
+- 12/9 KST에 [저장한 MCP 조회 조건](piano-chord-guide-requests.json)으로 첫 색인과 12/3~6 PT 대한민국 Google 웹 검색 노출·클릭을 확인한다. GA4는 같은 날짜를 KST 기준으로 조회하고 운영 호스트·대한민국·기존 QA 제외 조건을 적용해 방문, `score_chord_play`, `score_chord_sheet_click`, `score_store_click`을 읽는다. 이 코드표에서 작은별 이동이 발생하면 [곡별 요청](sheet-music-ga4-request.json)의 PDF 버튼 클릭도 대조한다. 공개 후 실제 유입은 관찰 전이다.
