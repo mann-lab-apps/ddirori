@@ -125,8 +125,8 @@ for(const name of routes){
   fs.writeFileSync(path.join(dist,name+'.html'),html);
 }
 if (!base && indexNowKey) {
-  for (const route of ['score-catalog', 'score-piano-chords']) {
-    fs.writeFileSync(path.join(dist, routePath(route), indexNowKey + '.txt'), indexNowKey);
+  for (const directory of [routePath('score-catalog'), path.dirname(routePath('score-piano-chords'))]) {
+    fs.writeFileSync(path.join(dist, directory, indexNowKey + '.txt'), indexNowKey);
   }
 }
 const config=JSON.parse(fs.readFileSync(path.join(dist,'site-config.json'),'utf8'));
