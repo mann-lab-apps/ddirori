@@ -1,0 +1,55 @@
+.score-guitar-guide .score-guide-intro {
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+.score-guitar-guide #guitar-reference-tones + p {
+  margin-top: 8px;
+}
+.score-guitar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.score-guitar-tone {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.score-guitar-tone h3 {
+  font-size: 1.1rem;
+}
+.score-guitar-tone h3 strong {
+  margin-inline: 8px 4px;
+  color: var(--action);
+}
+.score-guitar-tone h3 span {
+  font-size: .875rem;
+  font-weight: 550;
+  color: var(--muted);
+}
+.score-guitar-tone audio {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  margin-top: 5px;
+}
+.score-guitar-steps { margin-top: clamp(24px, 4vw, 48px); }
+.score-guitar-steps ol {
+  max-width: 43rem;
+  margin: 16px 0 0;
+  padding-inline-start: 1.4em;
+  line-height: 1.8;
+}
+.score-guitar-steps li + li { margin-top: 8px; }
+
+@media (max-width: 950px) {
+  .score-guitar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .score-guitar-grid { grid-template-columns: minmax(0, 1fr); }
+}

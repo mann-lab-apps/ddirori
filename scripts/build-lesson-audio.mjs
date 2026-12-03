@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { renderMonoPcmWave } from './pcm-wave.mjs';
 
 // Each entry is one beat. Zero keeps the time click and silences the keyboard.
 const patterns = {
@@ -12,20 +13,7 @@ function renderSequence(bpm, notes, withClick = true, gains = []) {
   const sampleRate = 22050;
   const beatSeconds = 60 / bpm;
   const samples = Math.ceil(notes.length * beatSeconds * sampleRate);
-  const buffer = Buffer.alloc(44 + samples * 2);
-  buffer.write('RIFF', 0);
-  buffer.writeUInt32LE(buffer.length - 8, 4);
-  buffer.write('WAVEfmt ', 8);
-  buffer.writeUInt32LE(16, 16);
-  buffer.writeUInt16LE(1, 20);
-  buffer.writeUInt16LE(1, 22);
-  buffer.writeUInt32LE(sampleRate, 24);
-  buffer.writeUInt32LE(sampleRate * 2, 28);
-  buffer.writeUInt16LE(2, 32);
-  buffer.writeUInt16LE(16, 34);
-  buffer.write('data', 36);
-  buffer.writeUInt32LE(samples * 2, 40);
-  for (let i = 0; i < samples; i++) {
+  return renderMonoPcmWave(sampleRate, samples, i => {
     const seconds = i / sampleRate;
     const beat = Math.floor(seconds / beatSeconds);
     const t = seconds - beat * beatSeconds;
@@ -35,9 +23,8 @@ function renderSequence(bpm, notes, withClick = true, gains = []) {
     const pitch = notes[beat] ?? 0;
     const envelope = Math.min(t / 0.008, 1) * Math.exp(-6 * t) * Math.max(0, Math.min((0.44 - t) / 0.06, 1));
     const key = (gains[beat] ?? 1) * envelope * (0.50 * Math.sin(angle * pitch) + 0.16 * Math.sin(angle * pitch * 2));
-    buffer.writeInt16LE(Math.round(((withClick ? click : 0) + key) * 30000), 44 + i * 2);
-  }
-  return buffer;
+    return Math.round(((withClick ? click : 0) + key) * 30000);
+  });
 }
 
 export function buildLessonAudio(lessonDir) {

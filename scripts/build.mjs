@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { buildLessonAudio } from './build-lesson-audio.mjs';
 import { renderPianoChordCards } from './piano-chord-cards.mjs';
+import { buildGuitarReferenceAudio, renderGuitarReferenceTones } from './guitar-reference-tones.mjs';
 import path from 'node:path';
 
 const root=path.resolve(import.meta.dirname,'..');
@@ -26,12 +27,13 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-guitar-tuning','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
   'score-ipad-pdf':'score/guides/ipad-pdf',
   'score-piano-chords':'score/guides/piano-chords',
+  'score-guitar-tuning':'score/guides/guitar-tuning',
   'score-metronome':'score/tools/metronome',
   'score-catalog':'score/sheet-music',
   'score-christmas-carols':'score/sheet-music/christmas-carols',
@@ -42,6 +44,7 @@ const nestedRoutes={
 const sitemapLastModified = {
   'score-ipad-pdf': '2026-11-29',
   'score-piano-chords': '2026-12-03',
+  'score-guitar-tuning': '2026-12-03',
   'score-metronome': '2026-12-03',
   'score-catalog': '2026-12-03',
   'score-christmas-carols': '2026-12-03',
@@ -66,6 +69,7 @@ function renderSheet(name){
 function rewrite(html,name){
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
   html=html.replace('<!-- piano chord cards -->',renderPianoChordCards);
+  html=html.replace('<!-- guitar reference tones -->',renderGuitarReferenceTones);
   html=html.replace('<!-- score sheet links -->',()=>Object.entries(sheetMusic)
     .filter(([route])=>route!==name)
     .map(([route,sheet])=>`<a class="text-link" href="./${route}.html">${escapeHtml(sheet.title)} 쉬운 피아노 악보 <span aria-hidden="true">→</span></a>`)
@@ -111,6 +115,7 @@ fs.rmSync(dist,{recursive:true,force:true});
 fs.cpSync(source,dist,{recursive:true});
 for(const file of ['score-sheets.json','score-sheet.template.html'])fs.rmSync(path.join(dist,file));
 buildLessonAudio(path.join(dist,'lessons'));
+buildGuitarReferenceAudio(path.join(dist, 'assets/guitar-tuning'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));
