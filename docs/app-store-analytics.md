@@ -4,7 +4,7 @@
 
 ## 첫 연결
 
-1. App Store Connect의 **사용자 및 액세스 → 통합**에서 `Sales and Reports` 역할의 팀 API 키를 준비한다. 이미 이 앱에서 조회 가능한 키가 있으면 재사용한다.
+1. App Store Connect의 **사용자 및 액세스 → 통합**에서 Analytics Reports를 읽을 수 있는 팀 API 키를 확인한다. Apple은 `Admin`, `Sales and Reports`, `Finance` 역할의 보고서 조회를 허용한다. 이 앱의 보고서 접근이 확인된 키가 있으면 재사용하고, 조회용 키를 새로 발급할 때는 `Sales and Reports` 역할을 사용한다. [Apple Analytics API 역할](https://developer.apple.com/documentation/appstoreconnectapi/analytics)
 2. 키 ID와 발급자 ID, 다운로드한 `.p8`의 전체 PEM 텍스트를 각각 `key_id`, `issuer_id`, `key`로 로컬 JSON에 저장한다. 기본 경로는 `~/.config/ddirori/app-store-connect.json`이다. 파일 권한은 `0600`으로 하고 이미 안전한 외부 경로가 있으면 `DDIRORI_ASC_API_KEY_JSON`에 파일 경로만 전달한다.
 3. 새 환경에서는 체크아웃의 루트에서 아래 명령으로 서버를 등록한다. 등록된 환경에서는 새 Codex 세션에서 `get_score_acquisition`을 호출한다.
 

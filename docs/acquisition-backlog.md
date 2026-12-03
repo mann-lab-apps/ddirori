@@ -692,3 +692,18 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 - 12/2 KST로 좁히자 해당 조회는 `m.search.naver.com / referral`이었다. 이 소스·매체의 첫 페이지와 조회 페이지 모두 홈이며 1세션·1조회였다. 같은 날짜·소스에서 홈의 스코어·악보 목록 버튼 클릭, 곡 조회, PDF 버튼·App Store 이동은 행이 없었다. 이 신호는 GA4에 검색 도메인에서 온 것으로 기록된 조회이며 집계 대기 상태다.
 - Yeti 사용자 에이전트로 홈·스코어·무료 악보 목록·징글벨·아리랑·캐럴의 운영 응답이 HTTP 200이고 각각의 대표 URL과 `index,follow`를 제공하는 것을 확인했다. 홈의 네이버 소유확인 태그, 로봇 허용, 정적 링크, 17개 URL의 사이트맵을 대조했다. 아리랑과 캐럴의 IndexNow 접수 기록을 재사용하고 운영 페이지를 유지한다. [네이버 로봇 규칙](https://searchadvisor.naver.com/guide/seo-basic-robots)
 - [GA4 요청](naver-score-ga4-requests.json)의 최상위 세 항목을 각각 GA4 MCP의 `run_report` 인수로 사용한다. `naver_organic_landing_sessions`는 네이버 계열·`organic` 시작 세션이다. `naver_search_referrer_views`는 `search.naver.com`·`m.search.naver.com` 계열을 직전 주소로 받은 조회다. 집계 단위가 다른 두 결과는 합산하지 않는다. 12/9 KST에 저장한 12/1~6 KST 기간을 실행해 12/2의 홈페이지 신호가 남아 있는지와 첫 악보 페이지 방문이 생겼는지 본다. 콘솔을 열 수 있으면 무료 악보 목록의 URL 검사에서 수집·색인 여부를 우선 확인한다. [네이버 URL 검사](https://searchadvisor.naver.com/guide/url-inspection)
+
+### 12/3 노출·최초 다운로드·이벤트 주간 기준표
+
+대한민국 11/23~29 월~일의 기준을 한 번 조회했다. GA4는 KST 운영 호스트·기존 QA 제외 조건, Search Console은 PT 확정 데이터, 스토어는 Apple 보고서 날짜를 사용한다.
+
+| 확인 항목 | 11/23~29 조회 결과 |
+| --- | --- |
+| Google 웹·이미지 검색 노출 | 가이드·목록·징글벨·고향의 봄·아리랑·캐럴의 각 URL에서 웹과 이미지 모두 노출 0회·클릭 0회가 명시적으로 반환됐다. 아리랑·캐럴은 이 주에 공개 전이었다. |
+| GA4 웹 이벤트 | 국내 사이트 조회 8회. PDF 버튼 2회는 징글벨·바흐에서 각각 1회·1세션이다. App Store 이동 1회는 지원 페이지에서 발생했다. 홈의 스코어·악보 목록 버튼 이벤트는 행이 없다. |
+| 네이버 검색 유입 | GA4 자연 검색 시작 세션과 검색 도메인을 직전 주소로 받은 조회 모두 행이 없다. |
+| App Store 노출·최초 다운로드 | 해당 주 API는 `credentials_missing`, 공개 접근은 App Store Connect 로그인으로 연결됐다. 기존 조회의 HTTP 403도 확인했다. 현재 두 지표는 미조회다. 기존 **32→100회**, **3→5건**을 유지한다. |
+
+현재 [아리랑](https://ddirori.com/score/sheet-music/arirang/)은 Google에서 색인됐고 대표 URL이 일치한다. 마지막 크롤링은 12/3 13:57 KST다. 위 표의 노출 기간은 이 크롤링보다 앞선다.
+
+[주간 MCP 요청](score-weekly-metrics-requests.json)에서 `ga4` 항목은 각각 `run_report`, `search_console` 항목은 각각 `get_score_search_status`, `app_store` 항목은 `get_score_acquisition`의 인수로 사용한다. 12/9 KST에는 같은 필터로 날짜를 **11/30~12/6**으로 바꾸고, 아리랑에 국내 검색 노출이 처음 나타났는지 우선 확인한다. 웹 이벤트는 건수를 보고 페이지별 세션을 합산하지 않는다. 스토어 화면을 사용할 수 있을 때 전체 노출과 최초 다운로드를 같은 기간·국가로 읽는다. API 목록 노출을 화면의 전체 노출과 비교할 때는 정의부터 대조한다. [스토어 조회 기준](app-store-analytics.md)

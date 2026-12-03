@@ -1,0 +1,90 @@
+{
+  "ga4": {
+    "kr_site_views": {
+      "property_id": 563700721,
+      "date_ranges": [{"start_date":"2026-11-23","end_date":"2026-11-29"}],
+      "dimensions": ["date"],
+      "metrics": ["screenPageViews"],
+      "dimension_filter": {
+        "and_group": {
+          "expressions": [
+            {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+            {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":false}}}},
+            {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+            {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+            {"filter":{"field_name":"countryId","in_list_filter":{"values":["KR"],"case_sensitive":true}}}
+          ]
+        }
+      },
+      "limit": 200
+    },
+    "score_web_events": {
+      "property_id": 563700721,
+      "date_ranges": [{"start_date":"2026-11-23","end_date":"2026-11-29"}],
+      "dimensions": ["eventName","pagePath"],
+      "metrics": ["eventCount","sessions"],
+      "dimension_filter": {
+        "and_group": {
+          "expressions": [
+            {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+            {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":false}}}},
+            {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+            {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+            {"filter":{"field_name":"countryId","in_list_filter":{"values":["KR"],"case_sensitive":true}}},
+            {"filter":{"field_name":"eventName","in_list_filter":{"values":["score_pdf_download_click","score_store_click","score_home_intro_click","score_home_catalog_click"],"case_sensitive":true}}}
+          ]
+        }
+      },
+      "limit": 200
+    },
+    "naver_organic_landing_sessions": {
+      "property_id": 563700721,
+      "date_ranges": [{"start_date":"2026-11-23","end_date":"2026-11-29"}],
+      "dimensions": ["date","landingPage","sessionSourceMedium"],
+      "metrics": ["sessions"],
+      "dimension_filter": {
+        "and_group": {
+          "expressions": [
+            {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+            {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":false}}}},
+            {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+            {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+            {"filter":{"field_name":"countryId","in_list_filter":{"values":["KR"],"case_sensitive":true}}},
+            {"filter":{"field_name":"sessionSource","string_filter":{"match_type":"FULL_REGEXP","value":"^(?:naver|(?:[a-z0-9-]+\\.)*naver\\.com)$","case_sensitive":false}}},
+            {"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["organic"],"case_sensitive":true}}}
+          ]
+        }
+      },
+      "limit": 200
+    },
+    "naver_search_referrer_views": {
+      "property_id": 563700721,
+      "date_ranges": [{"start_date":"2026-11-23","end_date":"2026-11-29"}],
+      "dimensions": ["pagePath","sessionSourceMedium"],
+      "metrics": ["screenPageViews"],
+      "dimension_filter": {
+        "and_group": {
+          "expressions": [
+            {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+            {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":false}}}},
+            {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+            {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+            {"filter":{"field_name":"countryId","in_list_filter":{"values":["KR"],"case_sensitive":true}}},
+            {"filter":{"field_name":"eventName","in_list_filter":{"values":["page_view"],"case_sensitive":true}}},
+            {"filter":{"field_name":"pageReferrer","string_filter":{"match_type":"FULL_REGEXP","value":"^https?://(?:(?:m|www)\\.)?search\\.naver\\.com(?::[0-9]+)?(?:[/?#].*)?$","case_sensitive":false}}}
+          ]
+        }
+      },
+      "limit": 200
+    }
+  },
+  "search_console": {
+    "ipad_pdf_guide": {"page_path":"/score/guides/ipad-pdf/","start_date":"2026-11-23","end_date":"2026-11-29"},
+    "free_catalog": {"page_path":"/score/sheet-music/","start_date":"2026-11-23","end_date":"2026-11-29"},
+    "jingle_bells": {"page_path":"/score/sheet-music/jingle-bells/","start_date":"2026-11-23","end_date":"2026-11-29"},
+    "hometown_spring": {"page_path":"/score/sheet-music/gohyangui-bom/","start_date":"2026-11-23","end_date":"2026-11-29"},
+    "arirang": {"page_path":"/score/sheet-music/arirang/","start_date":"2026-11-23","end_date":"2026-11-29"},
+    "christmas_carols": {"page_path":"/score/sheet-music/christmas-carols/","start_date":"2026-11-23","end_date":"2026-11-29"}
+  },
+  "app_store": {"start_date":"2026-11-23","end_date":"2026-11-29"}
+}
