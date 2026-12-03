@@ -9,6 +9,7 @@ const out=path.resolve(process.env.DDIRORI_LANDING_EVIDENCE??'out/ddirori-landin
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.DDIRORI_BROWSER?{executablePath:process.env.DDIRORI_BROWSER}:{})});
 const scoreGuidePath='score/guides/ipad-pdf/';
+const chordsPath='score/guides/piano-chords/';
 const catalogPath='score/sheet-music/';
 const carolPath='score/sheet-music/christmas-carols/';
 const metronomePath='score/tools/metronome/';
@@ -16,7 +17,7 @@ const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
 const twinklePath='score/sheet-music/twinkle-twinkle/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -30,7 +31,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -42,7 +43,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
@@ -238,6 +239,13 @@ try{
  }
  await noJs.getByRole('link',{name:'아이패드에서 PDF 가져오는 법'}).click();
  await noJs.waitForURL(new URL(scoreGuidePath+'#import-pdf',base).href);
+ await noJs.goto(new URL(chordsPath,base).href);
+ check('All seven chord diagrams and note names can be read without JavaScript',
+   await noJs.locator('.score-chord-card').count()===7 &&
+   await noJs.locator('.score-chord-keyboard [data-selected]').count()===21 &&
+   await noJs.getByText('시 · 높은 레 · 높은 파',{exact:true}).isVisible());
+ await noJs.getByRole('link',{name:'작은별 악보·무료 PDF 열기'}).click();
+ await noJs.waitForURL(new URL(twinklePath,base).href);
  // Exercise the real production-host gate without sending any QA hits to Google.
  const measured=await browser.newPage();
  await measured.route('https://ddirori.com/**',async route=>{
@@ -288,6 +296,34 @@ try{
    return events.length===1&&events[0][2].location==='web_metronome';
  }));
  await measured.getByRole('button',{name:'정지',exact:true}).click();
+ await measured.goto(new URL(chordsPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.evaluate(()=>{
+   window.chordFrequencies=[];
+   const start=OscillatorNode.prototype.start;
+   OscillatorNode.prototype.start=function(time){
+     window.chordFrequencies.push(this.frequency.value);
+     return start.call(this,time);
+   };
+   document.addEventListener('click',event=>{
+     if(event.target.closest('a[data-track-event]'))event.preventDefault();
+   });
+ });
+ await measured.getByRole('button',{name:'C 코드 듣기',exact:true}).focus();
+ await measured.keyboard.press('Enter');
+ await measured.waitForFunction(()=>window.chordFrequencies.length===3);
+ check('C chord plays C4, E4 and G4 from the keyboard control', await measured.evaluate(()=>
+   window.chordFrequencies.every((frequency,index)=>Math.abs(frequency-[261.63,329.63,392.00][index])<0.02)));
+ await measured.getByRole('link',{name:'작은별 악보·무료 PDF 열기'}).click();
+ await measured.getByRole('link',{name:'App Store에서 무료로 받기'}).click();
+ check('Chord listening, sheet selection and store click emit one event each',await measured.evaluate(()=>{
+   const events=window.dataLayer.filter(([command])=>command==='event');
+   return events.length===3 &&
+     events[0][1]==='score_chord_play' && events[0][2].key==='C' &&
+     events[1][1]==='score_chord_sheet_click' && events[1][2].content_slug==='twinkle-twinkle' &&
+     events[2][1]==='score_store_click' && events[2][2].link_url.endsWith('/id6808164371') &&
+     events.every(([, , params])=>params.location==='chord_guide');
+ }));
  for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

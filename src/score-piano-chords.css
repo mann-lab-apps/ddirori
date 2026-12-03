@@ -1,0 +1,83 @@
+.score-chord-guide .score-guide-intro {
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+.score-chord-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.score-chord-card {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(14px, 2.2vw, 21px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+.score-chord-card h2,
+.score-chord-card p {
+  margin: 0;
+}
+.score-chord-card h2 { font-size: 1.45rem; }
+.score-chord-card h2 span {
+  font-size: .75rem;
+  font-weight: 550;
+  color: var(--muted);
+}
+.score-chord-card p {
+  font-size: .875rem;
+  color: var(--muted);
+}
+.score-chord-keyboard {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  height: 53px;
+  border: 1px solid #637081;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.score-chord-keyboard span {
+  display: grid;
+  align-content: end;
+  justify-content: center;
+  padding-bottom: 2px;
+  border-right: 1px solid #637081;
+  background: #fff;
+  color: #122b4c;
+  font-size: .55rem;
+  font-weight: 650;
+}
+.score-chord-keyboard span:nth-child(11) { border-right: 0; }
+.score-chord-keyboard [data-selected] { background: #bddfff; }
+.score-chord-keyboard i {
+  position: absolute;
+  top: 0;
+  left: calc(var(--key-position) * 100% / 11);
+  z-index: 1;
+  width: 5%;
+  height: 57%;
+  translate: -50% 0;
+  background: #182439;
+  border-radius: 0 0 2px 2px;
+}
+.score-chord-play {
+  justify-self: start;
+  min-height: 44px;
+}
+.score-chord-play:hover { background: var(--selection); }
+.score-chord-play[hidden] { display: none; }
+.score-chord-status { margin: 0; }
+.score-chord-grid ~ .score-guide-step { margin-top: clamp(24px, 4vw, 48px); }
+
+@media (max-width: 760px) {
+  .score-chord-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+  .score-chord-grid { grid-template-columns: minmax(0, 1fr); }
+}
