@@ -10,6 +10,7 @@ fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.DDIRORI_BROWSER?{executablePath:process.env.DDIRORI_BROWSER}:{})});
 const scoreGuidePath='score/guides/ipad-pdf/';
 const chordsPath='score/guides/piano-chords/';
+const notesPath='score/guides/piano-notes/';
 const guitarPath='score/guides/guitar-tuning/';
 const bpmPath='score/guides/bpm/';
 const catalogPath='score/sheet-music/';
@@ -19,7 +20,7 @@ const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
 const twinklePath='score/sheet-music/twinkle-twinkle/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -33,7 +34,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-guitar-tuning':guitarPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-guitar-tuning':guitarPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -45,7 +46,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
@@ -248,6 +249,10 @@ try{
    await noJs.getByText('시 · 높은 레 · 높은 파',{exact:true}).isVisible());
  await noJs.getByRole('link',{name:'작은별 악보·무료 PDF 열기'}).click();
  await noJs.waitForURL(new URL(twinklePath,base).href);
+ await noJs.goto(new URL(notesPath,base).href);
+ check('The piano diagram and score links are readable without JavaScript',
+   await noJs.locator('button[data-piano-note]:disabled').count()===8 &&
+   await noJs.getByRole('link',{name:'나비야 악보와 무료 PDF'}).isVisible());
  await noJs.goto(new URL(guitarPath,base).href);
  check('The six guitar pitches have native, non-autoplay audio controls without JavaScript',
    await noJs.locator('audio[controls][preload="none"]:not([autoplay])').count()===6);
@@ -332,6 +337,37 @@ try{
      events[1][1]==='score_chord_sheet_click' && events[1][2].content_slug==='twinkle-twinkle' &&
      events[2][1]==='score_store_click' && events[2][2].link_url.endsWith('/id6808164371') &&
      events.every(([, , params])=>params.location==='chord_guide');
+ }));
+ await measured.goto(new URL(notesPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.evaluate(()=>{
+   window.playedMidi=[];
+   const start=OscillatorNode.prototype.start;
+   OscillatorNode.prototype.start=function(time){
+     window.playedMidi.push(Math.round(69+12*Math.log2(this.frequency.value/440)));
+     return start.call(this,time);
+   };
+   document.addEventListener('click',event=>{
+     if(event.target.closest('[data-track-event]'))event.preventDefault();
+   });
+ });
+ await measured.getByRole('button',{name:'도 C4 소리 듣기',exact:true}).focus();
+ await measured.keyboard.press('Enter');
+ await measured.waitForFunction(()=>window.playedMidi.length===1);
+ for(const note of ['D4','E4','F4','G4','A4','B4','C5']){
+   await measured.locator(`[data-piano-note="${note}"]`).click();
+ }
+ check('Piano keys play the eight notes from middle C to high C',
+   await measured.evaluate(()=>window.playedMidi.join(',')==='60,62,64,65,67,69,71,72'));
+ await measured.getByRole('link',{name:'작은별 악보와 무료 PDF'}).click();
+ await measured.getByRole('link',{name:'나비야 악보와 무료 PDF'}).click();
+ check('Each played note and both piano guide destinations are tracked',await measured.evaluate(()=>{
+   const events=window.dataLayer.filter(([command])=>command==='event');
+   const played=events.filter(([,name])=>name==='score_piano_note_play');
+   const sheets=events.filter(([,name])=>name==='score_piano_notes_sheet_click');
+   return played.map(([, , params])=>params.key).join(',')==='C4,D4,E4,F4,G4,A4,B4,C5' &&
+     sheets.map(([, , params])=>params.content_slug).join(',')==='twinkle-twinkle,nabiya' &&
+     events.every(([, , params])=>params.location==='piano_notes_guide');
  }));
  await measured.goto(new URL(guitarPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

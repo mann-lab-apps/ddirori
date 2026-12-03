@@ -10,6 +10,7 @@ const base=(index.match(/href="([^\"]*)\/score\//)?.[1]??'');
 const sheetPath = 'score/sheet-music/bach-bwv-846/';
 const catalogPath = 'score/sheet-music/';
 const chordsPath = 'score/guides/piano-chords/';
+const notesPath = 'score/guides/piano-notes/';
 const guitarPath = 'score/guides/guitar-tuning/';
 const bpmPath = 'score/guides/bpm/';
 const carolPath = 'score/sheet-music/christmas-carols/';
@@ -17,7 +18,7 @@ const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),guitarPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),guitarPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -52,6 +53,16 @@ assert.equal((chords.match(/class="score-chord-card"/g) || []).length, 7);
 assert(chords.includes(`href="${base}/${catalogPath}twinkle-twinkle/"`));
 assert(chords.includes('data-track-event="score_chord_sheet_click"'));
 assert(chords.includes('data-track-event="score_store_click"'));
+assert(beginner.includes(`href="${base}/${notesPath}"`));
+const pianoNotes = fs.readFileSync(path.join(dist,notesPath,'index.html'),'utf8');
+const noteButtons = [...pianoNotes.matchAll(/data-midi="(\d+)" data-piano-note="([A-G][45])"/g)]
+  .map(([,midi,pitch]) => [Number(midi),pitch]);
+assert.deepEqual(noteButtons,[[60,'C4'],[62,'D4'],[64,'E4'],[65,'F4'],[67,'G4'],[69,'A4'],[71,'B4'],[72,'C5']]);
+assert.equal((pianoNotes.match(/<i aria-hidden="true" style="--key-position:/g) || []).length, 5);
+for (const slug of ['twinkle-twinkle','nabiya']) {
+  assert(pianoNotes.includes(`href="${base}/${catalogPath}${slug}/"`));
+  assert(pianoNotes.includes(`data-track-content-slug="${slug}"`));
+}
 assert(score.includes(`href="${base}/${guitarPath}"`));
 const guitar = fs.readFileSync(path.join(dist,guitarPath,'index.html'),'utf8');
 assert.equal((guitar.match(/<audio controls preload="none"/g) || []).length, 6);
@@ -199,7 +210,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, chordsPath, guitarPath, bpmPath, metronomePath, catalogPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, chordsPath, notesPath, guitarPath, bpmPath, metronomePath, catalogPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = Object.fromEntries(Array.from(

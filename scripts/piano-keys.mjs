@@ -1,6 +1,7 @@
 const whiteKeys = [
-  ['도', 60], ['레', 62], ['미', 64], ['파', 65], ['솔', 67], ['라', 69], ['시', 71],
-  ['높은 도', 72], ['높은 레', 74], ['높은 미', 76], ['높은 파', 77],
+  ['도', 60, 'C4'], ['레', 62, 'D4'], ['미', 64, 'E4'], ['파', 65, 'F4'],
+  ['솔', 67, 'G4'], ['라', 69, 'A4'], ['시', 71, 'B4'], ['높은 도', 72, 'C5'],
+  ['높은 레', 74, 'D5'], ['높은 미', 76, 'E5'], ['높은 파', 77, 'F5'],
 ];
 const blackKeys = [1, 2, 4, 5, 6, 8, 9];
 const chords = [
@@ -29,4 +30,15 @@ export function renderPianoChordCards() {
                 data-chord="${symbol}" data-midi="${midi}" aria-label="${symbol} 코드 듣기">소리 듣기</button>
       </li>`;
   }).join('\n      ');
+}
+
+export function renderPianoNoteKeys() {
+  const whites = whiteKeys.slice(0, 8).map(([name, midi, pitch]) =>
+    `<button type="button" disabled aria-label="${name} ${pitch} 소리 듣기"
+                data-name="${name}" data-midi="${midi}" data-piano-note="${pitch}">
+          <span>${name.replace('높은 ', '')}</span><span>${pitch}</span>
+        </button>`);
+  const blacks = blackKeys.filter(index => index < 8).map(index =>
+    `<i aria-hidden="true" style="--key-position:${index}"></i>`);
+  return [...whites, ...blacks].join('\n        ');
 }
