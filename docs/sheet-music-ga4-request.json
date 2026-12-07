@@ -95,7 +95,12 @@
                 "/score/sheet-music/happy-birthday/",
                 "/score/sheet-music/happy-birthday/index",
                 "/score/sheet-music/happy-birthday/index.html",
-                "/score-happy-birthday.html"
+                "/score-happy-birthday.html",
+                "/score/sheet-music/angels-we-have-heard-on-high",
+                "/score/sheet-music/angels-we-have-heard-on-high/",
+                "/score/sheet-music/angels-we-have-heard-on-high/index",
+                "/score/sheet-music/angels-we-have-heard-on-high/index.html",
+                "/score-angels-we-have-heard-on-high.html"
               ],
               "case_sensitive": true
             }

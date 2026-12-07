@@ -112,7 +112,7 @@ assert(elise.includes('레♯′') && elise.includes('제자리표'));
 assert(catalog.includes(`href="${base}/${carolPath}"`));
 const carols = fs.readFileSync(path.join(dist,carolPath,'index.html'),'utf8');
 assert(carols.includes(`href="${base}/${catalogPath}"`));
-for (const slug of ['jingle-bells', 'silent-night']) {
+for (const slug of ['jingle-bells', 'silent-night', 'angels-we-have-heard-on-high']) {
   assert(carols.includes(`href="${base}/${catalogPath}${slug}/"`), `Carols link to ${slug}`);
   assert(carols.includes(`src="${base}/assets/${slug}.png"`), `Carols preview ${slug}`);
 }

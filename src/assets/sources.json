@@ -247,5 +247,17 @@
     "source": "happy-birthday.pdf",
     "license": "Derived from the MannLab score PDF",
     "notes": "First-page preview rendered from the native Studio PDF export."
+  },
+  {
+    "asset": "angels-we-have-heard-on-high.pdf",
+    "source": "docs/scores/angels-we-have-heard-on-high.musicxml",
+    "license": "Created by MannLab from a historical public-domain melody",
+    "notes": "The Parish Choir No. 543 (1891), p. 2197. The first verse and one refrain were transposed from F major to C major and engraved with Korean note names in Ddirori Studio 0.1.0-alpha.47."
+  },
+  {
+    "asset": "angels-we-have-heard-on-high.png",
+    "source": "angels-we-have-heard-on-high.pdf",
+    "license": "Derived from the MannLab score PDF",
+    "notes": "First-page preview rendered from the native Studio PDF export."
   }
 ]
