@@ -91,7 +91,8 @@
                   "page_view",
                   "score_chord_play",
                   "score_chord_sheet_click",
-                  "score_store_click"
+                  "score_store_click",
+                  "score_pdf_download_click"
                 ],
                 "case_sensitive": true
               }
@@ -121,5 +122,15 @@
     "page_path": "/score/guides/piano-chords/",
     "start_date": "2026-12-03",
     "end_date": "2026-12-06"
+  },
+  "pdf_experiment_periods": {
+    "baseline": {
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-06"
+    },
+    "first_full_week": {
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-15"
+    }
   }
 }
