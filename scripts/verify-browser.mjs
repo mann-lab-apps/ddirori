@@ -15,6 +15,7 @@ const guitarPath='score/guides/guitar-tuning/';
 const bpmPath='score/guides/bpm/';
 const catalogPath='score/sheet-music/';
 const carolPath='score/sheet-music/christmas-carols/';
+const joyPath='score/sheet-music/joy-to-the-world/';
 const angelsPath='score/sheet-music/angels-we-have-heard-on-high/';
 const metronomePath='score/tools/metronome/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
@@ -140,9 +141,9 @@ try{
  check('The first download is visible on mobile and all PDF targets are at least 44 px high',
    await page.locator('.score-catalog-download').first().evaluate(link=>link.getBoundingClientRect().bottom<=innerHeight) &&
    await page.locator('.score-catalog-download').evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44)));
- await page.getByRole('link',{name:'크리스마스 캐럴 악보 3곡'}).click();
+ await page.getByRole('link',{name:'크리스마스 캐럴 악보 4곡'}).click();
  await page.waitForURL(new URL(carolPath,base).href);
- check('Carols show all three sheet previews',await page.locator('.score-carol-list img').count()===3);
+ check('Carols show all four sheet previews',await page.locator('.score-carol-list img').count()===4);
  await page.getByRole('link',{name:/고요한 밤 거룩한 밤/}).click();
  await page.waitForURL(new URL(catalogPath+'silent-night/',base).href);
  check('Silent Night has its PDF download',await page.getByRole('link',{name:'무료 PDF 받기'}).getAttribute('href')==='/assets/silent-night.pdf');
@@ -154,6 +155,13 @@ try{
  check('Angels We Have Heard on High opens from Carols with all 53 Korean labels',
    angelsNotes.length===53 && angelsNotes.slice(0,4).join(' ')==='미 미 미 솔' &&
    angelsNotes.slice(28,33).join(' ')==='솔 라 솔 파 미' && angelsNotes.includes('솔↓'));
+ await page.goto(new URL(carolPath,base).href);
+ await page.getByRole('link',{name:/기쁘다 구주 오셨네/}).click();
+ await page.waitForURL(new URL(joyPath,base).href);
+ await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
+ const joyNotes=await page.frameLocator('.studio-sheet-frame').locator('.notation-lyric').allTextContents();
+ check('Joy to the World opens from Carols with 57 labels and the descending scale',
+   joyNotes.length===57 && joyNotes.slice(0,8).join(' ')==='도′ 시 라 솔 파 미 레 도' && joyNotes.at(-1)==='도');
  await page.goto(new URL(carolPath,base).href);
  await page.getByRole('link',{name:/징글벨/}).click();
  await page.waitForURL(new URL(catalogPath+'jingle-bells/',base).href);
@@ -493,7 +501,7 @@ try{
        params.location==='catalog_download' && params.content_slug==='nabiya' &&
        params.file_name==='nabiya.pdf' && params.link_url.endsWith('/assets/nabiya.pdf');
    }));
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{

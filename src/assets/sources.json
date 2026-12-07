@@ -259,5 +259,17 @@
     "source": "angels-we-have-heard-on-high.pdf",
     "license": "Derived from the MannLab score PDF",
     "notes": "First-page preview rendered from the native Studio PDF export."
+  },
+  {
+    "asset": "joy-to-the-world.pdf",
+    "source": "docs/scores/joy-to-the-world.musicxml",
+    "license": "Created by MannLab from a historical public-domain melody",
+    "notes": "Songs for Young People (1897), p. 191, No. 251. Mason's ANTIOCH melody was transposed from D to C major and engraved with Korean note names in Ddirori Studio 0.1.0-alpha.47."
+  },
+  {
+    "asset": "joy-to-the-world.png",
+    "source": "joy-to-the-world.pdf",
+    "license": "Derived from the MannLab score PDF",
+    "notes": "First-page preview rendered from the native Studio PDF export."
   }
 ]
