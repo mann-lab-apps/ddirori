@@ -222,5 +222,18 @@
     "version": "1.1.0",
     "retrievedOn": "2026-11-26",
     "sha256": "4d571dc43e8591532003390128d16024a579584af79775f611c8a81c1dace618"
+  },
+  {
+    "asset": "fur-elise.pdf",
+    "source": "docs/scores/fur-elise.musicxml",
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5",
+    "reference": "https://commons.wikimedia.org/wiki/File:IMSLP103834-PMLP14377-F%C3%BCr_Elise,_Beethoven-WoO.059,_1867.pdf",
+    "edition": "New engraving of the right-hand opening through the first ending in Ludwig Nohl’s 1867 first edition, p. 28, with Korean note names."
+  },
+  {
+    "asset": "fur-elise.png",
+    "source": "fur-elise.pdf",
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   }
 ]

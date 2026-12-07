@@ -19,6 +19,7 @@ const metronomePath='score/tools/metronome/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
 const twinklePath='score/sheet-music/twinkle-twinkle/';
+const elisePath='score/sheet-music/fur-elise/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
 const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
@@ -159,6 +160,16 @@ try{
  check('Twinkle Twinkle renders all 42 notes and Korean labels in the Studio viewer',
    await viewerFrame.locator('.notation-preview svg .vf-notehead').count()===42 &&
    await viewerFrame.locator('.notation-lyric').count()===42);
+ await page.goto(new URL(catalogPath,base).href);
+ await page.locator('[aria-labelledby="classical"]').getByRole('link',{name:/엘리제를 위하여 첫 구절/}).click();
+ await page.waitForURL(new URL(elisePath,base).href);
+ await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
+ check('Für Elise renders all 40 rhythmic marks and 35 note labels',
+   await viewerFrame.locator('.notation-preview svg .vf-notehead').count()===40 &&
+   await viewerFrame.locator('.notation-lyric').count()===35);
+ check('Für Elise labels the first sharp and the final A',
+   (await viewerFrame.locator('.notation-lyric').allTextContents())[1]==='레♯′' &&
+   (await viewerFrame.locator('.notation-lyric').last().textContent())==='라');
  await page.addInitScript(()=>{
    window.scheduledClicks=[];
    const makeOscillator=AudioContext.prototype.createOscillator;
@@ -431,7 +442,7 @@ try{
  await measured.goto(practiceHref);
  check('Metronome applies the passed 120 BPM in both controls',await measured.locator('#metronome-bpm').inputValue()==='120' &&
    await measured.locator('#metronome-range').inputValue()==='120');
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{

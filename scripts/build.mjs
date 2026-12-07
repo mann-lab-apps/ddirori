@@ -50,12 +50,13 @@ const sitemapLastModified = {
   'score-guitar-tuning': '2026-12-03',
   'score-bpm': '2026-12-03',
   'score-metronome': '2026-12-03',
-  'score-catalog': '2026-12-03',
+  'score-catalog': '2026-12-07',
   'score-christmas-carols': '2026-12-03',
   'score-bach-prelude': '2026-11-29',
   'score-jingle-bells': '2026-11-29',
   'score-nabiya': '2026-11-29',
   'score-twinkle-twinkle': '2026-12-03',
+  'score-fur-elise': '2026-12-07',
   'score-silent-night': '2026-11-29',
   'score-hometown-spring': '2026-12-03',
   'score-arirang': '2026-12-02',
@@ -64,7 +65,7 @@ const routePath=name=>nestedRoutes[name]??name;
 const destination=name=>name==='index'?`${base}/`:`${base}/${routePath(name)}/`;
 const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function renderSheet(name){
-  const sheet=sheetMusic[name];
+  const sheet={musicalKey:'다장조', ...sheetMusic[name]};
   return sheetTemplate.replace(/\{\{(\w+)\}\}/g,(_,key)=>{
     if(!Object.hasOwn(sheet,key))throw Error(`Missing sheet music field: ${name}.${key}`);
     return escapeHtml(sheet[key]);
@@ -80,6 +81,7 @@ function rewrite(html,name){
     .map(([route,sheet])=>`<a class="text-link" href="./${route}.html">${escapeHtml(sheet.title)} 쉬운 피아노 악보 <span aria-hidden="true">→</span></a>`)
     .join('\n      '));
   html=html.replace('<!-- score catalog links -->',()=>Object.entries(sheetMusic)
+    .filter(([,sheet])=>sheet.catalogGroup!=='classical')
     .map(([route,sheet])=>`<li>
           <a href="./${route}.html">
             <strong>${escapeHtml(sheet.title)}</strong>
@@ -95,7 +97,7 @@ function rewrite(html,name){
     .replaceAll('https://in-c.mannlab.app/support.html',destination('support'))
     .replaceAll('https://in-c.mannlab.app/privacy.html',destination('privacy'));
   const canonical=`https://ddirori.com${name==='index'?'/':'/'+routePath(name)+'/'}`;
-  const previewImage = name === 'score-jingle-bells' || name === 'score-twinkle-twinkle'
+  const previewImage = ['score-jingle-bells', 'score-twinkle-twinkle', 'score-fur-elise'].includes(name)
     ? sheetMusic[name].slug + '.png'
     : 'social-preview.png';
   html=html.replace(/(<link rel="canonical" href=")[^"]*(")/,'$1'+canonical+'$2')

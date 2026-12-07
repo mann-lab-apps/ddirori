@@ -85,7 +85,12 @@
                 "/score/sheet-music/twinkle-twinkle/",
                 "/score/sheet-music/twinkle-twinkle/index",
                 "/score/sheet-music/twinkle-twinkle/index.html",
-                "/score-twinkle-twinkle.html"
+                "/score-twinkle-twinkle.html",
+                "/score/sheet-music/fur-elise",
+                "/score/sheet-music/fur-elise/",
+                "/score/sheet-music/fur-elise/index",
+                "/score/sheet-music/fur-elise/index.html",
+                "/score-fur-elise.html"
               ],
               "case_sensitive": true
             }

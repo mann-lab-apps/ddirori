@@ -44,6 +44,23 @@
     "width": 868,
     "height": 1228
   },
+  "score-fur-elise": {
+    "slug": "fur-elise",
+    "title": "엘리제를 위하여 첫 구절",
+    "credits": "작곡 루트비히 판 베토벤 · WoO 59",
+    "catalogGroup": "classical",
+    "musicalKey": "가단조",
+    "meter": "3/8",
+    "measures": 9,
+    "description": "베토벤 엘리제를 위하여 첫 구절을 오른손으로 연습해 보세요. 미와 레♯로 시작하는 가단조 악보에 한글 계이름을 붙였어요. 스튜디오 악보와 무료 PDF를 제공합니다.",
+    "legend": "첫 구절의 오른손 선율이에요. 못갖춘마디로 시작해 첫 번째 반복 끝의 라에서 마쳐요. 계이름의 ′는 한 옥타브 높은 음이에요.",
+    "practiceTitle": "미′와 레♯′부터 천천히",
+    "practice": "못갖춘마디의 미′·레♯′를 치고 다음 마디에서 미′·레♯′·미′를 이어 보세요. 레♯은 레 오른쪽의 검은 건반이에요. 같은 마디 뒤쪽의 레′에 제자리표가 나오면 흰 건반으로 돌아와요. 각 16분음표의 길이를 같게 맞춰 보세요.",
+    "sourceName": "1867년 Nohl 초판 · 28쪽",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IMSLP103834-PMLP14377-F%C3%BCr_Elise,_Beethoven-WoO.059,_1867.pdf",
+    "width": 868,
+    "height": 1228
+  },
   "score-silent-night": {
     "slug": "silent-night",
     "title": "고요한 밤 거룩한 밤",
