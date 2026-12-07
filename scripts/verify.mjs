@@ -13,6 +13,7 @@ const staffPaperPath = 'score/sheet-music/staff-paper/';
 const chordsPath = 'score/guides/piano-chords/';
 const notesPath = 'score/guides/piano-notes/';
 const bassPath = 'score/guides/bass-clef/';
+const noteLengthPath = 'score/guides/note-length/';
 const guitarPath = 'score/guides/guitar-tuning/';
 const bpmPath = 'score/guides/bpm/';
 const carolPath = 'score/sheet-music/christmas-carols/';
@@ -20,7 +21,7 @@ const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),guitarPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),noteLengthPath.slice(0,-1),guitarPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -87,6 +88,14 @@ assert.deepEqual(bassStaff,bassButtons.map(([,pitch],index)=>[pitch,index]));
 assert(bass.includes(`src="${base}/assets/bass-clef.png"`));
 assert(bass.includes(`href="${base}/${sheetPath}"`));
 assert(bass.includes('data-note-location="bass_clef_guide"'));
+const noteLength = fs.readFileSync(path.join(dist,noteLengthPath,'index.html'),'utf8');
+assert(noteLength.includes(`<link rel="canonical" href="https://ddirori.com/${noteLengthPath}">`));
+assert(noteLength.includes(`data-rhythm-example src="${base}/assets/hometown-spring-rhythm.wav"`));
+assert(noteLength.includes(`href="${base}/${catalogPath}gohyangui-bom/" data-track-event="score_rhythm_sheet_click"`));
+assert(noteLength.includes(`href="${base}/${metronomePath}?bpm=80"`));
+const rhythmWave = fs.readFileSync(path.join(dist,'assets/hometown-spring-rhythm.wav'));
+assert.equal(rhythmWave.subarray(8,12).toString(),'WAVE');
+assert.equal(rhythmWave.readUInt32LE(40),rhythmWave.readUInt32LE(24)*3*2);
 assert(score.includes(`href="${base}/${guitarPath}"`));
 const guitar = fs.readFileSync(path.join(dist,guitarPath,'index.html'),'utf8');
 assert.equal((guitar.match(/<audio controls preload="none"/g) || []).length, 6);
@@ -118,6 +127,7 @@ assert(metronome.includes(`src="${base}/score-metronome.js"`));
 assert(metronome.includes(`href="${base}/${catalogPath}nabiya/"`));
 assert(metronome.includes(`href="${base}/${bpmPath}"`));
 const bpmGuide = fs.readFileSync(path.join(dist,bpmPath,'index.html'),'utf8');
+assert(bpmGuide.includes(`href="${base}/${noteLengthPath}"`));
 assert(bpmGuide.includes(`src="${base}/score-bpm.js"`));
 assert(bpmGuide.includes(`href="${base}/${metronomePath}" data-bpm-practice`));
 assert(bpmGuide.includes(`href="${base}/${catalogPath}twinkle-twinkle/"`));
@@ -260,7 +270,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, chordsPath, notesPath, bassPath, guitarPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, chordsPath, notesPath, bassPath, noteLengthPath, guitarPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = Object.fromEntries(Array.from(

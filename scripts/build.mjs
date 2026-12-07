@@ -3,6 +3,7 @@ import { buildLessonAudio } from './build-lesson-audio.mjs';
 import { renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes } from './piano-keys.mjs';
 import { buildGuitarReferenceAudio, renderGuitarReferenceTones } from './guitar-reference-tones.mjs';
 import path from 'node:path';
+import { buildHometownRhythmAudio } from './note-length-audio.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -37,7 +38,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-note-length','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -45,6 +46,7 @@ const nestedRoutes={
   'score-piano-chords':'score/guides/piano-chords',
   'score-piano-notes':'score/guides/piano-notes',
   'score-bass-clef':'score/guides/bass-clef',
+  'score-note-length':'score/guides/note-length',
   'score-guitar-tuning':'score/guides/guitar-tuning',
   'score-bpm':'score/guides/bpm',
   'score-metronome':'score/tools/metronome',
@@ -60,6 +62,7 @@ const sitemapLastModified = {
   'score-piano-chords': '2026-12-03',
   'score-piano-notes': '2026-12-08',
   'score-bass-clef': '2026-12-08',
+  'score-note-length': '2026-12-08',
   'score-guitar-tuning': '2026-12-03',
   'score-bpm': '2026-12-03',
   'score-metronome': '2026-12-03',
@@ -178,6 +181,8 @@ fs.cpSync(source,dist,{recursive:true});
 for(const file of ['score-sheets.json','score-sheet.template.html'])fs.rmSync(path.join(dist,file));
 buildLessonAudio(path.join(dist,'lessons'));
 buildGuitarReferenceAudio(path.join(dist, 'assets/guitar-tuning'));
+buildHometownRhythmAudio(path.join(source,'assets/studio-scores/gohyangui-bom.json'),
+  path.join(dist,'assets/hometown-spring-rhythm.wav'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));

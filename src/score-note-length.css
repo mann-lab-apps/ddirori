@@ -1,0 +1,21 @@
+.score-note-length-table {
+  width: min(100%, 38rem);
+  margin-block: 16px;
+  border-collapse: collapse;
+  text-align: center;
+}
+.score-note-length-table th,
+.score-note-length-table td {
+  padding: 8px;
+  border: 1px solid var(--border);
+  vertical-align: middle;
+}
+.score-note-length-table img {
+  display: block;
+  margin: 0 auto 5px;
+}
+.score-rhythm-example {
+  display: block;
+  width: min(100%, 26rem);
+  margin-block: 12px;
+}
