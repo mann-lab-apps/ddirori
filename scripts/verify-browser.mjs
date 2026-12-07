@@ -20,6 +20,7 @@ const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
 const twinklePath='score/sheet-music/twinkle-twinkle/';
 const elisePath='score/sheet-music/fur-elise/';
+const birthdayPath='score/sheet-music/happy-birthday/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
 const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
@@ -177,6 +178,19 @@ try{
  check('Für Elise labels the first sharp and the final A',
    (await viewerFrame.locator('.notation-lyric').allTextContents())[1]==='레♯′' &&
    (await viewerFrame.locator('.notation-lyric').last().textContent())==='라');
+ await page.goto(new URL(catalogPath,base).href);
+ const [birthdayPdf]=await Promise.all([
+   page.waitForEvent('download'), page.getByRole('link',{name:'생일 축하합니다 PDF 받기'}).click()
+ ]);
+ check('The catalog downloads the birthday practice PDF directly',
+   birthdayPdf.suggestedFilename()==='happy-birthday.pdf' && await birthdayPdf.failure()===null);
+ await page.locator('.score-catalog-score').filter({hasText:'생일 축하합니다'}).click();
+ await page.waitForURL(new URL(birthdayPath,base).href);
+ await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
+ const birthdayNotes=await viewerFrame.locator('.notation-lyric').allTextContents();
+ check('The birthday score shows all 25 labels and the octave shift',
+   birthdayNotes.length===25 && birthdayNotes.slice(0,4).join(' ')==='솔 솔 라 솔' &&
+   birthdayNotes.slice(14,17).join(' ')==='솔′ 미′ 도′' && birthdayNotes.at(-1)==='도′');
  await page.addInitScript(()=>{
    window.scheduledClicks=[];
    const makeOscillator=AudioContext.prototype.createOscillator;
@@ -470,7 +484,7 @@ try{
        params.location==='catalog_download' && params.content_slug==='nabiya' &&
        params.file_name==='nabiya.pdf' && params.link_url.endsWith('/assets/nabiya.pdf');
    }));
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[birthdayPath,'happy-birthday']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{

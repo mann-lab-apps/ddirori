@@ -90,7 +90,12 @@
                 "/score/sheet-music/fur-elise/",
                 "/score/sheet-music/fur-elise/index",
                 "/score/sheet-music/fur-elise/index.html",
-                "/score-fur-elise.html"
+                "/score-fur-elise.html",
+                "/score/sheet-music/happy-birthday",
+                "/score/sheet-music/happy-birthday/",
+                "/score/sheet-music/happy-birthday/index",
+                "/score/sheet-music/happy-birthday/index.html",
+                "/score-happy-birthday.html"
               ],
               "case_sensitive": true
             }

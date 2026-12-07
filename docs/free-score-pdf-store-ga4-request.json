@@ -13,7 +13,7 @@
         "and_group": {
           "expressions": [
             {"funnel_event_filter":{"event_name":"score_pdf_download_click"}},
-            {"funnel_field_filter":{"field_name":"pageLocation","string_filter":{"value":"^https://(www\\.)?ddirori\\.com/score(/sheet-music/(bach-bwv-846|jingle-bells|nabiya|silent-night|gohyangui-bom|arirang|twinkle-twinkle|fur-elise)(/(index(\\.html)?)?)?|-(bach-prelude|jingle-bells|nabiya|silent-night|hometown-spring|arirang|twinkle-twinkle|fur-elise)\\.html)([?#].*)?$","match_type":"FULL_REGEXP","case_sensitive":true}}},
+            {"funnel_field_filter":{"field_name":"pageLocation","string_filter":{"value":"^https://(www\\.)?ddirori\\.com/score(/sheet-music/(bach-bwv-846|jingle-bells|nabiya|silent-night|gohyangui-bom|arirang|twinkle-twinkle|fur-elise|happy-birthday)(/(index(\\.html)?)?)?|-(bach-prelude|jingle-bells|nabiya|silent-night|hometown-spring|arirang|twinkle-twinkle|fur-elise|happy-birthday)\\.html)([?#].*)?$","match_type":"FULL_REGEXP","case_sensitive":true}}},
             {"funnel_field_filter":{"field_name":"countryId","string_filter":{"value":"KR","match_type":"EXACT","case_sensitive":true}}},
             {"not_expression":{"funnel_field_filter":{"field_name":"sessionSource","string_filter":{"value":"codex_setup","match_type":"EXACT","case_sensitive":true}}}},
             {"not_expression":{"funnel_field_filter":{"field_name":"sessionSource","string_filter":{"value":"release_check","match_type":"EXACT","case_sensitive":true}}}},
@@ -37,7 +37,7 @@
                 "and_group": {
                   "expressions": [
                     {"segment_event_filter":{"event_name":"score_pdf_download_click"}},
-                    {"segment_filter":{"field_name":"pageLocation","string_filter":{"value":"^https://(www\\.)?ddirori\\.com/score(/sheet-music/(bach-bwv-846|jingle-bells|nabiya|silent-night|gohyangui-bom|arirang|twinkle-twinkle|fur-elise)(/(index(\\.html)?)?)?|-(bach-prelude|jingle-bells|nabiya|silent-night|hometown-spring|arirang|twinkle-twinkle|fur-elise)\\.html)([?#].*)?$","match_type":"FULL_REGEXP","case_sensitive":true}}},
+                    {"segment_filter":{"field_name":"pageLocation","string_filter":{"value":"^https://(www\\.)?ddirori\\.com/score(/sheet-music/(bach-bwv-846|jingle-bells|nabiya|silent-night|gohyangui-bom|arirang|twinkle-twinkle|fur-elise|happy-birthday)(/(index(\\.html)?)?)?|-(bach-prelude|jingle-bells|nabiya|silent-night|hometown-spring|arirang|twinkle-twinkle|fur-elise|happy-birthday)\\.html)([?#].*)?$","match_type":"FULL_REGEXP","case_sensitive":true}}},
                     {"segment_filter":{"field_name":"countryId","string_filter":{"value":"KR","match_type":"EXACT","case_sensitive":true}}},
                     {"not_expression":{"segment_filter":{"field_name":"sessionSource","string_filter":{"value":"codex_setup","match_type":"EXACT","case_sensitive":true}}}},
                     {"not_expression":{"segment_filter":{"field_name":"sessionSource","string_filter":{"value":"release_check","match_type":"EXACT","case_sensitive":true}}}},
@@ -66,7 +66,7 @@
                     "and_group": {
                       "expressions": [
                         {"segment_event_filter":{"event_name":"score_pdf_download_click"}},
-                        {"segment_filter":{"field_name":"pageLocation","string_filter":{"value":"^https://(www\\.)?ddirori\\.com/score(/sheet-music/(bach-bwv-846|jingle-bells|nabiya|silent-night|gohyangui-bom|arirang|twinkle-twinkle|fur-elise)(/(index(\\.html)?)?)?|-(bach-prelude|jingle-bells|nabiya|silent-night|hometown-spring|arirang|twinkle-twinkle|fur-elise)\\.html)([?#].*)?$","match_type":"FULL_REGEXP","case_sensitive":true}}},
+                        {"segment_filter":{"field_name":"pageLocation","string_filter":{"value":"^https://(www\\.)?ddirori\\.com/score(/sheet-music/(bach-bwv-846|jingle-bells|nabiya|silent-night|gohyangui-bom|arirang|twinkle-twinkle|fur-elise|happy-birthday)(/(index(\\.html)?)?)?|-(bach-prelude|jingle-bells|nabiya|silent-night|hometown-spring|arirang|twinkle-twinkle|fur-elise|happy-birthday)\\.html)([?#].*)?$","match_type":"FULL_REGEXP","case_sensitive":true}}},
                         {"segment_filter":{"field_name":"countryId","string_filter":{"value":"KR","match_type":"EXACT","case_sensitive":true}}},
                         {"not_expression":{"segment_filter":{"field_name":"sessionSource","string_filter":{"value":"codex_setup","match_type":"EXACT","case_sensitive":true}}}},
                         {"not_expression":{"segment_filter":{"field_name":"sessionSource","string_filter":{"value":"release_check","match_type":"EXACT","case_sensitive":true}}}},

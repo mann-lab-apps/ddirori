@@ -235,5 +235,17 @@
     "asset": "fur-elise.png",
     "source": "fur-elise.pdf",
     "kind": "First-page fallback rendered from the Ddirori Studio PDF"
+  },
+  {
+    "asset": "happy-birthday.pdf",
+    "source": "docs/scores/happy-birthday.musicxml",
+    "license": "Created by MannLab from a historical public-domain melody",
+    "notes": "The Everyday Song Book (1922), p. 20, No. 16. The melody was transposed from A-flat to C major, engraved in Ddirori Studio 0.1.0-alpha.47, and labelled with Korean note names."
+  },
+  {
+    "asset": "happy-birthday.png",
+    "source": "happy-birthday.pdf",
+    "license": "Derived from the MannLab score PDF",
+    "notes": "First-page preview rendered from the native Studio PDF export."
   }
 ]
