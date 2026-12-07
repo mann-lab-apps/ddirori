@@ -768,3 +768,21 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 - 운영·스테이징 정적 검사와 Chromium 320~1440px의 레이아웃 84개·검사 616개를 통과했다. 키보드와 클릭으로 여덟 음의 MIDI 음높이를 대조하고, 각 음과 두 악보 이동의 GA4 이벤트를 모의 수집에서 확인했다. 기존 코드표와 음 재생 모듈을 공유하며 코드표 HTML은 이전 빌드와 바이트가 일치했다.
 - `a6362be`의 GitHub Pages 배포가 19:19:28 KST에 성공했다. 운영 페이지·목록·공유 재생 스크립트·사이트맵·두 곡의 페이지와 PDF는 HTTP 200이며 빌드본과 일치했다. iPhone 15와 iPad Pro 11 WebKit 에뮬레이션에서 여덟 음 터치 재생, 작은별과 나비야의 Studio 뷰어 및 실제 PDF 다운로드, 기존 코드표의 C 화음을 확인했다. 네이버 IndexNow는 19:19:40 KST에 새 대표 URL을 접수했다(HTTP 200). [Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/47084789027) · [IndexNow 응답 규격](https://searchadvisor.naver.com/guide/indexnow-request)
 - 12/9 KST에 [저장한 MCP 조회 조건](piano-notes-guide-requests.json)으로 대표 URL의 첫 색인과 12/3~6 PT 대한민국 검색 노출·클릭을 확인한다. GA4는 같은 날짜를 KST로 읽고 운영 호스트·대한민국·QA 제외 조건에서 `page_view`, `score_piano_note_play`, `score_piano_notes_sheet_click`을 구분한다. 실제로 열린 곡의 PDF 버튼 클릭은 [곡별 조회 조건](sheet-music-ga4-request.json)으로 확인한다. 공개 후 실제 유입은 관찰 전이다.
+
+### 12/7 스코어 자연 유입 주간 집계 재점검
+
+12/7 저녁 GA4에서 대한민국·운영 호스트·기존 QA 제외 조건으로 비교했다. 최신 주의 12/5~6은 일반 처리 시간이 남았다. 같은 월~금의 사이트 조회는 11/23~27의 2회에서 11/30~12/4의 3회로 바뀌었다. [주간 조회 조건](score-weekly-metrics-requests.json) · [GA4 집계 시간](https://support.google.com/analytics/answer/11198161?hl=ko)
+
+| GA4 지표 | 11/23~29 KST | 11/30~12/6 KST |
+| --- | ---: | ---: |
+| 사이트 조회 | 8 | 5 |
+| 활성 사용자 | 2 | 4 |
+| 세션 | 4 | 4 |
+| 악보 PDF 버튼 클릭 | 2 | 1 |
+| App Store 이동 | 1 | 행 없음 |
+
+- 12/6 KST Google 자연 검색 1세션에서 무료 악보 목록으로 들어와 바흐 전주곡을 열고 PDF 버튼을 눌렀다. 해당 날짜의 `landingPage`, `pagePath`, `pageReferrer`, `eventName`을 조회해 목록의 Google 진입과 바흐 페이지의 목록 경유를 확인했다. `score_pdf_download_click`과 `file_download`는 그 세션에서 각각 1회다. PDF 버튼 클릭 1회로 집계한다. 12/2의 네이버 모바일 검색 도메인 경유 홈 조회 1회도 유지됐다. [GA4 파일 클릭 이벤트](https://support.google.com/analytics/answer/9216061)
+- Search Console에서 11/30~12/6 PT로 요청한 대한민국 웹 검색 확정 반환분은 고향의 봄 16노출·0클릭, 무료 악보 목록 3노출·1클릭, 기타 튜닝 3노출·0클릭, 나비야 2노출·0클릭, 스코어 소개와 메트로놈 각각 1노출·0클릭이다. 목록의 클릭 검색어는 ‘피아노악보 pdf’였다. 고향의 봄 노출 중 15회는 계이름 관련 검색어였고 이미지 검색에서 별도로 노출 1회·클릭 0회가 반환됐다. 확인한 다른 페이지의 웹·이미지 노출은 0회였다. [Search Console 확정 데이터 안내](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
+- 12/3에 공개한 기타 튜닝과 메트로놈은 색인 후 웹 검색 노출을 확인했다. 작은별·BPM 측정기는 색인됐고 웹 검색 노출은 0회였다. 피아노 코드표·건반 계이름은 Google에 아직 알려지지 않았다. 새 도구의 전용 GA4 사용 이벤트에는 행이 없었다. 고향의 봄의 최신 크롤링은 11/30 KST이고 사이트맵 마지막 읽기는 12/3 02:03 KST다. 고향의 봄 12/3 본문 변경 뒤 재크롤링은 아직 확인되지 않았다.
+- App Store Connect MCP는 11/30~12/6의 대한민국 조회에서 `credentials_missing`을 반환했다. 최신 App Store 노출과 최초 다운로드는 미조회이며 기존 목표는 각각 32→100회, 3→5건이다. [App Store 조회 기준](app-store-analytics.md)
+- 12/9 점검에서 같은 주와 필터로 12/6 Google 유입의 바흐 PDF 클릭이 집계 후에도 남는지 먼저 확인한다.
