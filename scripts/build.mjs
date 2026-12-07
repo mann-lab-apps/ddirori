@@ -9,6 +9,16 @@ const source=path.join(root,'src');
 const dist=path.join(root,'dist');
 const earlyDownloadAnalytics=fs.readFileSync(new URL('./early-download-analytics.js',import.meta.url),'utf8');
 const sheetMusic=JSON.parse(fs.readFileSync(path.join(source,'score-sheets.json'),'utf8'));
+const catalogScores={
+  ...sheetMusic,
+  'score-bach-prelude': {
+    slug:'bach-bwv-846',
+    pdfFile:'bach-bwv-846-prelude.pdf',
+    title:'바흐 평균율 1권 1번 전주곡',
+    catalogGroup:'classical',
+    catalogDetails:'BWV 846 · 다장조',
+  },
+};
 const sheetTemplate=fs.readFileSync(path.join(source,'score-sheet.template.html'),'utf8');
 const rawBase=process.env.PAGES_BASE_PATH??'';
 if(rawBase && !/^\/[a-zA-Z0-9_-]+\/?$/.test(rawBase))throw Error('Invalid Pages base path');
@@ -80,15 +90,26 @@ function rewrite(html,name){
     .filter(([route])=>route!==name)
     .map(([route,sheet])=>`<a class="text-link" href="./${route}.html">${escapeHtml(sheet.title)} 쉬운 피아노 악보 <span aria-hidden="true">→</span></a>`)
     .join('\n      '));
-  html=html.replace('<!-- score catalog links -->',()=>Object.entries(sheetMusic)
-    .filter(([,sheet])=>sheet.catalogGroup!=='classical')
-    .map(([route,sheet])=>`<li>
-          <a href="./${route}.html">
-            <strong>${escapeHtml(sheet.title)}</strong>
-            <span>${escapeHtml(sheet.credits)} · ${escapeHtml(sheet.measures)}마디 · ${escapeHtml(sheet.meter)}박자</span>
+  html=html.replace(/<!-- score catalog (one-hand|classical) -->/g,(_,group)=>
+    Object.entries(catalogScores)
+      .filter(([,sheet])=>(sheet.catalogGroup??'one-hand')===group)
+      .map(([route,sheet])=>{
+        const title=escapeHtml(sheet.title);
+        const slug=escapeHtml(sheet.slug);
+        const pdfFile=escapeHtml(sheet.pdfFile??`${sheet.slug}.pdf`);
+        const details=sheet.catalogDetails??`${sheet.credits} · ${sheet.measures}마디 · ${sheet.meter}박자`;
+        return `<li class="score-catalog-item">
+          <a class="score-catalog-score" href="./${route}.html">
+            <strong>${title}</strong>
+            <span>${escapeHtml(details)}</span>
           </a>
-        </li>`)
-    .join('\n        '));
+          <a class="score-catalog-download" href="./assets/${pdfFile}" download data-track-early-download
+             data-track-event="score_pdf_download_click" data-track-location="catalog_download"
+             data-track-content-type="score" data-track-content-slug="${slug}"
+             data-track-file="${pdfFile}" aria-label="${title} PDF 받기">PDF 받기</a>
+        </li>`;
+      })
+      .join('\n        '));
   html=html.replace(/(href|src)="\.\/([^\"]+)"/g,(_,attribute,value)=>{
     const page=value.match(/^([a-z-]+)\.html(.*)$/);
     return `${attribute}="${page&&routes.includes(page[1])?destination(page[1])+page[2]:base+'/'+value}"`;

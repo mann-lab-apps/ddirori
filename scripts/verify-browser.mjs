@@ -130,7 +130,14 @@ try{
  check('Guide leads back to the Score practice tools',await page.locator('#practice-tools').isVisible());
  await page.getByRole('link',{name:'무료 피아노 악보 모아보기'}).click();
  await page.waitForURL(new URL(catalogPath,base).href);
- check('Free sheet catalog has all published scores',await page.locator('.score-catalog-list a').count()===Object.keys(sheetMusic).length+1);
+ const catalogScores=page.locator('.score-catalog-item');
+ check('All published scores have distinct sheet and PDF links',
+   await catalogScores.count()===Object.keys(sheetMusic).length+1 &&
+   await catalogScores.evaluateAll(rows=>rows.every(row=>row.querySelectorAll('a').length===2 &&
+     row.querySelector('.score-catalog-score') && row.querySelector('a.score-catalog-download[download]'))));
+ check('The first download is visible on mobile and all PDF targets are at least 44 px high',
+   await page.locator('.score-catalog-download').first().evaluate(link=>link.getBoundingClientRect().bottom<=innerHeight) &&
+   await page.locator('.score-catalog-download').evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44)));
  await page.getByRole('link',{name:'크리스마스 캐럴 악보 2곡'}).click();
  await page.waitForURL(new URL(carolPath,base).href);
  check('Carols show both sheet previews',await page.locator('.score-carol-list img').count()===2);
@@ -143,7 +150,7 @@ try{
  check('Carols open the Jingle Bells PDF and Studio viewer',await page.getByRole('link',{name:'무료 PDF 받기'}).getAttribute('href')==='/assets/jingle-bells.pdf' &&
    await page.locator('.studio-sheet-frame').getAttribute('src')==='/studio-viewer/index.html?score=jingle-bells');
  await page.goto(new URL(catalogPath,base).href);
- await page.locator('.score-catalog-list').getByRole('link',{name:/^징글벨/}).focus();
+ await page.locator('.score-catalog-score').filter({hasText:'징글벨'}).focus();
  await page.keyboard.press('Enter');
  await page.waitForURL(new URL(catalogPath+'jingle-bells/',base).href);
  check('Catalog opens Jingle Bells by keyboard without tracking parameters',new URL(page.url()).search==='');
@@ -161,7 +168,7 @@ try{
    await viewerFrame.locator('.notation-preview svg .vf-notehead').count()===42 &&
    await viewerFrame.locator('.notation-lyric').count()===42);
  await page.goto(new URL(catalogPath,base).href);
- await page.locator('[aria-labelledby="classical"]').getByRole('link',{name:/엘리제를 위하여 첫 구절/}).click();
+ await page.locator('[aria-labelledby="classical"] .score-catalog-score').filter({hasText:'엘리제를 위하여 첫 구절'}).click();
  await page.waitForURL(new URL(elisePath,base).href);
  await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
  check('Für Elise renders all 40 rhythmic marks and 35 note labels',
@@ -253,6 +260,13 @@ try{
  }
  await noJs.getByRole('link',{name:'아이패드에서 PDF 가져오는 법'}).click();
  await noJs.waitForURL(new URL(scoreGuidePath+'#import-pdf',base).href);
+ await noJs.goto(new URL(catalogPath,base).href);
+ const bachPdf=noJs.getByRole('link',{name:'바흐 평균율 1권 1번 전주곡 PDF 받기'});
+ await bachPdf.focus();
+ const [catalogPdf]=await Promise.all([noJs.waitForEvent('download'),noJs.keyboard.press('Enter')]);
+ check('The catalog downloads the existing Bach PDF by keyboard without JavaScript',
+   catalogPdf.suggestedFilename()==='bach-bwv-846-prelude.pdf' &&
+   await catalogPdf.failure()===null && new URL(noJs.url()).pathname.endsWith('/'+catalogPath));
  await noJs.goto(new URL(chordsPath,base).href);
  check('All seven chord diagrams and note names can be read without JavaScript',
    await noJs.locator('.score-chord-card').count()===7 &&
@@ -442,6 +456,20 @@ try{
  await measured.goto(practiceHref);
  check('Metronome applies the passed 120 BPM in both controls',await measured.locator('#metronome-bpm').inputValue()==='120' &&
    await measured.locator('#metronome-range').inputValue()==='120');
+ await measured.goto(new URL(catalogPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ const [trackedPdf]=await Promise.all([
+   measured.waitForEvent('download'), measured.getByRole('link',{name:'나비야 PDF 받기'}).click()
+ ]);
+ check('Catalog PDF downloads count exactly one existing event with the catalog location',
+   trackedPdf.suggestedFilename()==='nabiya.pdf' && await trackedPdf.failure()===null &&
+   await measured.evaluate(()=>{
+     const events=window.dataLayer.filter(([command])=>command==='event');
+     const params=events[0]?.[2];
+     return events.length===1 && events[0][1]==='score_pdf_download_click' &&
+       params.location==='catalog_download' && params.content_slug==='nabiya' &&
+       params.file_name==='nabiya.pdf' && params.link_url.endsWith('/assets/nabiya.pdf');
+   }));
  for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

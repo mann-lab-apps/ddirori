@@ -40,6 +40,11 @@ const score=fs.readFileSync(path.join(dist,'score/index.html'),'utf8');
 const catalog=fs.readFileSync(path.join(dist,catalogPath,'index.html'),'utf8');
 assert(score.includes(`href="${base}/${catalogPath}"`), 'Score links to the free sheet catalog');
 assert(catalog.includes('<title>쉬운 피아노 악보 · 무료 PDF와 계이름 | 띠로리</title>'));
+const catalogPdfs=[...catalog.matchAll(/href="([^"]+\.pdf)" download data-track-early-download/g)].map(([,href])=>href);
+assert.deepEqual(catalogPdfs.sort(), [
+  ...sheetMusic.map(([,sheet])=>`${base}/assets/${sheet.slug}.pdf`),
+  `${base}/assets/bach-bwv-846-prelude.pdf`,
+].sort(), 'The catalog links each published PDF exactly once');
 const beginner = catalog.match(/<section[^>]+aria-labelledby="beginner-scores"[\s\S]*?<\/section>/)?.[0] ?? '';
 for (const slug of ['nabiya', 'twinkle-twinkle', 'jingle-bells', 'gohyangui-bom']) {
   assert(beginner.includes(`href="${base}/${catalogPath}${slug}/"`), `Beginners can open ${slug}`);

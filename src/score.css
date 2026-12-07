@@ -71,7 +71,7 @@ figure{margin:0}
   padding: 0;
   list-style: none;
 }
-.score-catalog-list a {
+.score-carol-list a {
   display: grid;
   align-content: center;
   gap: 4px;
@@ -80,6 +80,39 @@ figure{margin:0}
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface-muted);
+}
+.score-catalog-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+.score-catalog-score {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 4px;
+}
+.score-catalog-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  color: var(--action);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.score-catalog-download:hover,
+.score-catalog-download:focus-visible {
+  text-decoration: underline;
 }
 .score-catalog-list strong {
   color: var(--action);
