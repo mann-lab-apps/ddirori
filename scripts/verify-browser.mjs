@@ -9,6 +9,7 @@ const out=path.resolve(process.env.DDIRORI_LANDING_EVIDENCE??'out/ddirori-landin
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.DDIRORI_BROWSER?{executablePath:process.env.DDIRORI_BROWSER}:{})});
 const scoreGuidePath='score/guides/ipad-pdf/';
+const guideSampleLabel='연습용 나비야 PDF 받기';
 const chordsPath='score/guides/piano-chords/';
 const notesPath='score/guides/piano-notes/';
 const guitarPath='score/guides/guitar-tuning/';
@@ -126,6 +127,11 @@ try{
  await page.keyboard.press('Enter');
  await page.waitForURL(new URL(scoreGuidePath,base).href);
  check('Score practice guide opens from the keyboard without an internal campaign',new URL(page.url()).search==='');
+ check('The iPad guide sample is visible above the fold on mobile',
+   await page.getByRole('link',{name:guideSampleLabel,exact:true}).evaluate(link=>{
+     const {bottom,height}=link.getBoundingClientRect();
+     return bottom<=innerHeight && height>=44 && link.hasAttribute('download');
+   }));
  const guideImages=page.locator('.score-guide img');
  await guideImages.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
  check('Guide renders the two original iPad screenshots',await guideImages.count()===2&&await guideImages.evaluateAll(images=>images.every(image=>image.naturalWidth===900&&image.naturalHeight===1200)));
@@ -312,6 +318,11 @@ try{
  const [bundleWithoutJs]=await Promise.all([keyboardDownloads.waitForEvent('download'),bundleLink.press('Enter')]);
  check('The carol collection downloads by keyboard without JavaScript',
    bundleWithoutJs.suggestedFilename()===carolBundleFile && await bundleWithoutJs.failure()===null);
+ await keyboardDownloads.goto(new URL(scoreGuidePath,base).href);
+ const sampleLink=keyboardDownloads.getByRole('link',{name:guideSampleLabel,exact:true});
+ const [guideSample]=await Promise.all([keyboardDownloads.waitForEvent('download'),sampleLink.press('Enter')]);
+ check('The iPad guide downloads the Nabiya PDF by keyboard without JavaScript',
+   guideSample.suggestedFilename()==='nabiya.pdf' && await guideSample.failure()===null);
  await keyboardDownloads.close();
  await noJs.goto(new URL(chordsPath,base).href);
  check('All seven chord diagrams and note names can be read without JavaScript',
@@ -374,6 +385,17 @@ try{
    const events=window.dataLayer.filter(args=>args[0]==='event'&&args[1]==='score_store_click');
    return events.length===1&&events[0][2].location==='guide'&&events[0][2].content_type==='score'&&events[0][2].link_url==='https://apps.apple.com/kr/app/id6808164371';
  }));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('a[data-track-location="guide_sample"]')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:guideSampleLabel,exact:true}).click();
+ check('One iPad practice sample click emits one existing PDF event with the guide location',
+   await measured.evaluate(()=>{
+     const events=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_pdf_download_click');
+     const params=events[0]?.[2];
+     return events.length===1 && params.location==='guide_sample' && params.content_slug==='nabiya' &&
+       params.file_name==='nabiya.pdf' && params.link_url==='https://ddirori.com/assets/nabiya.pdf';
+   }));
  await measured.goto(new URL(metronomePath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  await measured.getByRole('button',{name:'시작',exact:true}).click();

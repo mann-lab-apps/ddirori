@@ -134,6 +134,8 @@ assert(score.includes(`href="${base}/${guidePath}"`), 'Score links to the iPad P
 assert(guide.includes(`<link rel="canonical" href="https://ddirori.com/${guidePath}">`));
 assert(guide.includes(`<meta property="og:url" content="https://ddirori.com/${guidePath}">`));
 assert(guide.includes(`href="${base}/score/#practice-tools"`));
+assert(guide.includes(`href="${base}/assets/nabiya.pdf" download data-track-early-download data-track-event="score_pdf_download_click" data-track-location="guide_sample" data-track-content-type="score" data-track-content-slug="nabiya" data-track-file="nabiya.pdf"`));
+assert(guide.includes(`href="${base}/score/sheet-music/nabiya/"`));
 assert.match(guide, /href="https:\/\/apps.apple.com\/kr\/app\/id6808164371" data-track-event="score_store_click" data-track-location="guide" data-track-content-type="score"/);
 const sheet = fs.readFileSync(path.join(dist, sheetPath, 'index.html'), 'utf8');
 const viewer = fs.readFileSync(path.join(dist,'studio-viewer/index.html'),'utf8');
