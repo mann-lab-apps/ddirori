@@ -33,6 +33,7 @@ const hometownPath='score/sheet-music/gohyangui-bom/';
 const twinklePath='score/sheet-music/twinkle-twinkle/';
 const elisePath='score/sheet-music/fur-elise/';
 const chopsticksPath='score/sheet-music/chopsticks/';
+const canonPath='score/sheet-music/canon-in-d/';
 const birthdayPath='score/sheet-music/happy-birthday/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
 const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
@@ -164,6 +165,13 @@ try{
  check('Chopsticks opens in the Studio viewer with correct opening dyads and Korean labels',
    chopsticksLabels.length===47 && chopsticksLabels.slice(0,6).every(label=>label==='파·솔') &&
    chopsticksLabels.at(-1)==='도′·미′');
+ await page.goto(new URL(catalogPath,base).href);
+ await page.getByRole('link',{name:/파헬벨 캐논 라장조 첫 구절 라장조/}).click();
+ await page.waitForURL(new URL(canonPath,base).href);
+ await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
+ const canonLabels=await page.frameLocator('.studio-sheet-frame').locator('.notation-lyric').allTextContents();
+ check('Canon opens in the Studio viewer with all 16 right-hand pitches labeled in Korean',
+   canonLabels.join(' ') === '파♯′ 미′ 레′ 도♯′ 시 라 시 도♯′ 레′ 도♯′ 시 라 솔 파♯ 솔 미');
  await page.goto(new URL(catalogPath,base).href);
  await page.getByRole('link',{name:'크리스마스 캐럴 악보 4곡'}).click();
  await page.waitForURL(new URL(carolPath,base).href);
@@ -720,7 +728,7 @@ try{
        params.location==='carol_collection' && params.content_slug==='christmas-carols' &&
        params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
    },carolBundleFile));
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{

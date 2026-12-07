@@ -79,6 +79,25 @@
     "catalogGroup": "classical",
     "catalogDetails": "다장조 · 3/4박자 · 두 손"
   },
+  "score-canon-in-d": {
+    "slug": "canon-in-d",
+    "title": "파헬벨 캐논 라장조 첫 구절",
+    "credits": "작곡 요한 파헬벨",
+    "catalogGroup": "classical",
+    "catalogDetails": "라장조 · 4/4박자 · 오른손 · 한글 계이름",
+    "musicalKey": "라장조",
+    "meter": "4/4",
+    "measures": 4,
+    "description": "파헬벨 캐논 라장조의 첫 선율 네 마디를 한글 계이름이 붙은 오른손 피아노 악보로 연습해 보세요. 웹 악보를 바로 보고 무료 A4 PDF를 받을 수 있어요.",
+    "legend": "라장조 조표의 파♯과 도♯은 해당 음 오른쪽의 검은 건반으로 쳐요. 계이름 뒤의 ′는 한 옥타브 높은 음이에요.",
+    "practiceTitle": "캐논 첫 네 마디 계이름",
+    "showPracticeNotes": true,
+    "practice": "가운데 도보다 한 옥타브 위의 도를 기준으로 파♯′·미′·레′·도♯′ 순서로 내려오세요. 한 음에 한 박씩 세면 돼요. 베를린 필사본에서 베이스가 두 마디 먼저 연주한 뒤 들어오는 제1바이올린의 네 마디를 골랐어요.",
+    "sourceName": "베를린 국립도서관 소장 필사본 · Mus.ms. 16481/8 첫 페이지",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pachelbel%27s_Canon_-_Mus.MS_16481-8_Page_1.jpg",
+    "width": 868,
+    "height": 1228
+  },
   "score-fur-elise": {
     "slug": "fur-elise",
     "title": "엘리제를 위하여 첫 구절",

@@ -72,6 +72,7 @@ const sitemapLastModified = {
   'score-metronome': '2026-12-03',
   'score-catalog': '2026-12-08',
   'score-chopsticks': '2026-12-08',
+  'score-canon-in-d': '2026-12-08',
   'score-staff-paper': '2026-12-08',
   'score-christmas-carols': '2026-12-07',
   'score-bach-prelude': '2026-11-29',
@@ -160,7 +161,7 @@ function rewrite(html,name){
     .replaceAll('https://in-c.mannlab.app/support.html',destination('support'))
     .replaceAll('https://in-c.mannlab.app/privacy.html',destination('privacy'));
   const canonical=`https://ddirori.com${name==='index'?'/':'/'+routePath(name)+'/'}`;
-  const previewImage = ['score-jingle-bells', 'score-twinkle-twinkle', 'score-chopsticks', 'score-fur-elise', 'score-happy-birthday', 'score-angels-we-have-heard-on-high', 'score-joy-to-the-world'].includes(name)
+  const previewImage = ['score-jingle-bells', 'score-twinkle-twinkle', 'score-chopsticks', 'score-canon-in-d', 'score-fur-elise', 'score-happy-birthday', 'score-angels-we-have-heard-on-high', 'score-joy-to-the-world'].includes(name)
     ? sheetMusic[name].slug + '.png'
     : 'social-preview.png';
   html=html.replace(/(<link rel="canonical" href=")[^"]*(")/,'$1'+canonical+'$2')

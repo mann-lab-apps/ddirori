@@ -16,7 +16,7 @@ import '@studio/renderer/src/studio-r3.css'
 import '@studio/renderer/src/studio-pdf.css'
 import './viewer.css'
 
-const scores = new Set(['jingle-bells', 'nabiya', 'silent-night', 'gohyangui-bom', 'arirang', 'twinkle-twinkle', 'fur-elise', 'happy-birthday', 'angels-we-have-heard-on-high', 'joy-to-the-world', 'chopsticks', 'bach-bwv-846'])
+const scores = new Set(['jingle-bells', 'nabiya', 'silent-night', 'gohyangui-bom', 'arirang', 'twinkle-twinkle', 'fur-elise', 'happy-birthday', 'angels-we-have-heard-on-high', 'joy-to-the-world', 'chopsticks', 'canon-in-d', 'bach-bwv-846'])
 
 function Sheet({ score, pages }: { score: Score; pages: number }) {
   const rootRef = useRef<HTMLDivElement>(null)

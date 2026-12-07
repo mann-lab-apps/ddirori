@@ -232,6 +232,18 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
    assert.deepEqual(staff[0].voices[0].events[0].pitches,[{step:'F',octave:4},{step:'G',octave:4}]);
    assert(page.includes('두 손 연습 · 첫 16마디'));
  }
+ if (slug === 'canon-in-d') {
+   const {score,pages}=JSON.parse(fs.readFileSync(path.join(dist,'assets/studio-scores/canon-in-d.json'),'utf8'));
+   const opening=score.parts[0].staves[0].measures[0];
+   assert.equal(pages,1);
+   assert.deepEqual(opening.timeSignature,{beats:4,beatType:4});
+   assert.deepEqual(opening.voices[0].events.map(event=>event.pitch),
+     [{step:'F',alter:1,octave:5},{step:'E',octave:5},{step:'D',octave:5},{step:'C',alter:1,octave:5}]);
+   assert(page.includes('<meta property="og:image" content="https://ddirori.com/assets/canon-in-d.png">'));
+   const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
+   assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),
+     ['파♯′ 미′ 레′ 도♯′', '시 라 시 도♯′', '레′ 도♯′ 시 라', '솔 파♯ 솔 미']);
+ }
  if (slug === 'jingle-bells') {
    assert(page.includes('<meta property="og:image" content="https://ddirori.com/assets/jingle-bells.png">'));
    assert(page.includes(`<img src="${base}/assets/jingle-bells.png"`), 'The preferred image is visible on the page');
