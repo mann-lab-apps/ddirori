@@ -11,6 +11,7 @@ const browser=await chromium.launch({headless:true,...(process.env.DDIRORI_BROWS
 const scoreGuidePath='score/guides/ipad-pdf/';
 const guideSampleLabel='연습용 나비야 PDF 받기';
 const chordsPath='score/guides/piano-chords/';
+const chordPdfLabel='A4 코드표 PDF 받기';
 const notesPath='score/guides/piano-notes/';
 const bassPath='score/guides/bass-clef/';
 const signaturesPath='score/guides/key-signatures/';
@@ -341,6 +342,11 @@ try{
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);
  check('A4 staff paper downloads by keyboard without JavaScript',
    staffPaper.suggestedFilename()==='staff-paper-a4.pdf' && await staffPaper.failure()===null);
+ await keyboardDownloads.goto(new URL(chordsPath,base).href);
+ const chordPdfLink=keyboardDownloads.getByRole('link',{name:chordPdfLabel,exact:true});
+ const [chordChart]=await Promise.all([keyboardDownloads.waitForEvent('download'),chordPdfLink.press('Enter')]);
+ check('The A4 chord chart downloads by keyboard without JavaScript',
+   chordChart.suggestedFilename()==='piano-chords-c-major-a4.pdf' && await chordChart.failure()===null);
  await keyboardDownloads.close();
  await noJs.goto(new URL(chordsPath,base).href);
  check('All seven chord diagrams and note names can be read without JavaScript',
@@ -451,6 +457,14 @@ try{
      events[2][1]==='score_store_click' && events[2][2].link_url.endsWith('/id6808164371') &&
      events.every(([, , params])=>params.location==='chord_guide');
  }));
+ await measured.getByRole('link',{name:chordPdfLabel,exact:true}).click();
+ check('The chord chart download emits one existing PDF event with its own location',
+   await measured.evaluate(()=>{
+     const events=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_pdf_download_click');
+     const params=events[0]?.[2];
+     return events.length===1 && params.location==='chord_guide_pdf' && params.content_slug==='piano-chords' &&
+       params.file_name==='piano-chords-c-major-a4.pdf' && params.link_url.endsWith('/assets/piano-chords-c-major-a4.pdf');
+   }));
  await measured.goto(new URL(notesPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  await measured.evaluate(()=>{

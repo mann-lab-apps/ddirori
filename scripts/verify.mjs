@@ -59,6 +59,10 @@ assert(beginner.includes(`href="${base}/${chordsPath}"`));
 assert(score.includes(`href="${base}/${chordsPath}"`));
 const chords = fs.readFileSync(path.join(dist,chordsPath,'index.html'),'utf8');
 assert.equal((chords.match(/class="score-chord-card"/g) || []).length, 7);
+assert(chords.includes(`href="${base}/assets/piano-chords-c-major-a4.pdf" download data-track-early-download`));
+assert(chords.includes('data-track-location="chord_guide_pdf"'));
+assert.equal(fs.readFileSync(path.join(dist,'assets/piano-chords-c-major-a4.pdf')).subarray(0,5).toString(),'%PDF-');
+
 assert(chords.includes(`href="${base}/${catalogPath}twinkle-twinkle/"`));
 assert(chords.includes('data-track-event="score_chord_sheet_click"'));
 assert(chords.includes('data-track-event="score_store_click"'));
