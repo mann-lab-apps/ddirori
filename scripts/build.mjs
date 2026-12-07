@@ -38,7 +38,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-note-length','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -46,6 +46,7 @@ const nestedRoutes={
   'score-piano-chords':'score/guides/piano-chords',
   'score-piano-notes':'score/guides/piano-notes',
   'score-bass-clef':'score/guides/bass-clef',
+  'score-key-signatures':'score/guides/key-signatures',
   'score-note-length':'score/guides/note-length',
   'score-guitar-tuning':'score/guides/guitar-tuning',
   'score-bpm':'score/guides/bpm',
@@ -61,6 +62,7 @@ const sitemapLastModified = {
   'score-ipad-pdf': '2026-12-07',
   'score-piano-chords': '2026-12-03',
   'score-piano-notes': '2026-12-08',
+  'score-key-signatures': '2026-12-08',
   'score-bass-clef': '2026-12-08',
   'score-note-length': '2026-12-08',
   'score-guitar-tuning': '2026-12-03',

@@ -1,0 +1,39 @@
+.score-signature-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 16px;
+}
+.score-signature-examples article {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.score-signature-examples figure {
+  display: grid;
+  gap: 8px;
+}
+.score-signature-examples img {
+  width: 93px;
+  height: auto;
+}
+.score-signature-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.score-signature-keys button {
+  min-height: 44px;
+}
+.score-signature-keys button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+.score-signature-status {
+  min-height: 1.6em;
+  margin-block: 10px;
+}
