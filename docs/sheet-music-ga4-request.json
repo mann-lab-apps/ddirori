@@ -105,7 +105,12 @@
                 "/score/sheet-music/joy-to-the-world/",
                 "/score/sheet-music/joy-to-the-world/index",
                 "/score/sheet-music/joy-to-the-world/index.html",
-                "/score-joy-to-the-world.html"
+                "/score-joy-to-the-world.html",
+                "/score/sheet-music/chopsticks",
+                "/score/sheet-music/chopsticks/",
+                "/score/sheet-music/chopsticks/index",
+                "/score/sheet-music/chopsticks/index.html",
+                "/score-chopsticks.html"
               ],
               "case_sensitive": true
             }
