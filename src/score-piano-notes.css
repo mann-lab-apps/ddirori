@@ -3,14 +3,20 @@
 .score-note-board-help { margin-top: 8px; }
 .score-note-board {
   --clef-width: 44px;
+  --staff-key-count: 8;
+  --staff-lowest-note: 84px;
   width: min(100%, 42rem);
   margin-top: 12px;
+}
+.score-note-board-bass {
+  --staff-key-count: 9;
+  --staff-lowest-note: 72px;
 }
 .score-note-staff {
   isolation: isolate;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--staff-key-count), minmax(0, 1fr));
   height: 112px;
   padding-inline-start: var(--clef-width);
 }
@@ -28,7 +34,7 @@
   height: auto;
 }
 .score-staff-note {
-  --note-center: calc(84px - var(--staff-step) * 6px);
+  --note-center: calc(var(--staff-lowest-note) - var(--staff-step) * 6px);
   position: relative;
   text-align: center;
 }
@@ -72,7 +78,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--staff-key-count), minmax(0, 1fr));
   width: calc(100% - var(--clef-width));
   height: clamp(122px, 24vw, 205px);
   margin-inline-start: var(--clef-width);
@@ -101,7 +107,7 @@
   border-radius: 7px 0 0 7px;
   background: var(--selection);
 }
-.score-note-keys button:nth-child(8) {
+.score-note-keys button:last-of-type {
   border-right: 0;
   border-radius: 0 7px 7px 0;
 }
@@ -117,7 +123,7 @@
 .score-note-keys i {
   position: absolute;
   top: -1px;
-  left: calc(var(--key-position) * 100% / 8);
+  left: calc(var(--key-position) * 100% / var(--staff-key-count));
   z-index: 2;
   width: 7.5%;
   height: 57%;
