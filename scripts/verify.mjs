@@ -16,13 +16,14 @@ const bassPath = 'score/guides/bass-clef/';
 const signaturesPath = 'score/guides/key-signatures/';
 const noteLengthPath = 'score/guides/note-length/';
 const guitarPath = 'score/guides/guitar-tuning/';
+const violinPath = 'score/guides/violin-tuning/';
 const bpmPath = 'score/guides/bpm/';
 const carolPath = 'score/sheet-music/christmas-carols/';
 const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),guitarPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),guitarPath.slice(0,-1),violinPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -113,28 +114,35 @@ assert(score.includes(`href="${base}/${guitarPath}"`));
 const guitar = fs.readFileSync(path.join(dist,guitarPath,'index.html'),'utf8');
 assert.equal((guitar.match(/<audio controls preload="none"/g) || []).length, 6);
 assert(guitar.includes('data-track-location="guitar_tuning_guide"'));
-const guitarPitches = Object.entries({
-  E2:82.41, A2:110, D3:146.83, G3:196, B3:246.94, E4:329.63,
-});
-for (const [index, [note, hertz]] of guitarPitches.entries()) {
-  const file = `assets/guitar-tuning/${note.toLowerCase()}.wav`;
-  assert(guitar.includes(`src="${base}/${file}"\n                 aria-labelledby="string-${6-index}" data-guitar-tone="${note}"`));
-  assert(guitar.includes(`${hertz.toFixed(2)} Hz`));
-  const wave = fs.readFileSync(path.join(dist,file));
-  const sampleRate = wave.readUInt32LE(24);
-  assert.equal(wave.subarray(8,12).toString(), 'WAVE');
-  assert.equal(wave.readUInt16LE(22), 1);
-  assert.equal(wave.readUInt16LE(34), 16);
-  assert.equal(wave.readUInt32LE(40), sampleRate * 4 * 2);
-  const crossings = [];
-  for (let i=sampleRate; i<3*sampleRate; i++) {
-    const before = wave.readInt16LE(42 + i*2);
-    const after = wave.readInt16LE(44 + i*2);
-    if (before < 0 && after >= 0) crossings.push(i-1 - before/(after-before));
+assert(guitar.includes(`href="${base}/${violinPath}"`));
+const violin = fs.readFileSync(path.join(dist,violinPath,'index.html'),'utf8');
+assert.equal((violin.match(/<audio controls preload="none"/g) || []).length, 4);
+assert(violin.includes('data-track-location="violin_tuning_guide"'));
+assert(violin.includes(`href="${base}/score/#practice-tools"`));
+function verifyReferenceTones(page,instrument,expected){
+  const pitches=Object.entries(expected);
+  for (const [index, [note, hertz]] of pitches.entries()) {
+    const file = `assets/${instrument}-tuning/${note.toLowerCase()}.wav`;
+    assert(page.includes(`src="${base}/${file}"\n                 aria-labelledby="string-${pitches.length-index}" data-${instrument}-tone="${note}"`));
+    assert(page.includes(`${hertz.toFixed(2)} Hz`));
+    const wave = fs.readFileSync(path.join(dist,file));
+    const sampleRate = wave.readUInt32LE(24);
+    assert.equal(wave.subarray(8,12).toString(), 'WAVE');
+    assert.equal(wave.readUInt16LE(22), 1);
+    assert.equal(wave.readUInt16LE(34), 16);
+    assert.equal(wave.readUInt32LE(40), sampleRate * 4 * 2);
+    const crossings = [];
+    for (let i=sampleRate; i<3*sampleRate; i++) {
+      const before = wave.readInt16LE(42 + i*2);
+      const after = wave.readInt16LE(44 + i*2);
+      if (before < 0 && after >= 0) crossings.push(i-1 - before/(after-before));
+    }
+    const measured = (crossings.length-1)*sampleRate/(crossings.at(-1)-crossings[0]);
+    assert(Math.abs(measured-hertz)<0.02, `${note}: WAV frequency ${measured} vs ${hertz}`);
   }
-  const measured = (crossings.length-1)*sampleRate/(crossings.at(-1)-crossings[0]);
-  assert(Math.abs(measured-hertz)<0.02, `${note}: WAV frequency ${measured} vs ${hertz}`);
 }
+verifyReferenceTones(guitar,'guitar',{ E2:82.41, A2:110, D3:146.83, G3:196, B3:246.94, E4:329.63 });
+verifyReferenceTones(violin,'violin',{ G3:196, D4:293.66, A4:440, E5:659.26 });
 const metronome = fs.readFileSync(path.join(dist,metronomePath,'index.html'),'utf8');
 assert(metronome.includes(`src="${base}/score-metronome.js"`));
 assert(metronome.includes(`href="${base}/${catalogPath}nabiya/"`));
@@ -283,7 +291,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, guitarPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, guitarPath, violinPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = Object.fromEntries(Array.from(

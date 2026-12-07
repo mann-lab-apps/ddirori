@@ -1,7 +1,7 @@
 import { trackEvent } from './analytics.js';
 
 let activeTone;
-for (const tone of document.querySelectorAll('audio[data-guitar-tone]')) {
+for (const tone of document.querySelectorAll('audio[data-guitar-tone], audio[data-violin-tone]')) {
   let counted = false;
   tone.addEventListener('play', () => {
     if (tone.paused) return;
@@ -12,9 +12,10 @@ for (const tone of document.querySelectorAll('audio[data-guitar-tone]')) {
   tone.addEventListener('playing', () => {
     if (counted || tone.paused) return;
     counted = true;
-    trackEvent('score_guitar_reference_play', {
-      location: 'guitar_tuning_guide',
-      key: tone.dataset.guitarTone,
+    const instrument = tone.hasAttribute('data-violin-tone') ? 'violin' : 'guitar';
+    trackEvent(`score_${instrument}_reference_play`, {
+      location: `${instrument}_tuning_guide`,
+      key: tone.dataset.violinTone ?? tone.dataset.guitarTone,
     });
   });
 }

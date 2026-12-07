@@ -1,7 +1,7 @@
 .score-guitar-guide .score-guide-intro {
   margin-bottom: clamp(24px, 4vw, 48px);
 }
-.score-guitar-guide #guitar-reference-tones + p {
+.score-guitar-guide :is(#guitar-reference-tones, #violin-reference-tones) + p {
   margin-top: 8px;
 }
 .score-guitar-grid {
@@ -52,4 +52,8 @@
 }
 @media (max-width: 620px) {
   .score-guitar-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 951px) {
+  .score-violin-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
