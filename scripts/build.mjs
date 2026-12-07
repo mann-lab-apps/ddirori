@@ -37,7 +37,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -49,6 +49,7 @@ const nestedRoutes={
   'score-bpm':'score/guides/bpm',
   'score-metronome':'score/tools/metronome',
   'score-catalog':'score/sheet-music',
+  'score-staff-paper':'score/sheet-music/staff-paper',
   'score-christmas-carols':'score/sheet-music/christmas-carols',
   'score-bach-prelude':'score/sheet-music/bach-bwv-846',
   ...Object.fromEntries(Object.entries(sheetMusic).map(([name,sheet])=>[name,`score/sheet-music/${sheet.slug}`])),
@@ -62,7 +63,8 @@ const sitemapLastModified = {
   'score-guitar-tuning': '2026-12-03',
   'score-bpm': '2026-12-03',
   'score-metronome': '2026-12-03',
-  'score-catalog': '2026-12-07',
+  'score-catalog': '2026-12-08',
+  'score-staff-paper': '2026-12-08',
   'score-christmas-carols': '2026-12-07',
   'score-bach-prelude': '2026-11-29',
   'score-jingle-bells': '2026-11-29',
@@ -204,6 +206,7 @@ fs.writeFileSync(privacy,privacyHtml);fs.writeFileSync(path.join(dist,'privacy.h
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');
 fs.writeFileSync(path.join(dist,'robots.txt'),`User-agent: *\n${base?'Disallow: /':'Allow: /'}\nSitemap: https://ddirori.com/sitemap.xml\n`);
 const scorePreviewImages = {
+  'score-staff-paper': 'staff-paper-a4.png',
   'score-bach-prelude': 'bach-bwv-846-preview.png',
   ...Object.fromEntries(Object.entries(sheetMusic).map(([name, {slug}]) => [name, `${slug}.png`])),
 };

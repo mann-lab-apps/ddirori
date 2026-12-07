@@ -16,6 +16,8 @@ const bassPath='score/guides/bass-clef/';
 const guitarPath='score/guides/guitar-tuning/';
 const bpmPath='score/guides/bpm/';
 const catalogPath='score/sheet-music/';
+const staffPaperPath='score/sheet-music/staff-paper/';
+const staffPaperLabel='A4 오선지 PDF 받기';
 const carolPath='score/sheet-music/christmas-carols/';
 const carolBundleFile='christmas-carols-piano-collection.pdf';
 const carolBundleLabel='캐럴 4곡 PDF 한 번에 받기';
@@ -28,7 +30,7 @@ const twinklePath='score/sheet-music/twinkle-twinkle/';
 const elisePath='score/sheet-music/fur-elise/';
 const birthdayPath='score/sheet-music/happy-birthday/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -42,7 +44,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-guitar-tuning':guitarPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-guitar-tuning':guitarPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -54,7 +56,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-guitar-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
@@ -332,6 +334,11 @@ try{
    await hometownNotes.count()===16 && await hometownNotes.first().textContent()==='솔 솔 미 파 솔' &&
      await hometownNotes.last().textContent()==='도 쉼' &&
      await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
+ await keyboardDownloads.goto(new URL(staffPaperPath,base).href);
+ const paperLink=keyboardDownloads.getByRole('link',{name:staffPaperLabel,exact:true});
+ const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);
+ check('A4 staff paper downloads by keyboard without JavaScript',
+   staffPaper.suggestedFilename()==='staff-paper-a4.pdf' && await staffPaper.failure()===null);
  await keyboardDownloads.close();
  await noJs.goto(new URL(chordsPath,base).href);
  check('All seven chord diagrams and note names can be read without JavaScript',
@@ -592,6 +599,20 @@ try{
      return events.length===1 && events[0][1]==='score_pdf_download_click' &&
        params.location==='catalog_download' && params.content_slug==='nabiya' &&
        params.file_name==='nabiya.pdf' && params.link_url.endsWith('/assets/nabiya.pdf');
+   }));
+ await measured.goto(new URL(staffPaperPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('a[data-track-location="staff_paper"]')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:staffPaperLabel,exact:true}).click();
+ check('One staff paper click sends the existing PDF event once with its own location',
+   await measured.evaluate(()=>{
+     const events=window.dataLayer.filter(([command])=>command==='event');
+     const params=events[0]?.[2];
+     return events.length===1 && events[0][1]==='score_pdf_download_click' &&
+       params.location==='staff_paper' && params.content_slug==='staff-paper' &&
+       params.file_name==='staff-paper-a4.pdf' && params.link_url.endsWith('/assets/staff-paper-a4.pdf');
    }));
  await measured.goto(new URL(carolPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

@@ -9,6 +9,7 @@ const index=fs.readFileSync(path.join(dist,'index.html'),'utf8');
 const base=(index.match(/href="([^\"]*)\/score\//)?.[1]??'');
 const sheetPath = 'score/sheet-music/bach-bwv-846/';
 const catalogPath = 'score/sheet-music/';
+const staffPaperPath = 'score/sheet-music/staff-paper/';
 const chordsPath = 'score/guides/piano-chords/';
 const notesPath = 'score/guides/piano-notes/';
 const bassPath = 'score/guides/bass-clef/';
@@ -19,7 +20,7 @@ const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),guitarPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),guitarPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -128,6 +129,13 @@ const elise = fs.readFileSync(path.join(dist,elisePath,'index.html'),'utf8');
 assert(elise.includes('오른손 선율 · 가단조 · 3/8박자'));
 assert(elise.includes('레♯′') && elise.includes('제자리표'));
 assert(catalog.includes(`href="${base}/${carolPath}"`));
+const staffPaper = fs.readFileSync(path.join(dist,staffPaperPath,'index.html'),'utf8');
+assert(catalog.includes(`href="${base}/${staffPaperPath}"`));
+assert(bass.includes(`href="${base}/${staffPaperPath}"`));
+assert(staffPaper.includes(`<link rel="canonical" href="https://ddirori.com/${staffPaperPath}">`));
+assert(staffPaper.includes(`href="${base}/assets/staff-paper-a4.pdf" download data-track-early-download`));
+assert(staffPaper.includes('data-track-location="staff_paper"')&&staffPaper.includes('data-track-content-slug="staff-paper"'));
+assert.equal(fs.readFileSync(path.join(dist,'assets/staff-paper-a4.pdf')).subarray(0,5).toString(),'%PDF-');
 const carols = fs.readFileSync(path.join(dist,carolPath,'index.html'),'utf8');
 assert(carols.includes(`href="${base}/${catalogPath}"`));
 assert(carols.includes(`href="${base}/assets/christmas-carols-piano-collection.pdf" download data-track-early-download`));
@@ -252,7 +260,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, chordsPath, notesPath, bassPath, guitarPath, bpmPath, metronomePath, catalogPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, chordsPath, notesPath, bassPath, guitarPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = Object.fromEntries(Array.from(
@@ -261,6 +269,7 @@ const sitemapPreviews = Object.fromEntries(Array.from(
 ));
 assert.deepEqual(sitemapPreviews, {
   [sheetPath]: 'bach-bwv-846-preview.png',
+  [staffPaperPath]: 'staff-paper-a4.png',
   ...Object.fromEntries(sheetMusic.map(([, {slug}]) => [`score/sheet-music/${slug}/`, `${slug}.png`])),
 });
 for (const [route, image] of Object.entries(sitemapPreviews)) {
