@@ -60,6 +60,25 @@
     "width": 868,
     "height": 1228
   },
+  "score-chopsticks": {
+    "slug": "chopsticks",
+    "title": "젓가락 행진곡",
+    "credits": "작곡 유페미아 앨런",
+    "meter": "3/4",
+    "description": "젓가락 행진곡 첫 16마디를 한글 계이름으로 읽고 A4 피아노 악보 PDF를 받아 보세요. 파와 솔을 두 손으로 동시에 누르는 곳부터 연습해요.",
+    "measures": 16,
+    "width": 868,
+    "height": 1228,
+    "playingPart": "두 손 연습 · 첫 16마디",
+    "previewPart": "두 손",
+    "legend": "파·솔은 두 음을 동시에 눌러요. 도′처럼 ′가 붙은 음은 한 옥타브 위예요.",
+    "practiceTitle": "젓가락 행진곡 첫 두 마디 계이름",
+    "practice": "가운데 도 오른쪽의 파와 솔에 왼손과 오른손을 각각 놓으세요. 파·솔을 같은 박에 짧게 누르며 한 마디를 세 박씩 세어요. 처음 두 마디는 이 동작을 여섯 번 반복해요. 1877년 솔로판의 첫 16마디에서 오른손 음을 한 옥타브 내려 두 손으로 나누기 쉽게 정리했어요.",
+    "sourceName": "1877년 초판 독주보",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Celebrated_Chop_Waltz_(Solo),_1877,_p.1.png",
+    "catalogGroup": "classical",
+    "catalogDetails": "다장조 · 3/4박자 · 두 손"
+  },
   "score-fur-elise": {
     "slug": "fur-elise",
     "title": "엘리제를 위하여 첫 구절",

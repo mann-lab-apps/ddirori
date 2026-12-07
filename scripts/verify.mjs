@@ -224,6 +224,14 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
    assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
    assert(page.includes('id="score-practice"'));
  }
+ if (slug === 'chopsticks') {
+   const {score,pages}=JSON.parse(fs.readFileSync(path.join(dist,'assets/studio-scores/chopsticks.json'),'utf8'));
+   const staff=score.parts[0].staves[0].measures;
+   assert.equal(pages,1);
+   assert.deepEqual(staff[0].timeSignature,{beats:3,beatType:4});
+   assert.deepEqual(staff[0].voices[0].events[0].pitches,[{step:'F',octave:4},{step:'G',octave:4}]);
+   assert(page.includes('두 손 연습 · 첫 16마디'));
+ }
  if (slug === 'jingle-bells') {
    assert(page.includes('<meta property="og:image" content="https://ddirori.com/assets/jingle-bells.png">'));
    assert(page.includes(`<img src="${base}/assets/jingle-bells.png"`), 'The preferred image is visible on the page');

@@ -31,13 +31,13 @@
   <article class="wrap score-guide score-reader">
     <header class="score-guide-intro">
       <h1>{{title}} 쉬운 피아노 악보</h1>
-      <p class="caption">{{credits}} · 오른손 선율 · {{musicalKey}} · {{meter}}박자</p><!-- practice shortcut -->
+      <p class="caption">{{credits}} · {{playingPart}} · {{musicalKey}} · {{meter}}박자</p><!-- practice shortcut -->
     </header>
 
     <figure class="score-reader-notation">
       <div class="studio-sheet-view">
         <img src="./assets/{{slug}}.png" width="{{width}}" height="{{height}}" fetchpriority="high"
-             alt="띠로리 스튜디오에서 조판한 {{title}} 한 손 피아노 악보의 첫 페이지.">
+             alt="띠로리 스튜디오에서 조판한 {{title}} {{previewPart}} 피아노 악보의 첫 페이지.">
         <iframe class="studio-sheet-frame" src="./studio-viewer/index.html?score={{slug}}"
                 title="{{title}} · 띠로리 스튜디오 악보 열람"></iframe>
       </div>

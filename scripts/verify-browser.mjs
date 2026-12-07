@@ -32,6 +32,7 @@ const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
 const twinklePath='score/sheet-music/twinkle-twinkle/';
 const elisePath='score/sheet-music/fur-elise/';
+const chopsticksPath='score/sheet-music/chopsticks/';
 const birthdayPath='score/sheet-music/happy-birthday/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
 const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
@@ -156,6 +157,14 @@ try{
  check('The first download is visible on mobile and all PDF targets are at least 44 px high',
    await page.locator('.score-catalog-download').first().evaluate(link=>link.getBoundingClientRect().bottom<=innerHeight) &&
    await page.locator('.score-catalog-download').evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44)));
+ await page.getByRole('link',{name:/젓가락 행진곡 다장조/}).click();
+ await page.waitForURL(new URL(chopsticksPath,base).href);
+ await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
+ const chopsticksLabels=await page.frameLocator('.studio-sheet-frame').locator('.notation-lyric').allTextContents();
+ check('Chopsticks opens in the Studio viewer with correct opening dyads and Korean labels',
+   chopsticksLabels.length===47 && chopsticksLabels.slice(0,6).every(label=>label==='파·솔') &&
+   chopsticksLabels.at(-1)==='도′·미′');
+ await page.goto(new URL(catalogPath,base).href);
  await page.getByRole('link',{name:'크리스마스 캐럴 악보 4곡'}).click();
  await page.waitForURL(new URL(carolPath,base).href);
  check('Carols show all four sheet previews',await page.locator('.score-carol-list img').count()===4);
@@ -711,7 +720,7 @@ try{
        params.location==='carol_collection' && params.content_slug==='christmas-carols' &&
        params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
    },carolBundleFile));
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{
