@@ -786,3 +786,12 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 - 12/3에 공개한 기타 튜닝과 메트로놈은 색인 후 웹 검색 노출을 확인했다. 작은별·BPM 측정기는 색인됐고 웹 검색 노출은 0회였다. 피아노 코드표·건반 계이름은 Google에 아직 알려지지 않았다. 새 도구의 전용 GA4 사용 이벤트에는 행이 없었다. 고향의 봄의 최신 크롤링은 11/30 KST이고 사이트맵 마지막 읽기는 12/3 02:03 KST다. 고향의 봄 12/3 본문 변경 뒤 재크롤링은 아직 확인되지 않았다.
 - App Store Connect MCP는 11/30~12/6의 대한민국 조회에서 `credentials_missing`을 반환했다. 최신 App Store 노출과 최초 다운로드는 미조회이며 기존 목표는 각각 32→100회, 3→5건이다. [App Store 조회 기준](app-store-analytics.md)
 - 12/9 점검에서 같은 주와 필터로 12/6 Google 유입의 바흐 PDF 클릭이 집계 후에도 남는지 먼저 확인한다.
+
+### 12/7 엘리제를 위하여 첫 구절과 PDF 유입 실험
+
+- 검색에서 곡과 계이름을 찾은 사람이 악보를 보고 PDF 버튼을 누르는 흐름을 한 곡 더 시험한다. 11/30~12/6의 같은 네이버 데이터랩 비교군에서 곡명에 ‘악보’ 또는 ‘계이름’을 붙인 묶음의 평균 상대지수는 엘리제를 위하여 48.42, 작은별 51.33이었다. 두 묶음 모두 7일이 반환됐다. [네이버 데이터랩 원자료](https://datalab.naver.com/keyword/trendResult.naver?hashKey=N_bdd1b5b4e272a0a229ce61a8a6f4a903)
+- [엘리제를 위하여 첫 구절](https://ddirori.com/score/sheet-music/fur-elise/)을 무료 악보 목록의 클래식 섹션에 연결했다. Ludwig Nohl의 1867년 초판 28쪽에서 첫 번째 반복 끝까지의 오른손을 대조했다. 가단조·3/8박자와 짧은 시작·끝 마디를 살려 스튜디오 0.1.0-alpha.47에서 직접 조판했다. 한글 계이름 35개, 쉼표 5개, 제자리표 두 곳을 MusicXML·프로젝트 저장 모델과 A4 한 장 출력에서 검증했다. [1867년 초판](https://commons.wikimedia.org/wiki/File:IMSLP103834-PMLP14377-F%C3%BCr_Elise,_Beethoven-WoO.059,_1867.pdf) · [편집 가능한 MusicXML](scores/fur-elise.musicxml)
+- 배포 전 대표 주소는 HTTP 404였다. [GA4의 핵심 지표 조회 요청](score-organic-pdf-sessions-ga4-request.json)으로 11/30~12/6 KST를 재조회해 **PDF 버튼 클릭 1세션·이벤트 1회**를 확인했다. 12/5~6 집계는 잠정이다. 운영 호스트·대한민국·기존 QA 제외 조건으로 한정하고, Google 자연 검색 세션의 첫 페이지가 무료 악보 목록 또는 곡 페이지이며 `score_pdf_download_click`이 발생한 세션을 세었다. 한 세션 안의 여러 클릭은 핵심 지표에 한 번 포함된다.
+- 운영·스테이징 정적 검사와 Chromium 88개 레이아웃·645개 검사를 통과했다. 제품 커밋 `2198d4d`의 GitHub Pages 배포가 20:18:16 KST에 성공했다. 운영 목록·곡 페이지·PDF·미리보기·저장 모델·뷰어·사이트맵·robots.txt의 HTTP 200 응답이 빌드본과 일치했다. iPhone 15와 iPad Pro 11 WebKit 에뮬레이션에서 목록 → 악보 → 뷰어 확대 → PDF 다운로드를 확인했다. 운영 QA는 기존 `?qa=1` 조건을 사용했다. 네이버 IndexNow는 20:18:31 KST에 새 대표 주소 한 건을 접수했다(HTTP 200). [Pages 배포](https://github.com/mann-lab-apps/ddirori/actions/runs/47808656741) · [IndexNow 응답 규격](https://searchadvisor.naver.com/guide/indexnow-request)
+- 배포 직후 Search Console MCP에서 곡 대표 주소는 Google에 아직 알려지지 않은 상태였다. 11/30~12/6 PT 대한민국 확정 데이터는 웹·이미지 각각 노출 0회·클릭 0회였으며 검색어 행은 없었다. Google 사이트맵 마지막 읽기는 12/3 02:03 KST였다.
+- 12/9에 기준 기간의 집계 후 값을 확인한다. 새 주소의 Google 색인이 확인되면 색인이 확인된 날을 뺀 다음 7일을 같은 GA4 조건으로 조회해 **1→3세션**을 임시 마일스톤으로 판단한다. Search Console에서 해당 악보의 한국 웹 검색 확정 노출·클릭과 곡별 PDF 클릭을 함께 확인해 세션이 적은 구간을 파악한다. 공개 후 사용자 반응은 관찰 전이다. PDF 버튼 클릭, App Store 이동, App Store 최초 다운로드는 각각의 이벤트와 보고서에서 읽는다.
