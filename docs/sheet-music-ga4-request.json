@@ -110,7 +110,12 @@
                 "/score/sheet-music/chopsticks/",
                 "/score/sheet-music/chopsticks/index",
                 "/score/sheet-music/chopsticks/index.html",
-                "/score-chopsticks.html"
+                "/score-chopsticks.html",
+                "/score/sheet-music/canon-in-d",
+                "/score/sheet-music/canon-in-d/",
+                "/score/sheet-music/canon-in-d/index",
+                "/score/sheet-music/canon-in-d/index.html",
+                "/score-canon-in-d.html"
               ],
               "case_sensitive": true
             }
