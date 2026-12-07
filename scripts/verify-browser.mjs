@@ -321,8 +321,10 @@ try{
  await noJs.getByRole('link',{name:'작은별 악보·무료 PDF 열기'}).click();
  await noJs.waitForURL(new URL(twinklePath,base).href);
  await noJs.goto(new URL(notesPath,base).href);
- check('The piano diagram and score links are readable without JavaScript',
+ check('The piano and treble staff diagrams and score links are readable without JavaScript',
    await noJs.locator('button[data-piano-note]:disabled').count()===8 &&
+   await noJs.locator('[data-staff-note] .score-staff-head').count()===8 &&
+   await noJs.getByRole('img',{name:/높은음자리표에서 가운데 도/}).isVisible() &&
    await noJs.getByRole('link',{name:'나비야 악보와 무료 PDF'}).isVisible());
  await noJs.goto(new URL(guitarPath,base).href);
  check('The six guitar pitches have native, non-autoplay audio controls without JavaScript',
@@ -425,10 +427,24 @@ try{
  await measured.getByRole('button',{name:'도 C4 소리 듣기',exact:true}).focus();
  await measured.keyboard.press('Enter');
  await measured.waitForFunction(()=>window.playedMidi.length===1);
+ const staffSelection=measured.locator('[data-staff-selected]');
+ const highlighted=[await staffSelection.getAttribute('data-staff-note')];
  for(const note of ['D4','E4','F4','G4','A4','B4','C5']){
    await measured.locator(`[data-piano-note="${note}"]`).click();
+   highlighted.push(await staffSelection.getAttribute('data-staff-note'));
  }
- check('Piano keys play the eight notes from middle C to high C',
+ check('Every key highlights only its corresponding staff position',highlighted.join(',')==='C4,D4,E4,F4,G4,A4,B4,C5');
+ check('The staff rises by half a staff space per note and aligns with the keys',await measured.evaluate(()=>{
+   const marks=[...document.querySelectorAll('[data-staff-note] .score-staff-head')];
+   const keys=[...document.querySelectorAll('[data-piano-note]')];
+   const centers=marks.map(mark=>mark.getBoundingClientRect());
+   return centers.length===8 && centers.every((rect,index)=>{
+     const key=keys[index].getBoundingClientRect();
+     const previous=centers[index-1];
+     const offset=Math.abs(rect.left+rect.width/2-key.left-key.width/2);
+     return offset<2 && (!previous || Math.abs(previous.top-rect.top-6)<1);
+   });
+ })); check('Piano keys play the eight notes from middle C to high C',
    await measured.evaluate(()=>window.playedMidi.join(',')==='60,62,64,65,67,69,71,72'));
  await measured.getByRole('link',{name:'작은별 악보와 무료 PDF'}).click();
  await measured.getByRole('link',{name:'나비야 악보와 무료 PDF'}).click();

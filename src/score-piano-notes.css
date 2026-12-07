@@ -1,13 +1,81 @@
 .score-piano-notes .score-guide-intro { margin-bottom: clamp(24px, 4vw, 48px); }
 .score-piano-notes #piano-key-guide + p { margin-top: 8px; }
+.score-note-board-help { margin-top: 8px; }
+.score-note-board {
+  --clef-width: 44px;
+  width: min(100%, 42rem);
+  margin-top: 12px;
+}
+.score-note-staff {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  height: 112px;
+  padding-inline-start: var(--clef-width);
+}
+.score-note-staff::before {
+  position: absolute;
+  inset: 24px 0 auto;
+  height: 49px;
+  background: repeating-linear-gradient(to bottom, #637081 0 1px, transparent 1px 12px);
+  content: "";
+}
+.score-staff-clef {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--clef-width);
+  height: auto;
+}
+.score-staff-note {
+  --note-center: calc(84px - var(--staff-step) * 6px);
+  position: relative;
+  text-align: center;
+}
+.score-staff-note[data-staff-note="C4"]::before {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  width: 23px;
+  border-top: 1px solid #637081;
+  translate: -50%;
+  content: "";
+}
+.score-staff-head {
+  position: absolute;
+  top: var(--note-center);
+  left: 50%;
+  width: 15px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  translate: -50% -50%;
+  rotate: -14deg;
+}
+.score-staff-label {
+  position: absolute;
+  inset: auto 0 2px;
+  color: var(--muted);
+  font-size: clamp(.64rem, 2.8vw, .83rem);
+  white-space: nowrap;
+}
+.score-staff-note[data-staff-selected] .score-staff-head {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+  background: var(--action);
+}
+.score-staff-note[data-staff-selected] .score-staff-label {
+  color: var(--action);
+  font-weight: 700;
+}
 .score-note-keys {
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  width: min(100%, 42rem);
+  width: calc(100% - var(--clef-width));
   height: clamp(122px, 24vw, 205px);
-  margin-top: 16px;
+  margin-inline-start: var(--clef-width);
   border: 1px solid #637081;
   border-radius: 8px;
   background: #fff;

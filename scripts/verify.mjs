@@ -63,6 +63,11 @@ const pianoNotes = fs.readFileSync(path.join(dist,notesPath,'index.html'),'utf8'
 const noteButtons = [...pianoNotes.matchAll(/data-midi="(\d+)" data-piano-note="([A-G][45])"/g)]
   .map(([,midi,pitch]) => [Number(midi),pitch]);
 assert.deepEqual(noteButtons,[[60,'C4'],[62,'D4'],[64,'E4'],[65,'F4'],[67,'G4'],[69,'A4'],[71,'B4'],[72,'C5']]);
+const staffNotes = [...pianoNotes.matchAll(/data-staff-note="([A-G][45])" style="--staff-step:(\d+)"/g)]
+  .map(([,pitch,step])=>[pitch,Number(step)]);
+assert.deepEqual(staffNotes,noteButtons.map(([,pitch],index)=>[pitch,index]));
+assert(pianoNotes.includes(`src="${base}/assets/treble-clef.png"`));
+assert(pianoNotes.includes('아래 첫 덧줄') && pianoNotes.includes('솔·미·미'));
 assert.equal((pianoNotes.match(/<i aria-hidden="true" style="--key-position:/g) || []).length, 5);
 for (const slug of ['twinkle-twinkle','nabiya']) {
   assert(pianoNotes.includes(`href="${base}/${catalogPath}${slug}/"`));

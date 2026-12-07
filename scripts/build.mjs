@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { buildLessonAudio } from './build-lesson-audio.mjs';
-import { renderPianoChordCards, renderPianoNoteKeys } from './piano-keys.mjs';
+import { renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes } from './piano-keys.mjs';
 import { buildGuitarReferenceAudio, renderGuitarReferenceTones } from './guitar-reference-tones.mjs';
 import path from 'node:path';
 
@@ -56,7 +56,7 @@ const nestedRoutes={
 const sitemapLastModified = {
   'score-ipad-pdf': '2026-11-29',
   'score-piano-chords': '2026-12-03',
-  'score-piano-notes': '2026-12-03',
+  'score-piano-notes': '2026-12-07',
   'score-guitar-tuning': '2026-12-03',
   'score-bpm': '2026-12-03',
   'score-metronome': '2026-12-03',
@@ -87,6 +87,7 @@ function renderSheet(name){
 function rewrite(html,name){
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
   html=html.replace('<!-- piano chord cards -->',renderPianoChordCards);
+  html=html.replace('<!-- piano staff notes -->',renderPianoStaffNotes);
   html=html.replace('<!-- piano note keys -->',renderPianoNoteKeys);
   html=html.replace('<!-- guitar reference tones -->',renderGuitarReferenceTones);
   html=html.replace('<!-- score sheet links -->',()=>Object.entries(sheetMusic)

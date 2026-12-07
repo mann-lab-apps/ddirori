@@ -276,5 +276,10 @@
     "asset": "christmas-carols-piano-collection.pdf",
     "source": "jingle-bells.pdf, silent-night.pdf, angels-we-have-heard-on-high.pdf, joy-to-the-world.pdf",
     "kind": "Five unchanged A4 pages of Ddirori Studio score exports with four Korean bookmarks."
+  },
+  {
+    "asset": "treble-clef.png",
+    "source": "https://github.com/steinbergmedia/bravura/releases/tag/bravura-1.480",
+    "kind": "Rasterized SMuFL G clef U+E050 from the Bravura music font by Steinberg Media Technologies GmbH (SIL OFL 1.1)."
   }
 ]

@@ -32,6 +32,14 @@ export function renderPianoChordCards() {
   }).join('\n      ');
 }
 
+export function renderPianoStaffNotes() {
+  return whiteKeys.slice(0, 8).map(([name, , pitch], index) =>
+    `<span class="score-staff-note" data-staff-note="${pitch}" style="--staff-step:${index}">
+            <span class="score-staff-head"></span>
+            <span class="score-staff-label">${name}</span>
+          </span>`).join('\n          ');
+}
+
 export function renderPianoNoteKeys() {
   const whites = whiteKeys.slice(0, 8).map(([name, midi, pitch]) =>
     `<button type="button" disabled aria-label="${name} ${pitch} 소리 듣기"
