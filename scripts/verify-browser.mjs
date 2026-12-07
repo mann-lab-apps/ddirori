@@ -15,6 +15,8 @@ const guitarPath='score/guides/guitar-tuning/';
 const bpmPath='score/guides/bpm/';
 const catalogPath='score/sheet-music/';
 const carolPath='score/sheet-music/christmas-carols/';
+const carolBundleFile='christmas-carols-piano-collection.pdf';
+const carolBundleLabel='캐럴 4곡 PDF 한 번에 받기';
 const joyPath='score/sheet-music/joy-to-the-world/';
 const angelsPath='score/sheet-music/angels-we-have-heard-on-high/';
 const metronomePath='score/tools/metronome/';
@@ -144,6 +146,11 @@ try{
  await page.getByRole('link',{name:'크리스마스 캐럴 악보 4곡'}).click();
  await page.waitForURL(new URL(carolPath,base).href);
  check('Carols show all four sheet previews',await page.locator('.score-carol-list img').count()===4);
+ check('The four-song PDF action is visible on the opening mobile screen',
+   await page.getByRole('link',{name:carolBundleLabel,exact:true}).evaluate(link=>{
+     const bounds=link.getBoundingClientRect();
+     return bounds.height>=44 && bounds.bottom<=innerHeight && link.hasAttribute('download');
+   }));
  await page.getByRole('link',{name:/고요한 밤 거룩한 밤/}).click();
  await page.waitForURL(new URL(catalogPath+'silent-night/',base).href);
  check('Silent Night has its PDF download',await page.getByRole('link',{name:'무료 PDF 받기'}).getAttribute('href')==='/assets/silent-night.pdf');
@@ -291,13 +298,21 @@ try{
  }
  await noJs.getByRole('link',{name:'아이패드에서 PDF 가져오는 법'}).click();
  await noJs.waitForURL(new URL(scoreGuidePath+'#import-pdf',base).href);
- await noJs.goto(new URL(catalogPath,base).href);
- const bachPdf=noJs.getByRole('link',{name:'바흐 평균율 1권 1번 전주곡 PDF 받기'});
- await bachPdf.focus();
- const [catalogPdf]=await Promise.all([noJs.waitForEvent('download'),noJs.keyboard.press('Enter')]);
+ // Validate keyboard downloads in a context with its own download history.
+ const keyboardDownloads=await browser.newPage({javaScriptEnabled:false,reducedMotion:'reduce',acceptDownloads:true});
+ await keyboardDownloads.goto(new URL(catalogPath,base).href);
+ await keyboardDownloads.bringToFront();
+ const bachPdf=keyboardDownloads.getByRole('link',{name:'바흐 평균율 1권 1번 전주곡 PDF 받기'});
+ const [catalogPdf]=await Promise.all([keyboardDownloads.waitForEvent('download'),bachPdf.press('Enter')]);
  check('The catalog downloads the existing Bach PDF by keyboard without JavaScript',
    catalogPdf.suggestedFilename()==='bach-bwv-846-prelude.pdf' &&
-   await catalogPdf.failure()===null && new URL(noJs.url()).pathname.endsWith('/'+catalogPath));
+   await catalogPdf.failure()===null && new URL(keyboardDownloads.url()).pathname.endsWith('/'+catalogPath));
+ await keyboardDownloads.goto(new URL(carolPath,base).href);
+ const bundleLink=keyboardDownloads.getByRole('link',{name:carolBundleLabel,exact:true});
+ const [bundleWithoutJs]=await Promise.all([keyboardDownloads.waitForEvent('download'),bundleLink.press('Enter')]);
+ check('The carol collection downloads by keyboard without JavaScript',
+   bundleWithoutJs.suggestedFilename()===carolBundleFile && await bundleWithoutJs.failure()===null);
+ await keyboardDownloads.close();
  await noJs.goto(new URL(chordsPath,base).href);
  check('All seven chord diagrams and note names can be read without JavaScript',
    await noJs.locator('.score-chord-card').count()===7 &&
@@ -501,6 +516,20 @@ try{
        params.location==='catalog_download' && params.content_slug==='nabiya' &&
        params.file_name==='nabiya.pdf' && params.link_url.endsWith('/assets/nabiya.pdf');
    }));
+ await measured.goto(new URL(carolPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('a[data-track-location="carol_collection"]')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:carolBundleLabel,exact:true}).click();
+ check('One carol bundle activation emits one PDF click with the hub location',
+   await measured.evaluate(filename=>{
+     const events=window.dataLayer.filter(([command])=>command==='event');
+     const params=events[0]?.[2];
+     return events.length===1 && events[0][1]==='score_pdf_download_click' &&
+       params.location==='carol_collection' && params.content_slug==='christmas-carols' &&
+       params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
+   },carolBundleFile));
  for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

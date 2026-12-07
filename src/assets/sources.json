@@ -271,5 +271,10 @@
     "source": "joy-to-the-world.pdf",
     "license": "Derived from the MannLab score PDF",
     "notes": "First-page preview rendered from the native Studio PDF export."
+  },
+  {
+    "asset": "christmas-carols-piano-collection.pdf",
+    "source": "jingle-bells.pdf, silent-night.pdf, angels-we-have-heard-on-high.pdf, joy-to-the-world.pdf",
+    "kind": "Five unchanged A4 pages of Ddirori Studio score exports with four Korean bookmarks."
   }
 ]

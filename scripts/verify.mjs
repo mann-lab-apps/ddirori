@@ -112,6 +112,10 @@ assert(elise.includes('레♯′') && elise.includes('제자리표'));
 assert(catalog.includes(`href="${base}/${carolPath}"`));
 const carols = fs.readFileSync(path.join(dist,carolPath,'index.html'),'utf8');
 assert(carols.includes(`href="${base}/${catalogPath}"`));
+assert(carols.includes(`href="${base}/assets/christmas-carols-piano-collection.pdf" download data-track-early-download`));
+assert(carols.includes('data-track-event="score_pdf_download_click" data-track-location="carol_collection"'));
+assert(carols.includes('data-track-content-slug="christmas-carols"'));
+assert.equal(fs.readFileSync(path.join(dist,'assets','christmas-carols-piano-collection.pdf')).subarray(0,5).toString(),'%PDF-');
 for (const slug of ['jingle-bells', 'silent-night', 'angels-we-have-heard-on-high', 'joy-to-the-world']) {
   assert(carols.includes(`href="${base}/${catalogPath}${slug}/"`), `Carols link to ${slug}`);
   assert(carols.includes(`src="${base}/assets/${slug}.png"`), `Carols preview ${slug}`);
