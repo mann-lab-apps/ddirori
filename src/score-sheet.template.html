@@ -31,7 +31,7 @@
   <article class="wrap score-guide score-reader">
     <header class="score-guide-intro">
       <h1>{{title}} 쉬운 피아노 악보</h1>
-      <p class="caption">{{credits}} · 오른손 선율 · {{musicalKey}} · {{meter}}박자</p>
+      <p class="caption">{{credits}} · 오른손 선율 · {{musicalKey}} · {{meter}}박자</p><!-- practice shortcut -->
     </header>
 
     <figure class="score-reader-notation">
@@ -44,7 +44,7 @@
       <figcaption>{{legend}}</figcaption>
     </figure>
 
-    <div class="actions score-reader-actions">
+    <div class="actions score-reader-actions"{{practiceTarget}}>
       <a class="button primary" href="./assets/{{slug}}.pdf" download data-track-early-download
          data-track-event="score_pdf_download_click" data-track-location="sheet_download"
          data-track-content-type="score" data-track-content-slug="{{slug}}"
@@ -54,7 +54,7 @@
 
     <section class="score-guide-step score-guide-sharing" aria-labelledby="practice-tip">
       <h2 id="practice-tip">{{practiceTitle}}</h2>
-      <p>{{practice}}</p>
+      <p>{{practice}}</p><!-- practice notes -->
       <p class="caption">원곡 정보 · <a class="text-link" href="{{sourceUrl}}">{{sourceName}}</a></p>
     </section>
 

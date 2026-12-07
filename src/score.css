@@ -313,3 +313,29 @@ figure{margin:0}
   align-items: center;
   margin-block: 18px 36px;
 }
+
+.score-practice-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.score-practice-measures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  list-style-position: inside;
+  margin-block: 16px;
+  padding: 0;
+}
+.score-practice-measures li {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.score-practice-measures li::marker {
+  font-weight: 700;
+}
+@media (min-width: 700px) {
+  .score-practice-measures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -71,7 +71,7 @@ const sitemapLastModified = {
   'score-silent-night': '2026-11-29',
   'score-angels-we-have-heard-on-high': '2026-12-07',
   'score-joy-to-the-world': '2026-12-07',
-  'score-hometown-spring': '2026-12-03',
+  'score-hometown-spring': '2026-12-08',
   'score-arirang': '2026-12-02',
 };
 const routePath=name=>nestedRoutes[name]??name;
@@ -79,10 +79,35 @@ const destination=name=>name==='index'?`${base}/`:`${base}/${routePath(name)}/`;
 const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function renderSheet(name){
   const sheet={musicalKey:'다장조', ...sheetMusic[name]};
-  return sheetTemplate.replace(/\{\{(\w+)\}\}/g,(_,key)=>{
-    if(!Object.hasOwn(sheet,key))throw Error(`Missing sheet music field: ${name}.${key}`);
-    return escapeHtml(sheet[key]);
+  const practiceNotes=sheet.showPracticeNotes ? renderPracticeNotes(sheet) : '';
+  return sheetTemplate
+    .replace('<!-- practice shortcut -->',practiceNotes ?
+      `
+      <a class="text-link score-practice-jump" href="#score-practice" data-track-event="score_sheet_note_names_click" data-track-location="sheet_intro" data-track-content-type="score" data-track-content-slug="${escapeHtml(sheet.slug)}">계이름 ${sheet.measures}마디 보기 <span aria-hidden="true">↓</span></a>` : '')
+    .replace('{{practiceTarget}}',practiceNotes ? ' id="score-practice"' : '')
+    .replace('<!-- practice notes -->',practiceNotes)
+    .replace(/\{\{(\w+)\}\}/g,(_,key)=>{
+      if(!Object.hasOwn(sheet,key))throw Error(`Missing sheet music field: ${name}.${key}`);
+      return escapeHtml(sheet[key]);
+    });
+}
+function renderPracticeNotes(sheet){
+  const model=JSON.parse(fs.readFileSync(path.join(source,'assets','studio-scores',sheet.slug+'.json'),'utf8'));
+  const measures=model.score.parts[0].staves[0].measures;
+  const rows=measures.map(measure=>{
+    if(measure.voices.length!==1) throw Error(`Expected one voice in ${sheet.slug} measure ${measure.number}`);
+    const labels=measure.voices[0].events.map(event=>{
+      if(event.type==='rest') return '쉼';
+      const label=event.type==='note' && event.lyrics?.[0]?.text;
+      if(!label) throw Error(`Missing practice note in ${sheet.slug} measure ${measure.number}`);
+      return escapeHtml(label);
+    });
+    return `        <li>${labels.join(' ')}</li>`;
   });
+  return `
+      <ol class="score-practice-measures">
+${rows.join('\n')}
+      </ol>`;
 }
 function rewrite(html,name){
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);

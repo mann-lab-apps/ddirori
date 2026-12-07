@@ -323,6 +323,14 @@ try{
  const [guideSample]=await Promise.all([keyboardDownloads.waitForEvent('download'),sampleLink.press('Enter')]);
  check('The iPad guide downloads the Nabiya PDF by keyboard without JavaScript',
    guideSample.suggestedFilename()==='nabiya.pdf' && await guideSample.failure()===null);
+ await keyboardDownloads.goto(new URL(hometownPath,base).href);
+ await keyboardDownloads.getByRole('link',{name:'계이름 16마디 보기'}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(hometownPath+'#score-practice',base).href);
+ const hometownNotes=keyboardDownloads.locator('.score-practice-measures li');
+ check('Hometown Spring shows 16 measures from the keyboard without JavaScript',
+   await hometownNotes.count()===16 && await hometownNotes.first().textContent()==='솔 솔 미 파 솔' &&
+     await hometownNotes.last().textContent()==='도 쉼' &&
+     await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
  await keyboardDownloads.close();
  await noJs.goto(new URL(chordsPath,base).href);
  check('All seven chord diagrams and note names can be read without JavaScript',
@@ -585,6 +593,16 @@ try{
        events[1][2].link_url==='https://apps.apple.com/kr/app/id6808164371' &&
        events.every(args=>args[2].content_slug===slug);
    },slug));
+   if(slug==='gohyangui-bom'){
+     await measured.getByRole('link',{name:'계이름 16마디 보기'}).click();
+     check('Hometown Spring note shortcut sends one event with its own location',
+       await measured.evaluate(()=>{
+         const events=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_sheet_note_names_click');
+         const params=events[0]?.[2];
+         return events.length===1 && params.location==='sheet_intro' &&
+           params.content_slug==='gohyangui-bom' && params.link_url.endsWith('/gohyangui-bom/#score-practice');
+       }));
+   }
  }
  await measured.goto('https://ddirori.com/?utm_source=qa&utm_medium=test&utm_campaign=studio_discovery');
  await measured.locator('.hero-home-actions a[href$="/studio/#download"]').click();

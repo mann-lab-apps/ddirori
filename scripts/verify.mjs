@@ -165,6 +165,13 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
  assert.equal(fs.readFileSync(path.join(dist,'assets',slug+'.pdf')).subarray(0,5).toString(),'%PDF-');
  const preview = fs.readFileSync(path.join(dist,'assets',slug+'.png'));
  assert.deepEqual([preview.readUInt32BE(16),preview.readUInt32BE(20)],[width,height],`${slug} image dimensions`);
+ if (slug === 'gohyangui-bom') {
+   const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
+   assert.equal((notes.match(/<li>/g)||[]).length,measures);
+   assert(notes.includes('<li>솔 솔 미 파 솔</li>') && notes.trimEnd().endsWith('<li>도 쉼</li>'));
+   assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+   assert(page.includes('id="score-practice"'));
+ }
  if (slug === 'jingle-bells') {
    assert(page.includes('<meta property="og:image" content="https://ddirori.com/assets/jingle-bells.png">'));
    assert(page.includes(`<img src="${base}/assets/jingle-bells.png"`), 'The preferred image is visible on the page');
