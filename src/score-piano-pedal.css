@@ -1,0 +1,80 @@
+.score-pedal-guide .score-guide-intro {
+  margin-bottom: clamp(28px, 5vw, 48px);
+}
+.score-pedal-listen {
+  max-width: 50rem;
+  padding-bottom: clamp(30px, 5vw, 66px);
+}
+.score-pedal-listen > p {
+  max-width: 40rem;
+  margin-top: 12px;
+}
+.score-pedal-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.score-pedal-sample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+.score-pedal-sample p {
+  margin-block: 6px 12px;
+}
+.score-pedal-sample audio {
+  width: 100%;
+  margin-top: auto;
+}
+.score-pedal-notation {
+  max-width: 42rem;
+  margin: 20px 0 0;
+}
+.score-pedal-notation > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.score-pedal-notation dt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+.score-pedal-notation dd {
+  margin: 4px 0 0;
+}
+.score-pedal-sign {
+  width: 5rem;
+  font-family: Georgia, serif;
+  font-size: 1.22rem;
+  font-style: italic;
+}
+.score-pedal-line {
+  display: flex;
+  align-items: flex-end;
+  height: 1.1rem;
+  padding-inline: 4px;
+}
+.score-pedal-line::before,
+.score-pedal-line::after {
+  height: .55rem;
+  flex: 1;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  content: '';
+}
+.score-pedal-line::after {
+  border-width: 0 2px 2px 0;
+}
+.score-pedal-line span {
+  width: .55rem;
+  height: .55rem;
+  border: solid currentColor;
+  border-width: 2px 0 0 2px;
+  transform: translateY(.1rem) rotate(45deg);
+}

@@ -15,6 +15,7 @@ const notesPath = 'score/guides/piano-notes/';
 const bassPath = 'score/guides/bass-clef/';
 const signaturesPath = 'score/guides/key-signatures/';
 const noteLengthPath = 'score/guides/note-length/';
+const pedalPath = 'score/guides/piano-pedal/';
 const guitarPath = 'score/guides/guitar-tuning/';
 const violinPath = 'score/guides/violin-tuning/';
 const bpmPath = 'score/guides/bpm/';
@@ -23,7 +24,7 @@ const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),guitarPath.slice(0,-1),violinPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),violinPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -110,6 +111,24 @@ assert(noteLength.includes(`href="${base}/${metronomePath}?bpm=80"`));
 const rhythmWave = fs.readFileSync(path.join(dist,'assets/hometown-spring-rhythm.wav'));
 assert.equal(rhythmWave.subarray(8,12).toString(),'WAVE');
 assert.equal(rhythmWave.readUInt32LE(40),rhythmWave.readUInt32LE(24)*3*2);
+const pedal = fs.readFileSync(path.join(dist,pedalPath,'index.html'),'utf8');
+assert.equal((pedal.match(/<audio controls preload="none"/g) || []).length, 2);
+assert(pedal.includes('src="' + base + '/assets/piano-pedal-off.wav"'));
+assert(pedal.includes('src="' + base + '/assets/piano-pedal-on.wav"'));
+assert(pedal.includes('href="' + base + '/' + catalogPath + 'twinkle-twinkle/" data-track-event="score_pedal_sheet_click"'));
+assert(fs.readFileSync(path.join(dist,chordsPath,'index.html'),'utf8').includes('href="' + base + '/' + pedalPath + '"'));
+const [pedalOff, pedalOn] = ['off','on'].map(name=>fs.readFileSync(path.join(dist,'assets','piano-pedal-'+name+'.wav')));
+for (const wave of [pedalOff, pedalOn]) {
+  assert.equal(wave.subarray(8,12).toString(),'WAVE');
+  assert.equal(wave.readUInt32LE(24),22050);
+  assert.equal(wave.readUInt32LE(40),22050 * 2.5 * 2);
+}
+const firstRelease = 44 + 22050 * 0.16 * 2;
+assert(pedalOff.subarray(0,firstRelease).equals(pedalOn.subarray(0,firstRelease)));
+const gapBeforeSecondChord = 44 + 22050 * 2;
+const segmentBytes = 2205 * 2;
+assert(pedalOff.subarray(gapBeforeSecondChord,gapBeforeSecondChord+segmentBytes).every(sample=>sample===0));
+assert(pedalOn.subarray(gapBeforeSecondChord,gapBeforeSecondChord+segmentBytes).some(sample=>sample!==0));
 assert(score.includes(`href="${base}/${guitarPath}"`));
 const guitar = fs.readFileSync(path.join(dist,guitarPath,'index.html'),'utf8');
 assert.equal((guitar.match(/<audio controls preload="none"/g) || []).length, 6);
@@ -311,7 +330,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, guitarPath, violinPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, pedalPath, guitarPath, violinPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = Object.fromEntries(Array.from(
