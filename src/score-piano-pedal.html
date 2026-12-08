@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./score.css">
   <script type="module" src="./main.js"></script>
   <link rel="stylesheet" href="./score-piano-pedal.css">
-  <script type="module" src="./score-piano-pedal.js"></script>
+  <script type="module" src="./score-guide-audio.js"></script>
 </head>
 
 <body id="top" data-page="score-piano-pedal">
@@ -37,17 +37,18 @@
     <section class="score-pedal-listen" aria-labelledby="pedal-listen">
       <h2 id="pedal-listen">같은 음을 페달 유무에 따라 듣기</h2>
       <p>C(도·미·솔)에서 F(파·라·높은 도)로 넘어가는 짧은 합성음 예제예요. 두 예제 모두 건반을 같은 길이로 눌러요.</p>
-      <div class="score-pedal-samples">
+      <div class="score-pedal-samples" data-sample-event="score_pedal_sample_play"
+           data-sample-location="piano_pedal_guide" data-sample-slug="piano-pedal">
         <div class="score-pedal-sample">
           <h3 id="pedal-off">페달 없이</h3>
           <p>손을 떼면 음마다 소리가 곧 멈춰요.</p>
-          <audio controls preload="none" aria-labelledby="pedal-off" data-pedal-sample="off"
+          <audio controls preload="none" aria-labelledby="pedal-off" data-guide-sample="off"
                  src="./assets/piano-pedal-off.wav"></audio>
         </div>
         <div class="score-pedal-sample">
           <h3 id="pedal-on">페달을 밟고</h3>
           <p>앞의 음이 이어지고, 화음이 바뀌는 곳에서 정리돼요.</p>
-          <audio controls preload="none" aria-labelledby="pedal-on" data-pedal-sample="on"
+          <audio controls preload="none" aria-labelledby="pedal-on" data-guide-sample="on"
                  src="./assets/piano-pedal-on.wav"></audio>
         </div>
       </div>

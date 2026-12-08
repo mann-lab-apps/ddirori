@@ -1,7 +1,8 @@
 import { trackEvent } from './analytics.js';
 
 let activeSample;
-for (const sample of document.querySelectorAll('audio[data-pedal-sample]')) {
+for (const sample of document.querySelectorAll('audio[data-guide-sample]')) {
+  const { sampleEvent, sampleLocation, sampleSlug } = sample.closest('[data-sample-event]').dataset;
   let counted = false;
   sample.addEventListener('play', () => { counted = false; });
   sample.addEventListener('playing', () => {
@@ -9,11 +10,11 @@ for (const sample of document.querySelectorAll('audio[data-pedal-sample]')) {
     if (activeSample && activeSample !== sample) activeSample.pause();
     activeSample = sample;
     counted = true;
-    trackEvent('score_pedal_sample_play', {
-      location: 'piano_pedal_guide',
+    trackEvent(sampleEvent, {
+      location: sampleLocation,
       content_type: 'guide',
-      content_slug: 'piano-pedal',
-      key: sample.dataset.pedalSample,
+      content_slug: sampleSlug,
+      key: sample.dataset.guideSample,
     });
   });
 }

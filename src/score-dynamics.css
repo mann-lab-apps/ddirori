@@ -1,0 +1,54 @@
+.score-dynamics-guide .score-guide-intro {
+  margin-bottom: clamp(28px, 5vw, 48px);
+}
+.score-dynamics-listen {
+  max-width: 58rem;
+  padding-bottom: clamp(30px, 5vw, 66px);
+}
+.score-dynamics-listen > p {
+  margin-top: 12px;
+}
+.score-dynamics-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.score-dynamics-samples > div {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+.score-dynamics-samples audio {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+.score-dynamics-table {
+  width: min(100%, 37rem);
+  margin-block: 20px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.score-dynamics-table th,
+.score-dynamics-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.score-dynamics-table i {
+  font-family: Georgia, serif;
+  font-size: 1.14em;
+}
+.score-dynamics-wedge {
+  display: block;
+  width: 2.6rem;
+  height: .65rem;
+  margin-bottom: 2px;
+  background: currentColor;
+  clip-path: polygon(0 50%, 100% 0, 100% 14%, 17% 50%, 100% 86%, 100% 100%);
+}
+.score-dynamics-wedge-close {
+  transform: scaleX(-1);
+}

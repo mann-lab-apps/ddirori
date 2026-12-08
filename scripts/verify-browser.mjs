@@ -16,6 +16,7 @@ const notesPath='score/guides/piano-notes/';
 const bassPath='score/guides/bass-clef/';
 const signaturesPath='score/guides/key-signatures/';
 const noteLengthPath='score/guides/note-length/';
+const dynamicsPath='score/guides/dynamics/';
 const pedalPath='score/guides/piano-pedal/';
 const guitarPath='score/guides/guitar-tuning/';
 const violinPath='score/guides/violin-tuning/';
@@ -37,7 +38,7 @@ const chopsticksPath='score/sheet-music/chopsticks/';
 const canonPath='score/sheet-music/canon-in-d/';
 const birthdayPath='score/sheet-music/happy-birthday/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dynamics','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -51,7 +52,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-violin-tuning':violinPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-dynamics':dynamicsPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-violin-tuning':violinPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -63,7 +64,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dynamics','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
@@ -380,9 +381,12 @@ try{
    await noJs.locator('[data-staff-note] .score-staff-head').count()===8 &&
    await noJs.getByRole('img',{name:/높은음자리표에서 가운데 도/}).isVisible() &&
    await noJs.getByRole('link',{name:'나비야 악보와 무료 PDF'}).isVisible());
+ await noJs.goto(new URL(dynamicsPath,base).href);
+ check('All dynamics examples offer native controls without JavaScript',
+   await noJs.locator('audio[data-guide-sample][controls]:not([autoplay])').count()===3);
  await noJs.goto(new URL(pedalPath,base).href);
  check('Both pedal examples offer native audio controls without JavaScript',
-   await noJs.locator('audio[data-pedal-sample][controls]:not([autoplay])').count()===2);
+   await noJs.locator('audio[data-guide-sample][controls]:not([autoplay])').count()===2);
  await noJs.goto(new URL(guitarPath,base).href);
  check('The six guitar pitches have native, non-autoplay audio controls without JavaScript',
    await noJs.locator('audio[controls][preload="none"]:not([autoplay])').count()===6);
@@ -609,14 +613,39 @@ try{
      events[1][1]==='score_rhythm_sheet_click' &&
      events.every(([, , params])=>params.content_slug==='gohyangui-bom' && params.location==='note_length_guide');
  }));
+ await measured.goto(new URL(dynamicsPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ for (const name of ['steady','crescendo','diminuendo']) {
+   const example=measured.locator('audio[data-guide-sample="'+name+'"]');
+   await example.click({position:{x:18,y:24}});
+   await measured.waitForFunction(name=>{
+     const audio=document.querySelector('audio[data-guide-sample="'+name+'"]');
+     return audio.currentTime>0 && audio.duration===3 && !audio.paused;
+   },name);
+   await example.evaluate(audio=>audio.dispatchEvent(new Event('playing')));
+ }
+ check('The dynamics guide plays three samples and stops the previous sample',
+   await measured.locator('audio[data-guide-sample]').evaluateAll(samples=>
+     samples.length===3 && samples.slice(0,2).every(audio=>audio.paused) && !samples[2].paused));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('a[data-track-event]')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:'작은별 악보와 무료 PDF'}).click();
+ check('Dynamics guide records its sample plays and sheet link',await measured.evaluate(()=>{
+   const events=window.dataLayer.filter(([command])=>command==='event');
+   return events.length===4 &&
+     events.slice(0,3).map(([,name,params])=>name==='score_dynamics_sample_play' && params.key).join(',')==='steady,crescendo,diminuendo' &&
+     events[3][1]==='score_dynamics_sheet_click' && events[3][2].content_slug==='twinkle-twinkle' &&
+     events.every(([, , params])=>params.location==='dynamics_guide');
+ }));
  await measured.goto(new URL(pedalPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
- const pedalOff=measured.locator('[data-pedal-sample="off"]');
- const pedalOn=measured.locator('[data-pedal-sample="on"]');
+ const pedalOff=measured.locator('[data-guide-sample="off"]');
+ const pedalOn=measured.locator('[data-guide-sample="on"]');
  await pedalOff.click({position:{x:18,y:24}});
- await measured.waitForFunction(()=>document.querySelector('[data-pedal-sample="off"]').currentTime>0);
+ await measured.waitForFunction(()=>document.querySelector('[data-guide-sample="off"]').currentTime>0);
  await pedalOn.click({position:{x:18,y:24}});
- await measured.waitForFunction(()=>document.querySelector('[data-pedal-sample="on"]').currentTime>0);
+ await measured.waitForFunction(()=>document.querySelector('[data-guide-sample="on"]').currentTime>0);
  check('Both pedal samples play and the second pauses the first',
    await pedalOff.evaluate(audio=>audio.duration===2.5 && audio.paused) &&
    await pedalOn.evaluate(audio=>audio.duration===2.5 && !audio.paused));
