@@ -6,6 +6,7 @@ import path from 'node:path';
 import { buildHometownRhythmAudio } from './note-length-audio.mjs';
 import { buildPianoPedalAudio } from './piano-pedal-audio.mjs';
 import { buildDynamicsAudio } from './dynamics-audio.mjs';
+import { buildArticulationAudio } from './articulation-audio.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -40,7 +41,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dynamics','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dynamics','score-articulation','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -51,6 +52,7 @@ const nestedRoutes={
   'score-key-signatures':'score/guides/key-signatures',
   'score-note-length':'score/guides/note-length',
   'score-dynamics':'score/guides/dynamics',
+  'score-articulation':'score/guides/articulation',
   'score-piano-pedal':'score/guides/piano-pedal',
   'score-guitar-tuning':'score/guides/guitar-tuning',
   'score-violin-tuning':'score/guides/violin-tuning',
@@ -71,6 +73,7 @@ const sitemapLastModified = {
   'score-bass-clef': '2026-12-08',
   'score-note-length': '2026-12-08',
   'score-dynamics': '2026-12-08',
+  'score-articulation': '2026-12-08',
   'score-piano-pedal': '2026-12-08',
   'score-guitar-tuning': '2026-12-03',
   'score-violin-tuning': '2026-12-08',
@@ -199,6 +202,7 @@ buildHometownRhythmAudio(path.join(source,'assets/studio-scores/gohyangui-bom.js
   path.join(dist,'assets/hometown-spring-rhythm.wav'));
 buildPianoPedalAudio(path.join(dist,'assets'));
 buildDynamicsAudio(path.join(source,'assets/studio-scores/twinkle-twinkle.json'),path.join(dist,'assets'));
+buildArticulationAudio(path.join(source,'assets/studio-scores/canon-in-d.json'),path.join(dist,'assets'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));
