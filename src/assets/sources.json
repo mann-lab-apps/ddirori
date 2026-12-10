@@ -301,5 +301,15 @@
     "asset": "eighth-rest.png",
     "source": "https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae",
     "kind": "Rasterized SMuFL eighth rest U+E4E6 from Bravura by Steinberg Media Technologies GmbH (SIL OFL 1.1)."
+  },
+  {
+    "asset": "segno-mark.png",
+    "source": "https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae",
+    "kind": "Rasterized SMuFL Segno U+E047 from Bravura by Steinberg Media Technologies GmbH (SIL OFL 1.1)."
+  },
+  {
+    "asset": "chopsticks-fine-source.png",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Celebrated_Chop_Waltz_(Solo),_1877,_p.1.png",
+    "kind": "Crop of the 1877 piano solo engraving showing the Fine indication."
   }
 ]

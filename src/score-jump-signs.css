@@ -1,0 +1,21 @@
+.score-jump-example + .score-jump-example {
+  padding-top: clamp(30px, 5vw, 66px);
+  border-top: 1px solid var(--border);
+}
+.score-jump-example .score-repeat-measures > div {
+  min-height: 96px;
+  padding-top: 12px;
+}
+.score-jump-mark {
+  font: italic 700 1rem Georgia, serif;
+}
+.score-jump-segno {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.score-jump-segno > img {
+  display: block;
+  width: 14px;
+  height: auto;
+}
