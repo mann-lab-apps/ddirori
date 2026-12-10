@@ -20,6 +20,7 @@ const tripletsPath='score/guides/triplets/';
 const restsPath='score/guides/rests/';
 const dynamicsPath='score/guides/dynamics/';
 const articulationPath='score/guides/articulation/';
+const tiesAndSlursPath='score/guides/ties-and-slurs/';
 const repeatPath='score/guides/repeat-signs/';
 const jumpPath='score/guides/jump-signs/';
 const pedalPath='score/guides/piano-pedal/';
@@ -43,7 +44,7 @@ const chopsticksPath='score/sheet-music/chopsticks/';
 const canonPath='score/sheet-music/canon-in-d/';
 const birthdayPath='score/sheet-music/happy-birthday/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-triplets','score-rests','score-dynamics','score-articulation','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-triplets','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -57,7 +58,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-triplets':tripletsPath,'score-rests':restsPath,'score-dynamics':dynamicsPath,'score-articulation':articulationPath,'score-repeat-signs':repeatPath,'score-jump-signs':jumpPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-violin-tuning':violinPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-triplets':tripletsPath,'score-rests':restsPath,'score-dynamics':dynamicsPath,'score-articulation':articulationPath,'score-ties-and-slurs':tiesAndSlursPath,'score-repeat-signs':repeatPath,'score-jump-signs':jumpPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-violin-tuning':violinPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -69,7 +70,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-triplets','score-rests','score-dynamics','score-articulation','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-triplets','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
@@ -416,6 +417,11 @@ try{
  await noJs.goto(new URL(articulationPath,base).href);
  check('Both articulation examples expose native audio controls without JavaScript',
    await noJs.locator('audio[data-guide-sample][controls]:not([autoplay])').count()===2);
+ await noJs.getByRole('link',{name:'붙임줄과 이음줄 차이 듣기'}).click();
+ await noJs.waitForURL(new URL(tiesAndSlursPath,base).href);
+ check('The three reading examples expose labelled staves and native audio without JavaScript',
+   await noJs.locator('.score-tie-staff[role=img][aria-label]').count()===3 &&
+   await noJs.locator('audio[data-guide-sample][controls]:not([autoplay])').count()===3);
  await noJs.goto(new URL(dynamicsPath,base).href);
  check('All dynamics examples offer native controls without JavaScript',
    await noJs.locator('audio[data-guide-sample][controls]:not([autoplay])').count()===3);
@@ -672,6 +678,30 @@ try{
      events.slice(0,2).map(([,name,params])=>name==='score_triplet_sample_play' && params.key).join(',')==='two,three' &&
      events.slice(2).map(([,name,params])=>name==='score_triplet_practice_click' && params.content_slug).join(',')==='metronome,staff-paper' &&
      events.every(([, , params])=>params.location==='triplets_guide');
+ }));
+ await measured.goto(new URL(tiesAndSlursPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ for(const name of ['tie','repeat','slur']){
+   const example=measured.locator('audio[data-guide-sample="'+name+'"]');
+   await example.click({position:{x:18,y:24}});
+   await measured.waitForFunction(key=>{
+     const audio=document.querySelector('audio[data-guide-sample="'+key+'"]');
+     return audio.currentTime>0 && audio.duration===1.5 && !audio.paused;
+   },name);
+   await example.evaluate(audio=>audio.dispatchEvent(new Event('playing')));
+ }
+ check('Starting a new tie or slur example pauses the previous example',
+   await measured.locator('[data-guide-sample="repeat"]').evaluate(audio=>audio.paused));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('a[data-track-event]')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:'인쇄용 A4 오선지 열기'}).click();
+ check('Tie and slur guide records each playback once and the staff paper link',await measured.evaluate(()=>{
+   const events=window.dataLayer.filter(([command])=>command==='event');
+   return events.length===4 &&
+     events.slice(0,3).map(([,name,params])=>name==='score_ties_slurs_sample_play' && params.key).join(',')==='tie,repeat,slur' &&
+     events[3][1]==='score_ties_slurs_practice_click' && events[3][2].content_slug==='staff-paper' &&
+     events.every(([, ,params])=>params.location==='ties_and_slurs_guide');
  }));
  await measured.goto(new URL(restsPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

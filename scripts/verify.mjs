@@ -19,6 +19,7 @@ const tripletsPath = 'score/guides/triplets/';
 const restsPath = 'score/guides/rests/';
 const dynamicsPath = 'score/guides/dynamics/';
 const articulationPath = 'score/guides/articulation/';
+const tiesAndSlursPath = 'score/guides/ties-and-slurs/';
 const repeatPath = 'score/guides/repeat-signs/';
 const jumpPath = 'score/guides/jump-signs/';
 const pedalPath = 'score/guides/piano-pedal/';
@@ -30,7 +31,7 @@ const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),tripletsPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),articulationPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),violinPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),tripletsPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),articulationPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),violinPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -169,6 +170,23 @@ const frameUntil = seconds=>44 + Math.round(22050*seconds)*2;
 assert(shortNotes.subarray(44,frameUntil(.24)).equals(joinedNotes.subarray(44,frameUntil(.24))));
 assert(shortNotes.subarray(frameUntil(.3),frameUntil(.72)).every(value=>value===0));
 assert(joinedNotes.subarray(frameUntil(.3),frameUntil(.72)).some(value=>value!==0));
+const tiesAndSlurs = fs.readFileSync(path.join(dist,tiesAndSlursPath,'index.html'),'utf8');
+assert(articulation.includes(`href="${base}/${tiesAndSlursPath}"`));
+assert(tiesAndSlurs.includes(`href="${base}/${staffPaperPath}" data-track-event="score_ties_slurs_practice_click"`));
+const [tie, repeatedNote, slur] = ['tie','repeat','slur'].map(name=>{
+  const asset = `ties-slurs-${name}-80.wav`;
+  assert(tiesAndSlurs.includes(`data-guide-sample="${name}"\n                 src="${base}/assets/${asset}"`));
+  const wave = fs.readFileSync(path.join(dist,'assets',asset));
+  assert.equal(wave.subarray(8,12).toString(),'WAVE');
+  assert.equal(wave.readUInt32LE(24),22050);
+  assert.equal(wave.readUInt32LE(40),22050*1.5*2);
+  return wave;
+});
+assert(tie.subarray(44,frameUntil(.65)).equals(repeatedNote.subarray(44,frameUntil(.65))));
+assert(tie.subarray(44,frameUntil(.65)).equals(slur.subarray(44,frameUntil(.65))));
+assert(repeatedNote.subarray(frameUntil(.72),frameUntil(.749)).every(value=>value===0));
+assert(tie.subarray(frameUntil(.72),frameUntil(.749)).some(value=>value!==0));
+assert(!repeatedNote.subarray(frameUntil(.9)).equals(slur.subarray(frameUntil(.9))));
 const repeat = fs.readFileSync(path.join(dist,repeatPath,'index.html'),'utf8');
 assert(articulation.includes(`href="${base}/${repeatPath}"`));
 assert(repeat.includes(`src="${base}/score-repeat-signs.js"`));
@@ -401,7 +419,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, tripletsPath, restsPath, dynamicsPath, articulationPath, repeatPath, jumpPath, pedalPath, guitarPath, violinPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, tripletsPath, restsPath, dynamicsPath, articulationPath, tiesAndSlursPath, repeatPath, jumpPath, pedalPath, guitarPath, violinPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = Object.fromEntries(Array.from(
