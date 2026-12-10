@@ -15,6 +15,7 @@ const notesPath = 'score/guides/piano-notes/';
 const bassPath = 'score/guides/bass-clef/';
 const signaturesPath = 'score/guides/key-signatures/';
 const noteLengthPath = 'score/guides/note-length/';
+const pickupPath = 'score/guides/pickup-measure/';
 const tripletsPath = 'score/guides/triplets/';
 const restsPath = 'score/guides/rests/';
 const dynamicsPath = 'score/guides/dynamics/';
@@ -31,7 +32,7 @@ const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),tripletsPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),articulationPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),violinPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),pickupPath.slice(0,-1),tripletsPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),articulationPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),violinPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -118,6 +119,15 @@ assert(noteLength.includes(`href="${base}/${metronomePath}?bpm=80"`));
 const rhythmWave = fs.readFileSync(path.join(dist,'assets/hometown-spring-rhythm.wav'));
 assert.equal(rhythmWave.subarray(8,12).toString(),'WAVE');
 assert.equal(rhythmWave.readUInt32LE(40),rhythmWave.readUInt32LE(24)*3*2);
+const pickup = fs.readFileSync(path.join(dist,pickupPath,'index.html'),'utf8');
+assert(noteLength.includes(`href="${base}/${pickupPath}"`));
+assert(pickup.includes(`src="${base}/assets/fur-elise.png"`));
+assert(pickup.includes(`src="${base}/assets/fur-elise-pickup-80.wav"`));
+assert(pickup.includes(`href="${base}/${catalogPath}fur-elise/" data-track-event="score_pickup_sheet_click"`));
+const pickupWave = fs.readFileSync(path.join(dist,'assets/fur-elise-pickup-80.wav'));
+assert.equal(pickupWave.subarray(8,12).toString(),'WAVE');
+assert.equal(pickupWave.readUInt32LE(24),22050);
+assert.equal(pickupWave.readUInt32LE(40),22050*3*2);
 const triplets = fs.readFileSync(path.join(dist,tripletsPath,'index.html'),'utf8');
 assert(noteLength.includes(`href="${base}/${tripletsPath}"`));
 assert(triplets.includes(`href="${base}/${metronomePath}?bpm=80" data-track-event="score_triplet_practice_click"`));
@@ -419,7 +429,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, tripletsPath, restsPath, dynamicsPath, articulationPath, tiesAndSlursPath, repeatPath, jumpPath, pedalPath, guitarPath, violinPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, pickupPath, tripletsPath, restsPath, dynamicsPath, articulationPath, tiesAndSlursPath, repeatPath, jumpPath, pedalPath, guitarPath, violinPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = Object.fromEntries(Array.from(

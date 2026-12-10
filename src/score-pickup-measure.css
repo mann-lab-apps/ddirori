@@ -1,0 +1,68 @@
+.score-pickup-figure {
+  max-width: 630px;
+  margin: 22px 0;
+}
+
+.score-pickup-excerpt {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 284 / 62;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+}
+
+.score-pickup-excerpt img {
+  position: absolute;
+  top: 0;
+  left: -5.6%;
+  width: 169%;
+  max-width: none;
+  height: auto;
+  transform: translateY(-9.55%);
+}
+
+.score-pickup-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.score-pickup-example {
+  max-width: 630px;
+}
+
+.score-pickup-count {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.score-pickup-count li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.score-pickup-count .score-pickup-downbeat {
+  border-color: var(--action);
+  background: var(--selection);
+}
+
+.score-pickup-count li:first-child {
+  margin-right: 4px;
+  border-style: dashed;
+}
+
+.score-pickup-count span {
+  font-size: 14px;
+}
+
+.score-pickup-example audio {
+  width: 100%;
+}

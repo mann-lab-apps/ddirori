@@ -16,6 +16,7 @@ const notesPath='score/guides/piano-notes/';
 const bassPath='score/guides/bass-clef/';
 const signaturesPath='score/guides/key-signatures/';
 const noteLengthPath='score/guides/note-length/';
+const pickupPath='score/guides/pickup-measure/';
 const tripletsPath='score/guides/triplets/';
 const restsPath='score/guides/rests/';
 const dynamicsPath='score/guides/dynamics/';
@@ -44,7 +45,7 @@ const chopsticksPath='score/sheet-music/chopsticks/';
 const canonPath='score/sheet-music/canon-in-d/';
 const birthdayPath='score/sheet-music/happy-birthday/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-triplets','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-pickup-measure','score-triplets','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -58,7 +59,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-triplets':tripletsPath,'score-rests':restsPath,'score-dynamics':dynamicsPath,'score-articulation':articulationPath,'score-ties-and-slurs':tiesAndSlursPath,'score-repeat-signs':repeatPath,'score-jump-signs':jumpPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-violin-tuning':violinPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-pickup-measure':pickupPath,'score-triplets':tripletsPath,'score-rests':restsPath,'score-dynamics':dynamicsPath,'score-articulation':articulationPath,'score-ties-and-slurs':tiesAndSlursPath,'score-repeat-signs':repeatPath,'score-jump-signs':jumpPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-violin-tuning':violinPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -70,7 +71,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-triplets','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-pickup-measure','score-triplets','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
@@ -395,6 +396,13 @@ try{
    await noJs.locator('[data-staff-note] .score-staff-head').count()===8 &&
    await noJs.getByRole('img',{name:/높은음자리표에서 가운데 도/}).isVisible() &&
    await noJs.getByRole('link',{name:'나비야 악보와 무료 PDF'}).isVisible());
+ await noJs.goto(new URL(noteLengthPath,base).href);
+ await noJs.getByRole('link',{name:'못갖춘마디에서 첫 박 찾기'}).click();
+ await noJs.waitForURL(new URL(pickupPath,base).href);
+ check('The Studio score, pulse count and audio render without JavaScript',
+   await noJs.locator('figure img[src$="fur-elise.png"]').evaluate(img=>img.complete && img.naturalWidth>0) &&
+   (await noJs.locator('.score-pickup-count strong').allTextContents()).join(' ')==='셋 하나 둘 셋' &&
+   await noJs.locator('audio[data-guide-sample][controls]:not([autoplay])').isVisible());
  await noJs.goto(new URL(tripletsPath,base).href);
  check('Triplet notation, audio and practice links are present without JavaScript',
    await noJs.locator('.score-triplets-bracket').textContent()==='3' &&
@@ -653,6 +661,26 @@ try{
    return events.length===2 && events[0][1]==='score_rhythm_example_play' &&
      events[1][1]==='score_rhythm_sheet_click' &&
      events.every(([, , params])=>params.content_slug==='gohyangui-bom' && params.location==='note_length_guide');
+ }));
+ await measured.goto(new URL(pickupPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ const pickupAudio=measured.locator('audio[data-guide-sample="fur-elise"]');
+ await pickupAudio.click({position:{x:18,y:24}});
+ await measured.waitForFunction(()=>{
+   const audio=document.querySelector('audio[data-guide-sample="fur-elise"]');
+   return audio.currentTime>0 && audio.duration===3 && !audio.paused;
+ });
+ await pickupAudio.evaluate(audio=>audio.dispatchEvent(new Event('playing')));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('a[data-track-event]')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:'엘리제를 위하여 악보와 무료 PDF'}).click();
+ check('Pickup guide records playback once and the sheet link',await measured.evaluate(()=>{
+   const events=window.dataLayer.filter(([command])=>command==='event');
+   return events.length===2 &&
+     events[0][1]==='score_pickup_sample_play' && events[0][2].key==='fur-elise' &&
+     events[1][1]==='score_pickup_sheet_click' && events[1][2].content_slug==='fur-elise' &&
+     events.every(([, , params])=>params.location==='pickup_guide');
  }));
  await measured.goto(new URL(tripletsPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
