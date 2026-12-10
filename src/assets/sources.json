@@ -281,5 +281,25 @@
     "asset": "treble-clef.png",
     "source": "https://github.com/steinbergmedia/bravura/releases/tag/bravura-1.480",
     "kind": "Rasterized SMuFL G clef U+E050 from the Bravura music font by Steinberg Media Technologies GmbH (SIL OFL 1.1)."
+  },
+  {
+    "asset": "whole-rest.png",
+    "source": "https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae",
+    "kind": "Rasterized SMuFL whole rest U+E4E3 from Bravura by Steinberg Media Technologies GmbH (SIL OFL 1.1)."
+  },
+  {
+    "asset": "half-rest.png",
+    "source": "https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae",
+    "kind": "Rasterized SMuFL half rest U+E4E4 from Bravura by Steinberg Media Technologies GmbH (SIL OFL 1.1)."
+  },
+  {
+    "asset": "quarter-rest.png",
+    "source": "https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae",
+    "kind": "Rasterized SMuFL quarter rest U+E4E5 from Bravura by Steinberg Media Technologies GmbH (SIL OFL 1.1)."
+  },
+  {
+    "asset": "eighth-rest.png",
+    "source": "https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae",
+    "kind": "Rasterized SMuFL eighth rest U+E4E6 from Bravura by Steinberg Media Technologies GmbH (SIL OFL 1.1)."
   }
 ]
