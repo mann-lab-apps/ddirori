@@ -1,0 +1,57 @@
+.score-triplets-guide .score-guide-intro {
+  margin-bottom: clamp(28px, 5vw, 48px);
+}
+.score-triplets-listen {
+  max-width: 50rem;
+  padding-bottom: clamp(30px, 5vw, 66px);
+}
+.score-triplets-listen > p {
+  margin-top: 12px;
+}
+.score-triplets-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.score-triplets-example {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+.score-triplets-example audio {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+.score-triplets-notation {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min(100%, 14rem);
+  min-height: 76px;
+  padding: 6px 0;
+}
+.score-triplets-notes {
+  display: flex;
+  justify-content: space-around;
+  padding: 5px 4px;
+  border-inline: 1px solid var(--border);
+}
+.score-triplets-bracket {
+  position: relative;
+  height: 10px;
+  margin: 3px 14px 0;
+  border: 1px solid currentColor;
+  border-bottom: 0;
+}
+.score-triplets-bracket span {
+  position: absolute;
+  inset: -.63em auto auto 50%;
+  transform: translateX(-50%);
+  padding-inline: .3em;
+  background: var(--surface-muted);
+  font-weight: 700;
+}
