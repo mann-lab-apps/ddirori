@@ -417,6 +417,14 @@ try{
    await carolNotes.count()===12 && await carolNotes.first().textContent()==='솔 라 솔 미' &&
    await carolNotes.nth(2).textContent()==='레′ 레′ 시' && await carolNotes.last().textContent()==='도 도 쉼' &&
    await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
+ await keyboardDownloads.goto(new URL(birthdayPath,base).href);
+ await keyboardDownloads.getByRole('link',{name:'계이름 9마디 보기'}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(birthdayPath+'#score-practice',base).href);
+ const birthdayPracticeNotes=keyboardDownloads.locator('.score-practice-measures li');
+ check('Happy Birthday shows its pickup, higher octave and last note without JavaScript',
+   await birthdayPracticeNotes.count()===9 && await birthdayPracticeNotes.first().textContent()==='솔 솔' &&
+   await birthdayPracticeNotes.nth(5).textContent()==='솔′ 미′ 도′' && await birthdayPracticeNotes.last().textContent()==='도′' &&
+   await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
  await keyboardDownloads.goto(new URL(staffPaperPath,base).href);
  const paperLink=keyboardDownloads.getByRole('link',{name:staffPaperLabel,exact:true});
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);
