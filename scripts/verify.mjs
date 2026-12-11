@@ -329,6 +329,10 @@ assert(staffPaper.includes(`<link rel="canonical" href="https://ddirori.com/${st
 assert(staffPaper.includes(`href="${base}/assets/staff-paper-a4.pdf" download data-track-early-download`));
 assert(staffPaper.includes('data-track-location="staff_paper"')&&staffPaper.includes('data-track-content-slug="staff-paper"'));
 assert.equal(fs.readFileSync(path.join(dist,'assets/staff-paper-a4.pdf')).subarray(0,5).toString(),'%PDF-');
+assert(staffPaper.includes('href="'+base+'/assets/grand-staff-paper-a4.pdf" download data-track-early-download'));
+assert(staffPaper.includes('data-track-location="grand_staff_paper"'));
+assert(staffPaper.includes('src="'+base+'/assets/grand-staff-paper-a4.png"'));
+assert.equal(fs.readFileSync(path.join(dist,'assets/grand-staff-paper-a4.pdf')).subarray(0,5).toString(),'%PDF-');
 const carols = fs.readFileSync(path.join(dist,carolPath,'index.html'),'utf8');
 assert(carols.includes(`href="${base}/${catalogPath}"`));
 assert(carols.includes(`href="${base}/assets/christmas-carols-piano-collection.pdf" download data-track-early-download`));
@@ -570,18 +574,21 @@ const datedSitemapUrls = new Set(Array.from(
 for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, dottedNotesPath, pickupPath, tripletsPath, compoundMeterPath, restsPath, dynamicsPath, articulationPath, tiesAndSlursPath, repeatPath, jumpPath, pedalPath, guitarPath, violinPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
-const sitemapPreviews = Object.fromEntries(Array.from(
-  sitemap.matchAll(/<url><loc>https:\/\/ddirori\.com\/([^<]+)<\/loc>(?:<lastmod>[^<]+<\/lastmod>)?<image:image><image:loc>https:\/\/ddirori\.com\/assets\/([^<]+)<\/image:loc><\/image:image><\/url>/g),
-  ([, route, image]) => [route, image],
-));
+const sitemapPreviews = {};
+for (const [,route,entry] of sitemap.matchAll(/<url><loc>https:\/\/ddirori\.com\/([^<]+)<\/loc>([^]*?)<\/url>/g)) {
+  const images = Array.from(entry.matchAll(/<image:loc>https:\/\/ddirori\.com\/assets\/([^<]+)<\/image:loc>/g), ([,image]) => image);
+  if (images.length) sitemapPreviews[route] = images;
+}
 assert.deepEqual(sitemapPreviews, {
-  [sheetPath]: 'bach-bwv-846-preview.png',
-  [staffPaperPath]: 'staff-paper-a4.png',
-  ...Object.fromEntries(sheetMusic.map(([, {slug}]) => [`score/sheet-music/${slug}/`, `${slug}.png`])),
+  [sheetPath]: ['bach-bwv-846-preview.png'],
+  [staffPaperPath]: ['staff-paper-a4.png', 'grand-staff-paper-a4.png'],
+  ...Object.fromEntries(sheetMusic.map(([, {slug}]) => [`score/sheet-music/${slug}/`, [`${slug}.png`]])),
 });
-for (const [route, image] of Object.entries(sitemapPreviews)) {
+for (const [route, images] of Object.entries(sitemapPreviews)) {
   const page = fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
-  assert(page.includes(`<img src="${base}/assets/${image}"`), `${route}: sitemap image is shown on its page`);
+  for (const image of images) {
+    assert(page.includes(`<img src="${base}/assets/${image}"`), `${route}: sitemap image is shown on its page`);
+  }
 }
 assert(!sitemap.includes('/score-catalog.html'));
 assert(sitemap.includes('<loc>https://ddirori.com/studio/</loc>'));

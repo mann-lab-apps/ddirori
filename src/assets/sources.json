@@ -324,5 +324,15 @@
     "asset": "ode-to-joy.png",
     "source": "ode-to-joy.pdf",
     "kind": "First-page fallback rendered from the Ddirori Studio PDF"
+  },
+  {
+    "asset": "grand-staff-paper-a4.pdf",
+    "source": "https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae",
+    "kind": "MannLab vector A4 staff paper. Five-line staff spacing follows the Studio renderer. Bravura G and F clefs and brace outlines are used under SIL OFL 1.1."
+  },
+  {
+    "asset": "grand-staff-paper-a4.png",
+    "source": "grand-staff-paper-a4.pdf",
+    "kind": "First-page preview rendered from the vector PDF."
   }
 ]

@@ -104,7 +104,7 @@ const sitemapLastModified = {
   'score-chopsticks': '2026-12-11',
   'score-canon-in-d': '2026-12-08',
   'score-ode-to-joy': '2026-12-11',
-  'score-staff-paper': '2026-12-08',
+  'score-staff-paper': '2026-12-12',
   'score-christmas-carols': '2026-12-07',
   'score-bach-prelude': '2026-11-29',
   'score-jingle-bells': '2026-12-11',
@@ -274,16 +274,16 @@ fs.writeFileSync(privacy,privacyHtml);fs.writeFileSync(path.join(dist,'privacy.h
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');
 fs.writeFileSync(path.join(dist,'robots.txt'),`User-agent: *\n${base?'Disallow: /':'Allow: /'}\nSitemap: https://ddirori.com/sitemap.xml\n`);
 const scorePreviewImages = {
-  'score-staff-paper': 'staff-paper-a4.png',
-  'score-bach-prelude': 'bach-bwv-846-preview.png',
-  ...Object.fromEntries(Object.entries(sheetMusic).map(([name, {slug}]) => [name, `${slug}.png`])),
+  'score-staff-paper': ['staff-paper-a4.png', 'grand-staff-paper-a4.png'],
+  'score-bach-prelude': ['bach-bwv-846-preview.png'],
+  ...Object.fromEntries(Object.entries(sheetMusic).map(([name, {slug}]) => [name, [`${slug}.png`]])),
 };
 const sitemapEntries = [...routes.filter(name=>name!=='play-beta'), 'lessons'].map(name => {
   const url = `https://ddirori.com${destination(name).slice(base.length)}`;
   const modifiedDate = sitemapLastModified[name];
   const lastmod = modifiedDate ? `<lastmod>${modifiedDate}</lastmod>` : '';
-  const preview = scorePreviewImages[name];
-  const image = preview ? `<image:image><image:loc>https://ddirori.com/assets/${escapeHtml(preview)}</image:loc></image:image>` : '';
+  const image = (scorePreviewImages[name] ?? []).map(preview =>
+    `<image:image><image:loc>https://ddirori.com/assets/${escapeHtml(preview)}</image:loc></image:image>`).join('');
   return `  <url><loc>${url}</loc>${lastmod}${image}</url>`;
 });
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),

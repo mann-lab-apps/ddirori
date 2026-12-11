@@ -35,6 +35,8 @@ const bpmPath='score/guides/bpm/';
 const catalogPath='score/sheet-music/';
 const staffPaperPath='score/sheet-music/staff-paper/';
 const staffPaperLabel='A4 오선지 PDF 받기';
+const grandStaffLabel='피아노 큰보표 PDF 받기';
+const grandStaffFile='grand-staff-paper-a4.pdf';
 const carolPath='score/sheet-music/christmas-carols/';
 const carolBundleFile='christmas-carols-piano-collection.pdf';
 const carolBundleLabel='캐럴 4곡 PDF 한 번에 받기';
@@ -490,6 +492,11 @@ try{
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);
  check('A4 staff paper downloads by keyboard without JavaScript',
    staffPaper.suggestedFilename()==='staff-paper-a4.pdf' && await staffPaper.failure()===null);
+ const grandStaffLink=keyboardDownloads.getByRole('link',{name:grandStaffLabel,exact:true});
+ const [grandStaff]=await Promise.all([keyboardDownloads.waitForEvent('download'),grandStaffLink.press('Enter')]);
+ check('Both staff paper previews and the grand staff download work without JavaScript',
+   await keyboardDownloads.locator('.score-paper-previews img').count()===2 &&
+   grandStaff.suggestedFilename()===grandStaffFile && await grandStaff.failure()===null);
  await keyboardDownloads.goto(new URL(notesPath,base).href);
  const keyboardPdfLink=keyboardDownloads.getByRole('link',{name:keyboardPdfLabel,exact:true});
  const [keyboardChart]=await Promise.all([keyboardDownloads.waitForEvent('download'),keyboardPdfLink.press('Enter')]);
@@ -1239,6 +1246,15 @@ try{
        params.location==='staff_paper' && params.content_slug==='staff-paper' &&
        params.file_name==='staff-paper-a4.pdf' && params.link_url.endsWith('/assets/staff-paper-a4.pdf');
    }));
+ await measured.getByRole('link',{name:grandStaffLabel,exact:true}).click();
+ check('The same PDF event distinguishes staff paper choices by the file URL',
+   await measured.evaluate(filename=>{
+     const events=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_pdf_download_click');
+     const params=events[1]?.[2];
+     return events.length===2 && params.location==='grand_staff_paper' &&
+       params.content_slug==='grand-staff-paper' && params.file_name===filename &&
+       params.link_url.endsWith('/assets/'+filename) && events[0][2].link_url.endsWith('/assets/staff-paper-a4.pdf');
+   },grandStaffFile));
  await measured.goto(new URL(carolPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  await measured.evaluate(()=>document.addEventListener('click',event=>{
