@@ -1,0 +1,280 @@
+{
+  "ga4": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "start_date": "2026-12-09",
+        "end_date": "2026-12-11",
+        "name": "before"
+      },
+      {
+        "start_date": "2026-12-16",
+        "end_date": "2026-12-18",
+        "name": "after"
+      }
+    ],
+    "dimensions": [
+      "date",
+      "pagePath",
+      "eventName",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "eventCount",
+      "sessions"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": false
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "page_view",
+                  "score_piano_note_play",
+                  "score_piano_notes_sheet_click",
+                  "score_bass_ledger_note_play"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/guides/bass-clef",
+                  "/score/guides/bass-clef/",
+                  "/score/guides/bass-clef/index",
+                  "/score/guides/bass-clef/index.html",
+                  "/score-bass-clef.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 200
+  },
+  "search_console": [
+    {
+      "page_path": "/score/guides/bass-clef/",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-10"
+    },
+    {
+      "page_path": "/score/guides/bass-clef/",
+      "start_date": "2026-12-15",
+      "end_date": "2026-12-17"
+    }
+  ],
+  "organic_guide_pdf_clicks": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "start_date": "2026-12-09",
+        "end_date": "2026-12-11",
+        "name": "before"
+      },
+      {
+        "start_date": "2026-12-16",
+        "end_date": "2026-12-18",
+        "name": "after"
+      }
+    ],
+    "dimensions": [
+      "pagePath"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": false
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "landingPage",
+              "in_list_filter": {
+                "values": [
+                  "/score/guides/bass-clef",
+                  "/score/guides/bass-clef/",
+                  "/score/guides/bass-clef/index",
+                  "/score/guides/bass-clef/index.html",
+                  "/score-bass-clef.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/sheet-music/bach-bwv-846",
+                  "/score/sheet-music/bach-bwv-846/",
+                  "/score/sheet-music/bach-bwv-846/index",
+                  "/score/sheet-music/bach-bwv-846/index.html",
+                  "/score-bach-prelude.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "sessionSourceMedium",
+              "string_filter": {
+                "match_type": "EXACT",
+                "value": "google / organic",
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "string_filter": {
+                "match_type": "EXACT",
+                "value": "score_pdf_download_click",
+                "case_sensitive": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 200
+  }
+}
