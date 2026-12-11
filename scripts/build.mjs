@@ -107,7 +107,7 @@ const sitemapLastModified = {
   'score-christmas-carols': '2026-12-07',
   'score-bach-prelude': '2026-11-29',
   'score-jingle-bells': '2026-12-11',
-  'score-nabiya': '2026-11-29',
+  'score-nabiya': '2026-12-11',
   'score-twinkle-twinkle': '2026-12-03',
   'score-fur-elise': '2026-12-07',
   'score-happy-birthday': '2026-12-07',
