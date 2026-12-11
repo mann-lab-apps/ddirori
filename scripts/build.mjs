@@ -99,7 +99,7 @@ const sitemapLastModified = {
   'score-guitar-tuning': '2026-12-03',
   'score-violin-tuning': '2026-12-08',
   'score-bpm': '2026-12-03',
-  'score-metronome': '2026-12-03',
+  'score-metronome': '2026-12-11',
   'score-catalog': '2026-12-11',
   'score-chopsticks': '2026-12-11',
   'score-canon-in-d': '2026-12-08',

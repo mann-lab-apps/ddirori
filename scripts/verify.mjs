@@ -306,6 +306,9 @@ const metronome = fs.readFileSync(path.join(dist,metronomePath,'index.html'),'ut
 assert(metronome.includes(`src="${base}/score-metronome.js"`));
 assert(metronome.includes(`href="${base}/${catalogPath}nabiya/"`));
 assert(metronome.includes(`href="${base}/${bpmPath}"`));
+assert.deepEqual([...metronome.matchAll(/data-metronome-preset="(\d)"/g)].map(match=>match[1]),['3','4']);
+const metronomeExamples=[...metronome.matchAll(/href="([^"]+)"\s+data-track-event="score_metronome_sheet_click"/g)].map(([,href])=>href);
+assert.deepEqual(metronomeExamples,['chopsticks','twinkle-twinkle'].map(slug=>base+'/'+catalogPath+slug+'/'));
 const bpmGuide = fs.readFileSync(path.join(dist,bpmPath,'index.html'),'utf8');
 assert(bpmGuide.includes(`href="${base}/${noteLengthPath}"`));
 assert(bpmGuide.includes(`src="${base}/score-bpm.js"`));

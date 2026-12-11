@@ -8,6 +8,8 @@ const pulse = document.querySelector('[data-metronome-pulse]');
 const toggle = document.querySelector('[data-metronome-toggle]');
 const tap = document.querySelector('[data-metronome-tap]');
 const status = document.querySelector('#metronome-status');
+const presets = document.querySelector('[data-metronome-presets]');
+const presetButtons = presets.querySelectorAll('[data-metronome-preset]');
 
 const tones = new Set();
 const indicators = new Set();
@@ -106,6 +108,7 @@ toggle.addEventListener('click', async () => {
     return;
   }
   toggle.disabled = true;
+  for (const button of presetButtons) button.disabled = true;
   try {
     const Audio = window.AudioContext ?? window.webkitAudioContext;
     context ??= new Audio();
@@ -122,6 +125,7 @@ toggle.addEventListener('click', async () => {
     return;
   } finally {
     toggle.disabled = false;
+    for (const button of presetButtons) button.disabled = false;
   }
   trackEvent('score_metronome_start', { location: 'web_metronome' });
 });
@@ -141,6 +145,19 @@ tap.addEventListener('click', () => {
   const { bpm } = tapTempo.tap();
   if (bpm !== null) setTempo(bpm);
 });
+for (const button of presetButtons) {
+  button.addEventListener('click', () => {
+    const beats = button.dataset.metronomePreset;
+    if (timer !== null) stop();
+    setTempo(60);
+    meter.value = beats;
+    renderBeats();
+    status.textContent = `${beats}/4박자 · 60 BPM으로 맞췄어요. 시작을 눌러 첫 박을 들어보세요.`;
+    toggle.focus();
+    trackEvent('score_metronome_preset_select', { location: 'meter_practice', meter: beats + '/4' });
+  });
+}
+presets.hidden = false;
 window.addEventListener('pagehide', () => {
   if (timer !== null) stop();
 });

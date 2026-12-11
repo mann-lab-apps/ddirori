@@ -613,13 +613,50 @@ try{
    }));
  await measured.goto(new URL(metronomePath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
- await measured.getByRole('button',{name:'시작',exact:true}).click();
- await measured.getByRole('button',{name:'정지',exact:true}).waitFor();
- check('Metronome play sends one start event',await measured.evaluate(()=>{
-   const events=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_metronome_start');
-   return events.length===1&&events[0][2].location==='web_metronome';
- }));
+ await measured.evaluate(()=>{
+   window.metronomeTones=[];
+   const start=OscillatorNode.prototype.start;
+   OscillatorNode.prototype.start=function(time){
+     window.metronomeTones.push({frequency:this.frequency.value,time});
+     return start.call(this,time);
+   };
+   document.addEventListener('click',event=>{
+     if(event.target.closest('[data-track-event="score_metronome_sheet_click"]'))event.preventDefault();
+   });
+ });
+ const startMetronome=measured.getByRole('button',{name:'시작',exact:true});
+ for(const beats of [3,4]){
+   const preset=measured.locator('[data-metronome-preset="'+beats+'"]');
+   await preset.press('Enter');
+   check('Selecting the '+beats+'/4 preset stops playback, sets both tempos and focuses Start',
+     await measured.locator('#metronome-bpm').inputValue()==='60' &&
+     await measured.locator('#metronome-range').inputValue()==='60' &&
+     await measured.locator('#metronome-meter').inputValue()===String(beats) &&
+     await measured.locator('[data-metronome-pulse] span').count()===beats &&
+     await startMetronome.evaluate(button=>button===document.activeElement));
+   await measured.evaluate(()=>{window.metronomeTones=[];});
+   await startMetronome.press('Enter');
+   await measured.waitForFunction(count=>window.metronomeTones.length>=count,beats+1);
+   check('The '+beats+'/4 preset repeats its first beat and schedules each beat one second apart',
+     await measured.evaluate(count=>window.metronomeTones.slice(0,count+1).every(({frequency,time},index,tones)=>
+       frequency===(index%count===0?1320:880) &&
+       (index===0||Math.abs(time-tones[index-1].time-1)<0.001)),beats));
+ }
  await measured.getByRole('button',{name:'정지',exact:true}).click();
+ await measured.getByRole('link',{name:'3/4 젓가락 행진곡 악보'}).click();
+ await measured.getByRole('link',{name:'4/4 작은별 악보'}).click();
+ check('Metronome tracks both practice presets, playback starts and matching score links separately',
+   await measured.evaluate(()=>{
+     const events=window.dataLayer.filter(([command])=>command==='event');
+     const presets=events.filter(([,name])=>name==='score_metronome_preset_select').map(([, ,params])=>params);
+     const starts=events.filter(([,name])=>name==='score_metronome_start').map(([, ,params])=>params);
+     const sheets=events.filter(([,name])=>name==='score_metronome_sheet_click').map(([, ,params])=>params);
+     return presets.map(params=>params.meter).join(',')==='3/4,4/4' &&
+       presets.every(params=>params.location==='meter_practice') &&
+       starts.length===2 && starts.every(params=>params.location==='web_metronome') &&
+       sheets.map(params=>params.content_slug).join(',')==='chopsticks,twinkle-twinkle' &&
+       sheets.every(params=>params.location==='meter_practice');
+   }));
  await measured.goto(new URL(chordsPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  await measured.evaluate(()=>{
