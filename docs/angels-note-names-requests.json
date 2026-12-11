@@ -1,0 +1,136 @@
+{
+  "search_console": [
+    {
+      "page_path": "/score/sheet-music/angels-we-have-heard-on-high/",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-10"
+    },
+    {
+      "page_path": "/score/sheet-music/angels-we-have-heard-on-high/",
+      "start_date": "2026-12-15",
+      "end_date": "2026-12-17"
+    }
+  ],
+  "ga4": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-10",
+        "name": "before"
+      },
+      {
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-17",
+        "name": "after"
+      }
+    ],
+    "dimensions": [
+      "pagePath",
+      "eventName",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "string_filter": {
+                "match_type": 1,
+                "value": "KR",
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/sheet-music/angels-we-have-heard-on-high",
+                  "/score/sheet-music/angels-we-have-heard-on-high/",
+                  "/score/sheet-music/angels-we-have-heard-on-high/index",
+                  "/score/sheet-music/angels-we-have-heard-on-high/index.html",
+                  "/score-angels-we-have-heard-on-high.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "page_view",
+                  "score_pdf_download_click",
+                  "score_store_click",
+                  "score_sheet_note_names_click"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 500
+  }
+}
