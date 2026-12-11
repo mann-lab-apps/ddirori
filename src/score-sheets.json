@@ -1,4 +1,20 @@
 {
+  "score-o-holy-night": {
+    "slug": "o-holy-night",
+    "title": "오 거룩한 밤",
+    "credits": "작곡 아돌프 아당",
+    "meter": "4/4",
+    "measures": 26,
+    "description": "오 거룩한 밤(O Holy Night) 첫 절 26마디를 다장조 오른손으로 연습해 보세요. 한글 계이름 악보와 인쇄용 무료 피아노 PDF를 제공합니다.",
+    "legend": "아돌프 아당의 프랑스어 성악 판본에서 첫 절의 선율을 옮겼어요. 계이름 뒤의 ′는 한 옥타브 높은 음이고, 두 곳의 꾸밈음은 생략했어요.",
+    "showPracticeNotes": true,
+    "practiceTitle": "오 거룩한 밤 계이름 26마디",
+    "practice": "첫 마디에서 두 번째 미는 붙임줄만큼 이어 누르고 솔로 넘어가요. 8마디의 파♯는 파 오른쪽 검은 건반이에요. 15마디는 높은 도로 시작하니 오른손을 높은 음 쪽으로 옮겨 보세요.",
+    "sourceName": "아돌프 아당 · Léon Grus판 성악 선율",
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=640",
+    "width": 868,
+    "height": 1228
+  },
   "score-jingle-bells": {
     "slug": "jingle-bells",
     "title": "징글벨",

@@ -42,6 +42,7 @@ const carolBundleFile='christmas-carols-piano-collection.pdf';
 const carolBundleLabel='캐럴 4곡 PDF 한 번에 받기';
 const joyPath='score/sheet-music/joy-to-the-world/';
 const odePath='score/sheet-music/ode-to-joy/';
+const holyNightPath='score/sheet-music/o-holy-night/';
 const angelsPath='score/sheet-music/angels-we-have-heard-on-high/';
 const metronomePath='score/tools/metronome/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
@@ -198,9 +199,9 @@ try{
  check('Canon opens in the Studio viewer with all 16 right-hand pitches labeled in Korean',
    canonLabels.join(' ') === '파♯′ 미′ 레′ 도♯′ 시 라 시 도♯′ 레′ 도♯′ 시 라 솔 파♯ 솔 미');
  await page.goto(new URL(catalogPath,base).href);
- await page.getByRole('link',{name:'크리스마스 캐럴 악보 4곡'}).click();
+ await page.getByRole('link',{name:'크리스마스 캐럴 악보'}).click();
  await page.waitForURL(new URL(carolPath,base).href);
- check('Carols show all four sheet previews',await page.locator('.score-carol-list img').count()===4);
+ check('Carols show all five sheet previews',await page.locator('.score-carol-list img').count()===5);
  check('The four-song PDF action is visible on the opening mobile screen',
    await page.getByRole('link',{name:carolBundleLabel,exact:true}).evaluate(link=>{
      const bounds=link.getBoundingClientRect();
@@ -224,6 +225,15 @@ try{
  const joyNotes=await page.frameLocator('.studio-sheet-frame').locator('.notation-lyric').allTextContents();
  check('Joy to the World opens from Carols with 57 labels and the descending scale',
    joyNotes.length===57 && joyNotes.slice(0,8).join(' ')==='도′ 시 라 솔 파 미 레 도' && joyNotes.at(-1)==='도');
+ await page.goto(new URL(carolPath,base).href);
+ await page.getByRole('link',{name:/^오 거룩한 밤/}).click();
+ await page.waitForURL(new URL(holyNightPath,base).href);
+ await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
+ const holyNightNotes=await page.frameLocator('.studio-sheet-frame').locator('.notation-lyric').allTextContents();
+ const holyNightBars=await page.locator('.score-practice-measures li').allTextContents();
+ check('O Holy Night opens the complete verse with Korean note names and the chromatic note',
+   holyNightNotes.length===96 && holyNightNotes.slice(0,3).join(' ')==='미 미 솔' &&
+   holyNightBars.length===26 && holyNightBars[7].includes('파♯') && holyNightBars[25]==='도′ 쉼');
  await page.goto(new URL(carolPath,base).href);
  await page.getByRole('link',{name:/징글벨/}).click();
  await page.waitForURL(new URL(catalogPath+'jingle-bells/',base).href);
@@ -1319,7 +1329,7 @@ try{
        params.location==='carol_collection' && params.content_slug==='christmas-carols' &&
        params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
    },carolBundleFile));
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[silentNightPath,'silent-night'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world'],[odePath,'ode-to-joy']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[silentNightPath,'silent-night'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world'],[odePath,'ode-to-joy'],[holyNightPath,'o-holy-night']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{

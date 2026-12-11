@@ -120,7 +120,12 @@
                 "/score/sheet-music/ode-to-joy/",
                 "/score/sheet-music/ode-to-joy/index",
                 "/score/sheet-music/ode-to-joy/index.html",
-                "/score-ode-to-joy.html"
+                "/score-ode-to-joy.html",
+                "/score/sheet-music/o-holy-night",
+                "/score/sheet-music/o-holy-night/",
+                "/score/sheet-music/o-holy-night/index",
+                "/score/sheet-music/o-holy-night/index.html",
+                "/score-o-holy-night.html"
               ],
               "case_sensitive": true
             }

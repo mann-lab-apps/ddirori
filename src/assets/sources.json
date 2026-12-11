@@ -326,6 +326,19 @@
     "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
+    "asset": "o-holy-night.pdf",
+    "source": "docs/scores/o-holy-night.musicxml",
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "reference": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=640",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5",
+    "notes": "Adolphe Adam, Cantique de Noël, Éd. Léon Grus, voice staff measures 2–27. Public-domain transcription by Gérard Gréco, Mutopia 640. The solo piano study keeps the main melody in C major with Korean note names and omits two grace notes."
+  },
+  {
+    "asset": "o-holy-night.png",
+    "source": "o-holy-night.pdf",
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
+  },
+  {
     "asset": "grand-staff-paper-a4.pdf",
     "source": "https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae",
     "kind": "MannLab vector A4 staff paper. Five-line staff spacing follows the Studio renderer. Bravura G and F clefs and brace outlines are used under SIL OFL 1.1."
