@@ -255,7 +255,11 @@ for(const name of routes){
   fs.writeFileSync(path.join(dist,name+'.html'),html);
 }
 if (!base && indexNowKey) {
-  for (const directory of [routePath('score-catalog'), path.dirname(routePath('score-piano-chords'))]) {
+  for (const directory of [
+    path.dirname(routePath('score-catalog')),
+    routePath('score-catalog'),
+    path.dirname(routePath('score-piano-chords')),
+  ]) {
     fs.writeFileSync(path.join(dist, directory, indexNowKey + '.txt'), indexNowKey);
   }
 }
