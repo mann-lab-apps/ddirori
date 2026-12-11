@@ -98,7 +98,7 @@ const sitemapLastModified = {
   'score-piano-pedal': '2026-12-08',
   'score-guitar-tuning': '2026-12-12',
   'score-violin-tuning': '2026-12-08',
-  'score-bpm': '2026-12-03',
+  'score-bpm': '2026-12-12',
   'score-metronome': '2026-12-11',
   'score-catalog': '2026-12-11',
   'score-chopsticks': '2026-12-11',

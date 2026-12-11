@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BPM 측정기 · 탭으로 BPM 재기 | 띠로리 스코어</title>
-  <meta name="description" content="박에 맞춰 버튼을 눌러 40~220 BPM을 재세요. BPM의 뜻과 박 간격을 알아보고 측정한 속도를 메트로놈에 바로 적용할 수 있어요.">
+  <meta name="description" content="박에 맞춰 버튼을 누르면 40~220 BPM과 한 박이 몇 초인지 함께 보여줘요. 잰 속도를 메트로놈에 바로 적용해 보세요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ddirori.com/score/guides/bpm/">
   <meta property="og:title" content="BPM 측정기 · 탭으로 BPM 재기 | 띠로리 스코어">
-  <meta property="og:description" content="박에 맞춰 버튼을 눌러 40~220 BPM을 재세요. BPM의 뜻과 박 간격을 알아보고 측정한 속도를 메트로놈에 바로 적용할 수 있어요.">
+  <meta property="og:description" content="박에 맞춰 버튼을 누르면 40~220 BPM과 한 박이 몇 초인지 함께 보여줘요. 잰 속도를 메트로놈에 바로 적용해 보세요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ddirori.com/score/guides/bpm/">
   <meta property="og:locale" content="ko_KR">
@@ -34,7 +34,10 @@
     </header>
 
     <section class="score-metronome-panel score-bpm-panel" aria-label="BPM 측정">
-      <div class="score-bpm-reading"><output aria-label="측정한 빠르기" data-bpm-value>—</output><span>BPM</span></div>
+      <output class="score-bpm-reading" aria-label="측정한 빠르기와 박 간격">
+        <span class="score-bpm-rate"><span data-bpm-value>—</span> BPM</span>
+        <span class="score-bpm-interval" data-bpm-interval hidden></span>
+      </output>
       <div class="actions">
         <button class="button primary" type="button" data-bpm-tap aria-describedby="bpm-help" disabled>박에 맞춰 누르기</button>
         <button class="button outline" type="button" data-bpm-reset disabled>다시 재기</button>
@@ -48,7 +51,7 @@
 
     <section class="score-guide-step score-guide-sharing score-bpm-examples" aria-labelledby="beat-length">
       <h2 id="beat-length">BPM은 1분 동안 세는 박의 수</h2>
-      <p>박 사이가 1초면 60 BPM, 0.75초면 80 BPM, 0.5초면 120 BPM이에요. 곡의 빠른 음 하나하나보다 발로 일정하게 짚을 수 있는 박에 맞춰 눌러 보세요.</p>
+      <p>60을 BPM으로 나누면 한 박이 몇 초인지 알 수 있어요. 60 BPM은 한 박에 1초, 80 BPM은 0.75초, 120 BPM은 0.5초예요. 발로 일정하게 짚을 수 있는 박에 맞춰 눌러 보세요.</p>
       <p>한 마디의 박 수는 BPM과 별개예요. 4/4박자는 한 마디에 네 박이고, 120 BPM에서는 두 초에 한 마디가 지나갑니다.</p>
       <div class="score-guide-contents">
         <a class="text-link" href="./score-note-length.html">4분음표와 8분음표 길이 익히기 <span aria-hidden="true">→</span></a>

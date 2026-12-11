@@ -1184,16 +1184,19 @@ try{
  });
  const tapBpm=measured.getByRole('button',{name:'박에 맞춰 누르기'});
  const bpmValue=measured.locator('[data-bpm-value]');
+ const beatInterval=measured.locator('[data-bpm-interval]');
  const practiceBpm=measured.getByRole('link',{name:'메트로놈에서 연습하기'});
  await tapBpm.focus(); await measured.keyboard.press('Enter');
- check('First tap leaves BPM blank and the practice link untracked',await bpmValue.textContent()==='—' &&
+ check('First tap leaves BPM and beat interval blank and the practice link untracked',await bpmValue.textContent()==='—' &&
+   await beatInterval.isHidden() &&
    await practiceBpm.getAttribute('data-track-event')===null);
  for(const time of [500,1000,1500]){
    await measured.evaluate(time=>{window.bpmTapTime=time;},time);
    await measured.keyboard.press('Enter');
  }
  const practiceHref=await practiceBpm.getAttribute('href');
- check('Repeated half-second keyboard taps measure 120 BPM',await bpmValue.textContent()==='120');
+ check('Repeated half-second keyboard taps measure 120 BPM and display a half-second beat',await bpmValue.textContent()==='120' &&
+   await beatInterval.isVisible() && await beatInterval.textContent()==='한 박 약 0.50초');
  check('The measured tempo is carried in the metronome URL',practiceHref==='https://ddirori.com/score/tools/metronome/?bpm=120');
  await practiceBpm.click();
  check('One reading per sequence and one practice link click are tracked',await measured.evaluate(()=>{
@@ -1205,13 +1208,22 @@ try{
  await measured.evaluate(()=>{window.bpmTapTime=3201;});
  await tapBpm.click();
  check('A gap beyond 1.6 seconds begins a new sequence',await bpmValue.textContent()==='—' &&
+   await beatInterval.isHidden() &&
    !(await practiceBpm.getAttribute('href')).includes('?bpm=') && await practiceBpm.getAttribute('data-track-event')===null);
  await measured.evaluate(()=>{window.bpmTapTime=3301;});
  await tapBpm.click();
  check('An out-of-range tempo is explained without forwarding it',await bpmValue.textContent()==='—' &&
+   await beatInterval.isHidden() &&
    (await measured.locator('[data-bpm-help]').textContent()).includes('40~220'));
  await measured.getByRole('button',{name:'다시 재기'}).click();
- check('Reset clears the reading and returns keyboard focus',await bpmValue.textContent()==='—' &&
+ await tapBpm.click();
+ await measured.evaluate(()=>{window.bpmTapTime=4301;});
+ await tapBpm.click();
+ check('Taps one second apart display 60 BPM and a one-second beat',await bpmValue.textContent()==='60' &&
+   await beatInterval.isVisible() && await beatInterval.textContent()==='한 박 약 1.00초');
+ await measured.getByRole('button',{name:'다시 재기'}).click();
+ check('Reset clears both values and returns keyboard focus',await bpmValue.textContent()==='—' &&
+   await beatInterval.isHidden() &&
    await tapBpm.evaluate(element=>document.activeElement===element));
  await measured.goto(practiceHref);
  check('Metronome applies the passed 120 BPM in both controls',await measured.locator('#metronome-bpm').inputValue()==='120' &&

@@ -4,6 +4,7 @@ import { createTapTempo } from './tap-tempo.js';
 const tap = document.querySelector('[data-bpm-tap]');
 const reset = document.querySelector('[data-bpm-reset]');
 const result = document.querySelector('[data-bpm-value]');
+const interval = document.querySelector('[data-bpm-interval]');
 const help = document.querySelector('[data-bpm-help]');
 const practice = document.querySelector('[data-bpm-practice]');
 const initialHelp = help.textContent;
@@ -13,6 +14,8 @@ let measured = false;
 
 function showResult(bpm, message) {
   result.textContent = bpm ?? '—';
+  interval.hidden = bpm === null;
+  interval.textContent = bpm === null ? '' : `한 박 약 ${(60 / bpm).toFixed(2)}초`;
   help.textContent = message;
   const destination = new URL(practiceUrl);
   if (bpm !== null) {
