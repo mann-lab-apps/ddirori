@@ -42,6 +42,7 @@ const metronomePath='score/tools/metronome/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
 const hometownPath='score/sheet-music/gohyangui-bom/';
 const jinglePath='score/sheet-music/jingle-bells/';
+const silentNightPath='score/sheet-music/silent-night/';
 const nabiyaPath='score/sheet-music/nabiya/';
 const arirangPath='score/sheet-music/arirang/';
 const twinklePath='score/sheet-music/twinkle-twinkle/';
@@ -407,6 +408,14 @@ try{
  check('Arirang shows sixteen measures and the higher octave without JavaScript',
    await arirangNotes.count()===16 && await arirangNotes.first().textContent()==='솔 솔 라 솔 라' &&
    await arirangNotes.nth(8).textContent()==='솔′ 솔′ 솔′' && await arirangNotes.last().textContent()==='도' &&
+   await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
+ await keyboardDownloads.goto(new URL(silentNightPath,base).href);
+ await keyboardDownloads.getByRole('link',{name:'계이름 12마디 보기'}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(silentNightPath+'#score-practice',base).href);
+ const carolNotes=keyboardDownloads.locator('.score-practice-measures li');
+ check('Silent Night shows twelve measures, octave marks and the final rest without JavaScript',
+   await carolNotes.count()===12 && await carolNotes.first().textContent()==='솔 라 솔 미' &&
+   await carolNotes.nth(2).textContent()==='레′ 레′ 시' && await carolNotes.last().textContent()==='도 도 쉼' &&
    await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
  await keyboardDownloads.goto(new URL(staffPaperPath,base).href);
  const paperLink=keyboardDownloads.getByRole('link',{name:staffPaperLabel,exact:true});
@@ -1113,7 +1122,7 @@ try{
        params.location==='carol_collection' && params.content_slug==='christmas-carols' &&
        params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
    },carolBundleFile));
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[silentNightPath,'silent-night'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{

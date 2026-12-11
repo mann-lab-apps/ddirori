@@ -111,7 +111,7 @@ const sitemapLastModified = {
   'score-twinkle-twinkle': '2026-12-11',
   'score-fur-elise': '2026-12-07',
   'score-happy-birthday': '2026-12-07',
-  'score-silent-night': '2026-11-29',
+  'score-silent-night': '2026-12-11',
   'score-angels-we-have-heard-on-high': '2026-12-07',
   'score-joy-to-the-world': '2026-12-07',
   'score-hometown-spring': '2026-12-08',
