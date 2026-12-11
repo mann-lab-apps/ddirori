@@ -18,26 +18,37 @@ const chords = [
   ['C', '장3화음'], ['Dm', '단3화음'], ['Em', '단3화음'], ['F', '장3화음'],
   ['G', '장3화음'], ['Am', '단3화음'], ['Bdim', '감3화음'],
 ];
+const cMajor = [whiteKeys[0], whiteKeys[2], whiteKeys[4]];
+const seventhComparison = [
+  ['C', '장3화음', cMajor],
+  ['C7', '도미넌트 7화음', [...cMajor, ['시♭', 70, 'B♭4']]],
+  ['Cmaj7', '장7화음', [...cMajor, whiteKeys[6]]],
+];
 
-export function renderPianoChordCards() {
-  return chords.map(([symbol, quality], root) => {
-    const selected = [root, root + 2, root + 4];
-    const selectedKeys = selected.map(index => whiteKeys[index]);
+export function renderPianoChordCards(group) {
+  const comparing = group === 'comparison';
+  const cards = comparing ? seventhComparison : chords.map(([symbol, quality], root) =>
+    [symbol, quality, [whiteKeys[root], whiteKeys[root + 2], whiteKeys[root + 4]]]);
+  const heading = comparing ? 'h3' : 'h2';
+  return cards.map(([symbol, quality, selectedKeys]) => {
     const names = selectedKeys.map(([name]) => name).join(' · ');
-    const midi = selectedKeys.map(([, note]) => note).join(' ');
-    const whites = whiteKeys.map(([name], index) =>
-      selected.includes(index) ? `<span data-selected>${name.replace('높은 ', '')}</span>` : '<span></span>');
-    const blacks = blackKeys.map(index =>
-      `<i style="--key-position:${index}"></i>`);
+    const midi = selectedKeys.map(([, note]) => note);
+    const whites = whiteKeys.map(([name, note]) =>
+      midi.includes(note) ? `<span data-selected>${name.replace('높은 ', '')}</span>` : '<span></span>');
+    const blacks = blackKeys.map(index => {
+      const selected = midi.includes(whiteKeys[index][1] - 1) ? ' data-selected' : '';
+      return `<i style="--key-position:${index}"${selected}></i>`;
+    });
+    const controlLabel = comparing ? `비교에서 ${symbol} 코드 듣기` : `${symbol} 코드 듣기`;
     return `<li class="score-chord-card">
-        <h2>${symbol} <span>${quality}</span></h2>
+        <${heading}>${symbol} <span>${quality}</span></${heading}>
         <p>${names}</p>
         <div class="score-chord-keyboard" aria-hidden="true">
           ${whites.join('')}
           ${blacks.join('')}
         </div>
         <button class="button outline small score-chord-play" type="button" hidden
-                data-chord="${symbol}" data-midi="${midi}" aria-label="${symbol} 코드 듣기">소리 듣기</button>
+                data-chord="${symbol}" data-midi="${midi.join(' ')}" aria-label="${controlLabel}">소리 듣기</button>
       </li>`;
   }).join('\n      ');
 }

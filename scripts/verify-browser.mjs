@@ -11,7 +11,7 @@ const browser=await chromium.launch({headless:true,...(process.env.DDIRORI_BROWS
 const scoreGuidePath='score/guides/ipad-pdf/';
 const guideSampleLabel='연습용 나비야 PDF 받기';
 const chordsPath='score/guides/piano-chords/';
-const chordPdfLabel='A4 코드표 PDF 받기';
+const chordPdfLabel='다장조 A4 코드표 PDF 받기';
 const notesPath='score/guides/piano-notes/';
 const keyboardPdfLabel='A4 건반표 PDF 받기';
 const keyboardPdfFile='piano-keyboard-notes-a4.pdf';
@@ -519,10 +519,11 @@ try{
    chordChart.suggestedFilename()==='piano-chords-c-major-a4.pdf' && await chordChart.failure()===null);
  await keyboardDownloads.close();
  await noJs.goto(new URL(chordsPath,base).href);
- check('All seven chord diagrams and note names can be read without JavaScript',
-   await noJs.locator('.score-chord-card').count()===7 &&
-   await noJs.locator('.score-chord-keyboard [data-selected]').count()===21 &&
-   await noJs.getByText('시 · 높은 레 · 높은 파',{exact:true}).isVisible());
+ check('All ten chord diagrams and note names can be read without JavaScript',
+   await noJs.locator('.score-chord-card').count()===10 &&
+   await noJs.locator('.score-chord-keyboard [data-selected]').count()===32 &&
+   await noJs.getByText('시 · 높은 레 · 높은 파',{exact:true}).isVisible() &&
+   await noJs.getByText('도 · 미 · 솔 · 시♭',{exact:true}).isVisible());
  await noJs.getByRole('link',{name:'작은별 악보·무료 PDF 열기'}).click();
  await noJs.waitForURL(new URL(twinklePath,base).href);
  await noJs.goto(new URL(notesPath,base).href);
@@ -731,6 +732,22 @@ try{
      return events.length===1 && params.location==='chord_guide_pdf' && params.content_slug==='piano-chords' &&
        params.file_name==='piano-chords-c-major-a4.pdf' && params.link_url.endsWith('/assets/piano-chords-c-major-a4.pdf');
    }));
+ await measured.getByRole('link',{name:'C7·Cmaj7 비교 보기'}).click();
+ check('The chord guide jumps to the seventh-chord comparison',new URL(measured.url()).hash==='#seventh-chords');
+ const comparedChords=[['C',[60,64,67]],['C7',[60,64,67,70]],['Cmaj7',[60,64,67,71]]];
+ let comparedNotes=3;
+ for(const [symbol,midi] of comparedChords){
+   await measured.getByRole('button',{name:`비교에서 ${symbol} 코드 듣기`,exact:true}).press('Enter');
+   comparedNotes+=midi.length;
+   await measured.waitForFunction(count=>window.chordFrequencies.length===count,comparedNotes);
+ }
+ check('The chord comparison plays and tracks the three voicings separately',await measured.evaluate(roles=>{
+   const midi=window.chordFrequencies.slice(3).map(frequency=>Math.round(69+12*Math.log2(frequency/440)));
+   const events=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_chord_compare_play');
+   return midi.join(',')===roles.flatMap(([,notes])=>notes).join(',') &&
+     events.map(([, , params])=>params.key).join(',')===roles.map(([symbol])=>symbol).join(',') &&
+     events.every(([, , params])=>params.location==='chord_comparison');
+ },comparedChords));
  await measured.goto(new URL(notesPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  await measured.evaluate(()=>{

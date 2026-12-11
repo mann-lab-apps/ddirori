@@ -80,7 +80,7 @@ const nestedRoutes={
 // Update a route's date when its main content changes, independently of deploys.
 const sitemapLastModified = {
   'score-ipad-pdf': '2026-12-07',
-  'score-piano-chords': '2026-12-08',
+  'score-piano-chords': '2026-12-12',
   'score-piano-notes': '2026-12-11',
   'score-key-signatures': '2026-12-08',
   'score-bass-clef': '2026-12-12',
@@ -160,7 +160,8 @@ ${rows.join('\n')}
 }
 function rewrite(html,name){
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
-  html=html.replace('<!-- piano chord cards -->',renderPianoChordCards);
+  html=html.replace('<!-- piano chord cards -->',()=>renderPianoChordCards('diatonic'));
+  html=html.replace('<!-- piano seventh comparison -->',()=>renderPianoChordCards('comparison'));
   const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
   html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(noteLayout));
   html=html.replace('<!-- piano note keys -->',()=>renderPianoNoteKeys(noteLayout));

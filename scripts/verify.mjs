@@ -78,7 +78,12 @@ assert(score.includes(`href="${base}/${metronomePath}"`));
 assert(beginner.includes(`href="${base}/${chordsPath}"`));
 assert(score.includes(`href="${base}/${chordsPath}"`));
 const chords = fs.readFileSync(path.join(dist,chordsPath,'index.html'),'utf8');
-assert.equal((chords.match(/class="score-chord-card"/g) || []).length, 7);
+assert.equal((chords.match(/class="score-chord-card"/g) || []).length, 10);
+const seventhComparison = chords.match(/data-chord-comparison>([\s\S]*?)<\/section>/)?.[1] ?? '';
+assert(chords.includes('href="#seventh-chords"'));
+assert.deepEqual([...seventhComparison.matchAll(/data-chord="([^"]+)" data-midi="([^"]+)"/g)]
+  .map(([,symbol,midi])=>[symbol,midi]),[['C','60 64 67'],['C7','60 64 67 70'],['Cmaj7','60 64 67 71']]);
+assert.match(seventhComparison, /style="--key-position:6" data-selected/);
 assert(chords.includes(`href="${base}/assets/piano-chords-c-major-a4.pdf" download data-track-early-download`));
 assert(chords.includes('data-track-location="chord_guide_pdf"'));
 assert.equal(fs.readFileSync(path.join(dist,'assets/piano-chords-c-major-a4.pdf')).subarray(0,5).toString(),'%PDF-');
