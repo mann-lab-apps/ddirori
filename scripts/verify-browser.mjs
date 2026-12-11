@@ -441,6 +441,14 @@ try{
  check('Joy to the World shows all nineteen measures and its descending melody without JavaScript',
    joyPracticeNotes.length===19 && joyPracticeNotes.slice(0,3).join(' ')==='도′ 시 라 솔 파 미 레' &&
    joyPracticeNotes.at(-1)==='도' && await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
+ await keyboardDownloads.goto(new URL(elisePath,base).href);
+ await keyboardDownloads.getByRole('link',{name:'계이름 9마디 보기'}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(elisePath+'#score-practice',base).href);
+ const elisePracticeNotes=await keyboardDownloads.locator('.score-practice-measures li').allTextContents();
+ check('Für Elise shows the pickup, changed pitches and rests without JavaScript',
+   elisePracticeNotes.length===9 && elisePracticeNotes[0]==='미′ 레♯′' &&
+   elisePracticeNotes[1]==='미′ 레♯′ 미′ 시 레′ 도′' && elisePracticeNotes[2]==='라 쉼 도 미 라' &&
+   elisePracticeNotes.at(-1)==='라' && await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
  await keyboardDownloads.goto(new URL(staffPaperPath,base).href);
  const paperLink=keyboardDownloads.getByRole('link',{name:staffPaperLabel,exact:true});
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);

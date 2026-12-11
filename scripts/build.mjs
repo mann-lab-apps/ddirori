@@ -109,7 +109,7 @@ const sitemapLastModified = {
   'score-jingle-bells': '2026-12-11',
   'score-nabiya': '2026-12-11',
   'score-twinkle-twinkle': '2026-12-11',
-  'score-fur-elise': '2026-12-07',
+  'score-fur-elise': '2026-12-11',
   'score-happy-birthday': '2026-12-11',
   'score-silent-night': '2026-12-11',
   'score-angels-we-have-heard-on-high': '2026-12-07',
