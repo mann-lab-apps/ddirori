@@ -88,6 +88,9 @@ assert(chords.includes('data-track-event="score_chord_sheet_click"'));
 assert(chords.includes('data-track-event="score_store_click"'));
 assert(beginner.includes(`href="${base}/${notesPath}"`));
 const pianoNotes = fs.readFileSync(path.join(dist,notesPath,'index.html'),'utf8');
+assert(pianoNotes.includes('href="'+base+'/assets/piano-keyboard-notes-a4.pdf" download data-track-early-download'));
+assert(pianoNotes.includes('data-track-location="piano_keyboard_pdf"'));
+assert.equal(fs.readFileSync(path.join(dist,'assets/piano-keyboard-notes-a4.pdf')).subarray(0,5).toString(),'%PDF-');
 const noteButtons = [...pianoNotes.matchAll(/data-midi="(\d+)" data-piano-note="([A-G][45])"/g)]
   .map(([,midi,pitch]) => [Number(midi),pitch]);
 assert.deepEqual(noteButtons,[[60,'C4'],[62,'D4'],[64,'E4'],[65,'F4'],[67,'G4'],[69,'A4'],[71,'B4'],[72,'C5']]);

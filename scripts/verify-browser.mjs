@@ -13,6 +13,8 @@ const guideSampleLabel='연습용 나비야 PDF 받기';
 const chordsPath='score/guides/piano-chords/';
 const chordPdfLabel='A4 코드표 PDF 받기';
 const notesPath='score/guides/piano-notes/';
+const keyboardPdfLabel='A4 건반표 PDF 받기';
+const keyboardPdfFile='piano-keyboard-notes-a4.pdf';
 const bassPath='score/guides/bass-clef/';
 const signaturesPath='score/guides/key-signatures/';
 const noteLengthPath='score/guides/note-length/';
@@ -472,6 +474,11 @@ try{
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);
  check('A4 staff paper downloads by keyboard without JavaScript',
    staffPaper.suggestedFilename()==='staff-paper-a4.pdf' && await staffPaper.failure()===null);
+ await keyboardDownloads.goto(new URL(notesPath,base).href);
+ const keyboardPdfLink=keyboardDownloads.getByRole('link',{name:keyboardPdfLabel,exact:true});
+ const [keyboardChart]=await Promise.all([keyboardDownloads.waitForEvent('download'),keyboardPdfLink.press('Enter')]);
+ check('The piano keyboard chart downloads by keyboard without JavaScript',
+   keyboardChart.suggestedFilename()===keyboardPdfFile && await keyboardChart.failure()===null);
  await keyboardDownloads.goto(new URL(chordsPath,base).href);
  const chordPdfLink=keyboardDownloads.getByRole('link',{name:chordPdfLabel,exact:true});
  const [chordChart]=await Promise.all([keyboardDownloads.waitForEvent('download'),chordPdfLink.press('Enter')]);
@@ -694,6 +701,14 @@ try{
      sheets.map(([, , params])=>params.content_slug).join(',')==='twinkle-twinkle,nabiya' &&
      events.every(([, , params])=>params.location==='piano_notes_guide');
  }));
+ await measured.getByRole('link',{name:keyboardPdfLabel,exact:true}).click();
+ check('The keyboard chart emits one PDF event with its own location',
+   await measured.evaluate(filename=>{
+     const events=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_pdf_download_click');
+     const params=events[0]?.[2];
+     return events.length===1 && params.location==='piano_keyboard_pdf' && params.content_slug==='piano-notes' &&
+       params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
+   },keyboardPdfFile));
  await measured.goto(new URL(bassPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  await measured.evaluate(()=>{

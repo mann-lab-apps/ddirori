@@ -81,7 +81,7 @@ const nestedRoutes={
 const sitemapLastModified = {
   'score-ipad-pdf': '2026-12-07',
   'score-piano-chords': '2026-12-08',
-  'score-piano-notes': '2026-12-08',
+  'score-piano-notes': '2026-12-11',
   'score-key-signatures': '2026-12-08',
   'score-bass-clef': '2026-12-08',
   'score-note-length': '2026-12-08',
