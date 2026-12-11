@@ -106,7 +106,7 @@ const sitemapLastModified = {
   'score-staff-paper': '2026-12-08',
   'score-christmas-carols': '2026-12-07',
   'score-bach-prelude': '2026-11-29',
-  'score-jingle-bells': '2026-11-29',
+  'score-jingle-bells': '2026-12-11',
   'score-nabiya': '2026-11-29',
   'score-twinkle-twinkle': '2026-12-03',
   'score-fur-elise': '2026-12-07',
@@ -126,7 +126,7 @@ function renderSheet(name){
   return sheetTemplate
     .replace('<!-- practice shortcut -->',practiceNotes ?
       `
-      <a class="text-link score-practice-jump" href="#score-practice" data-track-event="score_sheet_note_names_click" data-track-location="sheet_intro" data-track-content-type="score" data-track-content-slug="${escapeHtml(sheet.slug)}">계이름 ${sheet.measures}마디 보기 <span aria-hidden="true">↓</span></a>` : '')
+      <a class="text-link score-practice-jump" href="#score-practice" data-track-event="score_sheet_note_names_click" data-track-location="sheet_intro" data-track-content-type="score" data-track-content-slug="${escapeHtml(sheet.slug)}">${escapeHtml(sheet.practiceShortcut ?? `계이름 ${sheet.measures}마디 보기`)} <span aria-hidden="true">↓</span></a>` : '')
     .replace('{{practiceTarget}}',practiceNotes ? ' id="score-practice"' : '')
     .replace('<!-- practice notes -->',practiceNotes)
     .replace(/\{\{(\w+)\}\}/g,(_,key)=>{
@@ -137,7 +137,10 @@ function renderSheet(name){
 function renderPracticeNotes(sheet){
   const model=JSON.parse(fs.readFileSync(path.join(source,'assets','studio-scores',sheet.slug+'.json'),'utf8'));
   const measures=model.score.parts[0].staves[0].measures;
-  const rows=measures.map(measure=>{
+  const firstMeasure=sheet.practiceNoteStart;
+  const firstIndex=firstMeasure === undefined ? 0 : measures.findIndex(measure=>measure.number===firstMeasure);
+  if(firstIndex<0) throw Error(`Missing practice start measure ${firstMeasure} in ${sheet.slug}`);
+  const rows=measures.slice(firstIndex).map(measure=>{
     if(measure.voices.length!==1) throw Error(`Expected one voice in ${sheet.slug} measure ${measure.number}`);
     const labels=measure.voices[0].events.map(event=>{
       if(event.type==='rest') return '쉼';
@@ -148,7 +151,7 @@ function renderPracticeNotes(sheet){
     return `        <li>${labels.join(' ')}</li>`;
   });
   return `
-      <ol class="score-practice-measures">
+      <ol class="score-practice-measures"${firstMeasure === undefined ? '' : ` start="${firstMeasure}"`}>
 ${rows.join('\n')}
       </ol>`;
 }

@@ -393,6 +393,13 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
      ['파♯′ 미′ 레′ 도♯′', '시 라 시 도♯′', '레′ 도♯′ 시 라', '솔 파♯ 솔 미']);
  }
  if (slug === 'jingle-bells') {
+   const refrain=page.match(/<ol class="score-practice-measures" start="17">([\s\S]+?)<\/ol>/)?.[1]??'';
+   assert.deepEqual([...refrain.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[
+     '미 미 미','미 미 미','미 솔 도 레','미','파 파 파 파','파 미 미 미 미','미 레 레 미','레 솔',
+     '미 미 미','미 미 미','미 솔 도 레','미','파 파 파 파','파 미 미 미 미','솔 솔 파 레','도',
+   ]);
+   assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+   assert(page.includes('>후렴 계이름 보기 <span'));
    assert(page.includes('<meta property="og:image" content="https://ddirori.com/assets/jingle-bells.png">'));
    assert(page.includes(`<img src="${base}/assets/jingle-bells.png"`), 'The preferred image is visible on the page');
  }
