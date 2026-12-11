@@ -796,13 +796,40 @@ try{
      return window.bassMidi[0]===53 && Math.abs(mark.top+mark.height/2-staff.top-36)<1 &&
        document.querySelector('[data-staff-selected]').dataset.staffNote==='F3';
    }));
+ await measured.getByRole('link',{name:'가운데 도와 미의 덧줄 보기'}).click();
+ check('The bass guide jumps to the ledger line example',
+   new URL(measured.url()).hash==='#bass-sheet-practice');
+ const ledger=measured.locator('.score-note-board-ledger');
+ for(const pitch of ['B3','C4','D4','E4']){
+   await ledger.locator(`[data-piano-note="${pitch}"]`).press('Enter');
+   await measured.waitForFunction(pitch=>document.querySelector('[data-note-location="bass_clef_ledger"]').textContent.endsWith(`(${pitch})`),pitch);
+ }
+ check('The bass ledger example shows two ledger lines and plays the correct keys',
+   await ledger.evaluate(board=>{
+     const staff=board.querySelector('.score-note-staff');
+     const top=staff.getBoundingClientRect().top;
+     const marks=Array.from(staff.querySelectorAll('.score-staff-head'),head=>{
+       const rect=head.getBoundingClientRect();
+       return Math.round(rect.top+rect.height/2-top);
+     });
+     const firstLedgerLines=['C4','D4','E4'].map(pitch=>
+       getComputedStyle(staff.querySelector(`[data-staff-note="${pitch}"]`),'::before').top);
+     const eLines=getComputedStyle(staff.querySelector('[data-staff-note="E4"]'),'::before');
+     return marks.join(',')==='42,36,30,24' && firstLedgerLines.every(top=>top==='36px') &&
+       eLines.boxShadow.includes('-12px') &&
+       window.bassMidi.join(',')==='53,59,60,62,64' &&
+       staff.querySelector('[data-staff-selected]').dataset.staffNote==='E4';
+   }));
  await measured.getByRole('link',{name:'바흐 전주곡 악보와 무료 PDF'}).click();
- check('The bass guide records one note play and one sheet click',
+ check('The bass guide records staff and ledger plays separately and one sheet click',
    await measured.evaluate(()=>{
      const events=window.dataLayer.filter(([command])=>command==='event');
-     return events.length===2 && events[0][1]==='score_piano_note_play' && events[0][2].key==='F3' &&
-       events[1][1]==='score_piano_notes_sheet_click' && events[1][2].content_slug==='bach-bwv-846' &&
-       events.every(([, , params])=>params.location==='bass_clef_guide');
+     return events.length===6 && events[0][1]==='score_piano_note_play' && events[0][2].key==='F3' &&
+       events[0][2].location==='bass_clef_guide' &&
+       events.slice(1,5).every(([,name,params])=>name==='score_bass_ledger_note_play' && params.location==='bass_clef_ledger') &&
+       events.slice(1,5).map(([, , params])=>params.key).join(',')==='B3,C4,D4,E4' &&
+       events[5][1]==='score_piano_notes_sheet_click' && events[5][2].content_slug==='bach-bwv-846' &&
+       events[5][2].location==='bass_clef_guide';
    }));
  await measured.goto(new URL(signaturesPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

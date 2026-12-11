@@ -107,15 +107,18 @@ for (const slug of ['twinkle-twinkle','nabiya']) {
 assert(pianoNotes.includes(`href="${base}/${bassPath}"`));
 const bass = fs.readFileSync(path.join(dist,bassPath,'index.html'),'utf8');
 assert(bass.includes(`<link rel="canonical" href="https://ddirori.com/${bassPath}">`));
-const bassButtons = [...bass.matchAll(/data-midi="(\d+)" data-piano-note="([A-G][23])"/g)]
+const bassButtons = [...bass.matchAll(/data-midi="(\d+)" data-piano-note="([A-G][234])"/g)]
   .map(([,midi,pitch])=>[Number(midi),pitch]);
-assert.deepEqual(bassButtons,[[43,'G2'],[45,'A2'],[47,'B2'],[48,'C3'],[50,'D3'],[52,'E3'],[53,'F3'],[55,'G3'],[57,'A3']]);
-const bassStaff = [...bass.matchAll(/data-staff-note="([A-G][23])" style="--staff-step:(\d+)"/g)]
+assert.deepEqual(bassButtons,[[43,'G2'],[45,'A2'],[47,'B2'],[48,'C3'],[50,'D3'],[52,'E3'],[53,'F3'],[55,'G3'],[57,'A3'],
+  [59,'B3'],[60,'C4'],[62,'D4'],[64,'E4']]);
+const bassStaff = [...bass.matchAll(/data-staff-note="([A-G][234])" style="--staff-step:(\d+)"/g)]
   .map(([,pitch,step])=>[pitch,Number(step)]);
-assert.deepEqual(bassStaff,bassButtons.map(([,pitch],index)=>[pitch,index]));
+assert.deepEqual(bassStaff.map(([pitch])=>pitch),bassButtons.map(([,pitch])=>pitch));
+assert.deepEqual(bassStaff.map(([,step])=>step),[0,1,2,3,4,5,6,7,8,0,1,2,3]);
 assert(bass.includes(`src="${base}/assets/bass-clef.png"`));
 assert(bass.includes(`href="${base}/${sheetPath}"`));
 assert(bass.includes('data-note-location="bass_clef_guide"'));
+assert(bass.includes('data-note-event="score_bass_ledger_note_play"'));
 assert(pianoNotes.includes(`href="${base}/${signaturesPath}"`));
 const signatures = fs.readFileSync(path.join(dist,signaturesPath,'index.html'),'utf8');
 assert(signatures.includes(`href="${base}/${catalogPath}fur-elise/" data-track-event="score_piano_notes_sheet_click"`));

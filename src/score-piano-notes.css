@@ -5,6 +5,8 @@
   --clef-width: 44px;
   --staff-key-count: 8;
   --staff-lowest-note: 84px;
+  --staff-top: 24px;
+  --first-ledger-line: 84px;
   width: min(100%, 42rem);
   margin-top: 12px;
 }
@@ -12,6 +14,15 @@
   --staff-key-count: 9;
   --staff-lowest-note: 72px;
 }
+.score-note-board-ledger {
+  --staff-key-count: 4;
+  --staff-lowest-note: 42px;
+  --staff-top: 48px;
+  --first-ledger-line: calc(var(--staff-top) - 12px);
+  width: min(100%, 22rem);
+}
+.score-note-board-ledger .score-note-staff { height: 126px; }
+.score-note-board-ledger .score-note-keys { height: clamp(106px, 22vw, 136px); }
 .score-note-staff {
   isolation: isolate;
   position: relative;
@@ -22,31 +33,35 @@
 }
 .score-note-staff::before {
   position: absolute;
-  inset: 24px 0 auto;
+  inset: var(--staff-top) 0 auto;
   height: 49px;
   background: repeating-linear-gradient(to bottom, #637081 0 1px, transparent 1px 12px);
   content: "";
 }
-.score-staff-clef {
+.score-note-staff .score-staff-clef {
   position: absolute;
-  inset: 0 auto auto 0;
+  inset: calc(var(--staff-top) - 24px) auto auto 0;
   width: var(--clef-width);
   height: auto;
+  border-radius: 0;
 }
 .score-staff-note {
   --note-center: calc(var(--staff-lowest-note) - var(--staff-step) * 6px);
   position: relative;
   text-align: center;
 }
-.score-staff-note[data-staff-note="C4"]::before {
+.score-staff-note[data-staff-note="C4"]::before,
+.score-note-board-ledger .score-staff-note:is([data-staff-note="D4"], [data-staff-note="E4"])::before {
   position: absolute;
-  top: 84px;
+  top: var(--first-ledger-line);
   left: 50%;
   width: 23px;
-  border-top: 1px solid #637081;
+  height: 1px;
+  background: #637081;
   translate: -50%;
   content: "";
 }
+.score-note-board-ledger [data-staff-note="E4"]::before { box-shadow: 0 -12px #637081; }
 .score-staff-head {
   position: absolute;
   top: var(--note-center);

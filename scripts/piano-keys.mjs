@@ -9,6 +9,11 @@ const bassKeys = [
   ['레', 50, 'D3'], ['미', 52, 'E3'], ['파', 53, 'F3'], ['솔', 55, 'G3'], ['라', 57, 'A3'],
 ];
 const bassBlackKeys = [1, 2, 4, 5, 7, 8];
+const noteLayouts = {
+  treble: { keys: whiteKeys.slice(0, 8), blackPositions: blackKeys.filter(index => index < 8) },
+  bass: { keys: bassKeys, blackPositions: bassBlackKeys },
+  ledger: { keys: [['시', 59, 'B3'], ...whiteKeys.slice(0, 3)], blackPositions: [2, 3] },
+};
 const chords = [
   ['C', '장3화음'], ['Dm', '단3화음'], ['Em', '단3화음'], ['F', '장3화음'],
   ['G', '장3화음'], ['Am', '단3화음'], ['Bdim', '감3화음'],
@@ -37,8 +42,8 @@ export function renderPianoChordCards() {
   }).join('\n      ');
 }
 
-export function renderPianoStaffNotes(bassClef = false) {
-  const keys = bassClef ? bassKeys : whiteKeys.slice(0, 8);
+export function renderPianoStaffNotes(layout) {
+  const { keys } = noteLayouts[layout];
   return keys.map(([name, , pitch], index) =>
     `<span class="score-staff-note" data-staff-note="${pitch}" style="--staff-step:${index}">
             <span class="score-staff-head"></span>
@@ -46,14 +51,13 @@ export function renderPianoStaffNotes(bassClef = false) {
           </span>`).join('\n          ');
 }
 
-export function renderPianoNoteKeys(bassClef = false) {
-  const keys = bassClef ? bassKeys : whiteKeys.slice(0, 8);
+export function renderPianoNoteKeys(layout) {
+  const { keys, blackPositions } = noteLayouts[layout];
   const whites = keys.map(([name, midi, pitch]) =>
     `<button type="button" disabled aria-label="${name} ${pitch} 소리 듣기"
                 data-name="${name}" data-midi="${midi}" data-piano-note="${pitch}">
           <span>${name.replace('높은 ', '')}</span><span>${pitch}</span>
         </button>`);
-  const blackPositions = bassClef ? bassBlackKeys : blackKeys.filter(index => index < keys.length);
   const blacks = blackPositions.map(index =>
     `<i aria-hidden="true" style="--key-position:${index}"></i>`);
   return [...whites, ...blacks].join('\n        ');

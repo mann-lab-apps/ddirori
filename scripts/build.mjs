@@ -83,7 +83,7 @@ const sitemapLastModified = {
   'score-piano-chords': '2026-12-08',
   'score-piano-notes': '2026-12-11',
   'score-key-signatures': '2026-12-08',
-  'score-bass-clef': '2026-12-08',
+  'score-bass-clef': '2026-12-12',
   'score-note-length': '2026-12-08',
   'score-dotted-notes': '2026-12-11',
   'score-pickup-measure': '2026-12-11',
@@ -160,9 +160,11 @@ ${rows.join('\n')}
 function rewrite(html,name){
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
   html=html.replace('<!-- piano chord cards -->',renderPianoChordCards);
-  const bassClef = name === 'score-bass-clef';
-  html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(bassClef));
-  html=html.replace('<!-- piano note keys -->',()=>renderPianoNoteKeys(bassClef));
+  const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
+  html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(noteLayout));
+  html=html.replace('<!-- piano note keys -->',()=>renderPianoNoteKeys(noteLayout));
+  html=html.replace('<!-- bass ledger notes -->',()=>renderPianoStaffNotes('ledger'));
+  html=html.replace('<!-- bass ledger keys -->',()=>renderPianoNoteKeys('ledger'));
   html=html.replace('<!-- guitar string links -->',renderGuitarStringLinks);
   html=html.replace(/<!-- (guitar|violin) reference tones -->/g,(_,instrument)=>renderReferenceTones(instrument));
   html=html.replace('<!-- score sheet links -->',()=>Object.entries(sheetMusic)
