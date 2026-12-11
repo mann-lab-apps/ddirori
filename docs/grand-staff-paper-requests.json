@@ -1,0 +1,254 @@
+{
+  "search_console": [
+    {
+      "page_path": "/score/sheet-music/staff-paper/",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-11"
+    },
+    {
+      "page_path": "/score/sheet-music/staff-paper/",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-18"
+    }
+  ],
+  "ga4": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "start_date": "2026-12-09",
+        "end_date": "2026-12-11",
+        "name": "before"
+      },
+      {
+        "start_date": "2026-12-16",
+        "end_date": "2026-12-18",
+        "name": "after"
+      }
+    ],
+    "dimensions": [
+      "pagePath",
+      "eventName",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "string_filter": {
+                "match_type": 1,
+                "value": "KR",
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/sheet-music/staff-paper",
+                  "/score/sheet-music/staff-paper/",
+                  "/score/sheet-music/staff-paper/index",
+                  "/score/sheet-music/staff-paper/index.html",
+                  "/score-staff-paper.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "page_view",
+                  "score_pdf_download_click"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 500
+  },
+  "ga4_pdf_by_link": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "start_date": "2026-12-09",
+        "end_date": "2026-12-11",
+        "name": "before"
+      },
+      {
+        "start_date": "2026-12-16",
+        "end_date": "2026-12-18",
+        "name": "after"
+      }
+    ],
+    "dimensions": [
+      "pagePath",
+      "eventName",
+      "linkUrl",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "string_filter": {
+                "match_type": 1,
+                "value": "KR",
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/sheet-music/staff-paper",
+                  "/score/sheet-music/staff-paper/",
+                  "/score/sheet-music/staff-paper/index",
+                  "/score/sheet-music/staff-paper/index.html",
+                  "/score-staff-paper.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "score_pdf_download_click"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 500
+  }
+}
