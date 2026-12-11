@@ -168,8 +168,13 @@ try{
  const catalogScores=page.locator('.score-catalog-item');
  check('All published scores have distinct sheet and PDF links',
    await catalogScores.count()===Object.keys(sheetMusic).length+1 &&
-   await catalogScores.evaluateAll(rows=>rows.every(row=>row.querySelectorAll('a').length===2 &&
+   await catalogScores.evaluateAll(rows=>rows.every(row=>
      row.querySelector('.score-catalog-score') && row.querySelector('a.score-catalog-download[download]'))));
+ const noteLinks=page.locator('.score-catalog-notes');
+ check('Only scores with a practice section get a separate catalog note link',
+   await noteLinks.count()===Object.values(sheetMusic).filter(sheet=>sheet.showPracticeNotes).length &&
+   await noteLinks.evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44)) &&
+   await page.getByRole('link',{name:'바흐 평균율 1권 1번 전주곡 계이름 보기',exact:true}).count()===0);
  check('The first download is visible on mobile and all PDF targets are at least 44 px high',
    await page.locator('.score-catalog-download').first().evaluate(link=>link.getBoundingClientRect().bottom<=innerHeight) &&
    await page.locator('.score-catalog-download').evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44)));
@@ -360,6 +365,10 @@ try{
  check('The catalog downloads the existing Bach PDF by keyboard without JavaScript',
    catalogPdf.suggestedFilename()==='bach-bwv-846-prelude.pdf' &&
    await catalogPdf.failure()===null && new URL(keyboardDownloads.url()).pathname.endsWith('/'+catalogPath));
+ await keyboardDownloads.getByRole('link',{name:'징글벨 후렴 계이름 보기',exact:true}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(jinglePath+'#score-practice',base).href);
+ check('Catalog keyboard shortcut opens the existing Jingle Bells refrain without JavaScript',
+   await keyboardDownloads.locator('.score-practice-measures[start="17"] li').first().textContent()==='미 미 미');
  await keyboardDownloads.goto(new URL(carolPath,base).href);
  const bundleLink=keyboardDownloads.getByRole('link',{name:carolBundleLabel,exact:true});
  const [bundleWithoutJs]=await Promise.all([keyboardDownloads.waitForEvent('download'),bundleLink.press('Enter')]);
@@ -1134,6 +1143,19 @@ try{
      return events.length===1 && events[0][1]==='score_pdf_download_click' &&
        params.location==='catalog_download' && params.content_slug==='nabiya' &&
        params.file_name==='nabiya.pdf' && params.link_url.endsWith('/assets/nabiya.pdf');
+   }));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('.score-catalog-notes')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:'징글벨 후렴 계이름 보기',exact:true}).click();
+ check('Catalog practice navigation sends the note event with the catalog location',
+   await measured.evaluate(()=>{
+     const events=window.dataLayer.filter(([command])=>command==='event');
+     const [first,second]=events;
+     const params=second?.[2];
+     return events.length===2 && first[1]==='score_pdf_download_click' &&
+       second[1]==='score_sheet_note_names_click' && params.location==='catalog_notes' &&
+       params.content_slug==='jingle-bells' && params.link_url.endsWith('/jingle-bells/#score-practice');
    }));
  await measured.goto(new URL(staffPaperPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

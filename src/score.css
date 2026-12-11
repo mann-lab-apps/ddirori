@@ -98,20 +98,30 @@ figure{margin:0}
   min-height: 44px;
   padding: 8px 4px;
 }
-.score-catalog-download {
+.score-catalog-actions {
+  display: grid;
+  justify-items: end;
+}
+.score-catalog-download,
+.score-catalog-notes {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 10px;
-  border: 1px solid currentColor;
-  border-radius: 10px;
   color: var(--action);
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
 }
+.score-catalog-download {
+  border: 1px solid currentColor;
+  border-radius: 10px;
+}
 .score-catalog-download:hover,
-.score-catalog-download:focus-visible {
+.score-catalog-download:focus-visible,
+.score-catalog-notes:hover,
+.score-catalog-notes:focus-visible {
   text-decoration: underline;
 }
 .score-catalog-list strong {

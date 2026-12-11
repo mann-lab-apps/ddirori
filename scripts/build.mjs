@@ -100,7 +100,7 @@ const sitemapLastModified = {
   'score-violin-tuning': '2026-12-08',
   'score-bpm': '2026-12-03',
   'score-metronome': '2026-12-03',
-  'score-catalog': '2026-12-08',
+  'score-catalog': '2026-12-11',
   'score-chopsticks': '2026-12-11',
   'score-canon-in-d': '2026-12-08',
   'score-staff-paper': '2026-12-08',
@@ -175,15 +175,23 @@ function rewrite(html,name){
         const slug=escapeHtml(sheet.slug);
         const pdfFile=escapeHtml(sheet.pdfFile??`${sheet.slug}.pdf`);
         const details=sheet.catalogDetails??`${sheet.credits} · ${sheet.measures}마디 · ${sheet.meter}박자`;
+        const notesLabel=sheet.practiceShortcut??'계이름 보기';
+        const notes=sheet.showPracticeNotes ? `
+            <a class="score-catalog-notes" href="./${route}.html#score-practice"
+               data-track-event="score_sheet_note_names_click" data-track-location="catalog_notes"
+               data-track-content-type="score" data-track-content-slug="${slug}"
+               aria-label="${title} ${escapeHtml(notesLabel)}">${escapeHtml(notesLabel)}</a>` : '';
         return `<li class="score-catalog-item">
           <a class="score-catalog-score" href="./${route}.html">
             <strong>${title}</strong>
             <span>${escapeHtml(details)}</span>
           </a>
-          <a class="score-catalog-download" href="./assets/${pdfFile}" download data-track-early-download
-             data-track-event="score_pdf_download_click" data-track-location="catalog_download"
-             data-track-content-type="score" data-track-content-slug="${slug}"
-             data-track-file="${pdfFile}" aria-label="${title} PDF 받기">PDF 받기</a>
+          <div class="score-catalog-actions">
+            <a class="score-catalog-download" href="./assets/${pdfFile}" download data-track-early-download
+               data-track-event="score_pdf_download_click" data-track-location="catalog_download"
+               data-track-content-type="score" data-track-content-slug="${slug}"
+               data-track-file="${pdfFile}" aria-label="${title} PDF 받기">PDF 받기</a>${notes}
+          </div>
         </li>`;
       })
       .join('\n        '));

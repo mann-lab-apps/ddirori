@@ -61,6 +61,14 @@ assert.deepEqual(catalogPdfs.sort(), [
   ...sheetMusic.map(([,sheet])=>`${base}/assets/${sheet.slug}.pdf`),
   `${base}/assets/bach-bwv-846-prelude.pdf`,
 ].sort(), 'The catalog links each published PDF exactly once');
+const catalogNotes=[...catalog.matchAll(/class="score-catalog-notes" href="([^"]+)"\s+data-track-event="score_sheet_note_names_click" data-track-location="catalog_notes"/g)].map(([,href])=>href);
+const catalogPracticeSheets=sheetMusic.filter(([,sheet])=>sheet.showPracticeNotes);
+assert.deepEqual(catalogNotes.sort(),catalogPracticeSheets.map(([,sheet])=>`${base}/${catalogPath}${sheet.slug}/#score-practice`).sort());
+for (const [,sheet] of catalogPracticeSheets) {
+ const detail=fs.readFileSync(path.join(dist,catalogPath,sheet.slug,'index.html'),'utf8');
+ assert(detail.includes('id="score-practice"') && detail.includes('class="score-practice-measures"'), `${sheet.slug} has the practice destination`);
+}
+assert(catalog.includes('aria-label="징글벨 후렴 계이름 보기"'));
 const beginner = catalog.match(/<section[^>]+aria-labelledby="beginner-scores"[\s\S]*?<\/section>/)?.[0] ?? '';
 for (const slug of ['nabiya', 'twinkle-twinkle', 'jingle-bells', 'gohyangui-bom']) {
   assert(beginner.includes(`href="${base}/${catalogPath}${slug}/"`), `Beginners can open ${slug}`);
