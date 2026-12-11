@@ -461,6 +461,16 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
    assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),
      ['파♯′ 미′ 레′ 도♯′', '시 라 시 도♯′', '레′ 도♯′ 시 라', '솔 파♯ 솔 미']);
  }
+ if (slug === 'angels-we-have-heard-on-high') {
+   const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
+   assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[
+     '미 미 미 솔','솔 파 미','미 레 미 솔','미 레 도',
+     '미 미 미 솔','솔 파 미','미 레 미 솔','미 레 도',
+     '솔 라 솔 파 미','파 솔 파 미 레','미 파 미 레 도','레 솔↓ 솔↓',
+     '도 레 미 파','미 레','도','앞 음 유지 쉼',
+   ]);
+   assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+ }
  if (slug === 'jingle-bells') {
    const refrain=page.match(/<ol class="score-practice-measures" start="17">([\s\S]+?)<\/ol>/)?.[1]??'';
    assert.deepEqual([...refrain.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[

@@ -449,6 +449,15 @@ try{
    elisePracticeNotes.length===9 && elisePracticeNotes[0]==='미′ 레♯′' &&
    elisePracticeNotes[1]==='미′ 레♯′ 미′ 시 레′ 도′' && elisePracticeNotes[2]==='라 쉼 도 미 라' &&
    elisePracticeNotes.at(-1)==='라' && await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
+ await keyboardDownloads.goto(new URL(angelsPath,base).href);
+ await keyboardDownloads.getByRole('link',{name:'계이름 16마디 보기'}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(angelsPath+'#score-practice',base).href);
+ const angelsPracticeNotes=await keyboardDownloads.locator('.score-practice-measures li').allTextContents();
+ check('Angels practice notes reach the Gloria and sustain the tied final note without JavaScript',
+   angelsPracticeNotes.length===16 && angelsPracticeNotes[0]==='미 미 미 솔' &&
+   angelsPracticeNotes[8]==='솔 라 솔 파 미' && angelsPracticeNotes[11]==='레 솔↓ 솔↓' &&
+   angelsPracticeNotes[14]==='도' && angelsPracticeNotes[15]==='앞 음 유지 쉼' &&
+   await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
  await keyboardDownloads.goto(new URL(staffPaperPath,base).href);
  const paperLink=keyboardDownloads.getByRole('link',{name:staffPaperLabel,exact:true});
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);

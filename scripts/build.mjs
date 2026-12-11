@@ -112,7 +112,7 @@ const sitemapLastModified = {
   'score-fur-elise': '2026-12-11',
   'score-happy-birthday': '2026-12-11',
   'score-silent-night': '2026-12-11',
-  'score-angels-we-have-heard-on-high': '2026-12-07',
+  'score-angels-we-have-heard-on-high': '2026-12-11',
   'score-joy-to-the-world': '2026-12-11',
   'score-hometown-spring': '2026-12-08',
   'score-arirang': '2026-12-11',
@@ -145,6 +145,7 @@ function renderPracticeNotes(sheet){
     const labels=measure.voices[0].events.map(event=>{
       if(event.type==='rest') return '쉼';
       const label=event.type==='note' && event.lyrics?.[0]?.text;
+      if(!label && event.type==='note' && event.ties?.stop===true) return '앞 음 유지';
       if(!label) throw Error(`Missing practice note in ${sheet.slug} measure ${measure.number}`);
       return escapeHtml(label);
     });
