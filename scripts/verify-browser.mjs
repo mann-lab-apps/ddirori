@@ -16,6 +16,7 @@ const notesPath='score/guides/piano-notes/';
 const bassPath='score/guides/bass-clef/';
 const signaturesPath='score/guides/key-signatures/';
 const noteLengthPath='score/guides/note-length/';
+const dottedNotesPath='score/guides/dotted-notes/';
 const pickupPath='score/guides/pickup-measure/';
 const tripletsPath='score/guides/triplets/';
 const compoundMeterPath='score/guides/compound-meter/';
@@ -46,7 +47,7 @@ const chopsticksPath='score/sheet-music/chopsticks/';
 const canonPath='score/sheet-music/canon-in-d/';
 const birthdayPath='score/sheet-music/happy-birthday/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -60,7 +61,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-pickup-measure':pickupPath,'score-triplets':tripletsPath,'score-compound-meter':compoundMeterPath,'score-rests':restsPath,'score-dynamics':dynamicsPath,'score-articulation':articulationPath,'score-ties-and-slurs':tiesAndSlursPath,'score-repeat-signs':repeatPath,'score-jump-signs':jumpPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-violin-tuning':violinPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-dotted-notes':dottedNotesPath,'score-pickup-measure':pickupPath,'score-triplets':tripletsPath,'score-compound-meter':compoundMeterPath,'score-rests':restsPath,'score-dynamics':dynamicsPath,'score-articulation':articulationPath,'score-ties-and-slurs':tiesAndSlursPath,'score-repeat-signs':repeatPath,'score-jump-signs':jumpPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-violin-tuning':violinPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -72,7 +73,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
@@ -404,6 +405,13 @@ try{
    await noJs.locator('figure img[src$="fur-elise.png"]').evaluate(img=>img.complete && img.naturalWidth>0) &&
    (await noJs.locator('.score-pickup-count strong').allTextContents()).join(' ')==='셋 하나 둘 셋' &&
    await noJs.locator('audio[data-guide-sample][controls]:not([autoplay])').isVisible());
+ await noJs.getByRole('link',{name:'음표 길이와 박자 읽기'}).click();
+ await noJs.getByRole('link',{name:'점음표 박자 비교하기'}).click();
+ await noJs.waitForURL(new URL(dottedNotesPath,base).href);
+ check('Dotted note values, Studio excerpt and comparison audio work without JavaScript',
+   (await noJs.locator('.score-dotted-table tbody td:last-child').allTextContents()).join(' ')==='3박 1박 반 ¾박' &&
+   await noJs.locator('.score-dotted-excerpt img').evaluate(img=>img.complete && img.naturalWidth>0) &&
+   await noJs.locator('audio[data-guide-sample][controls]:not([autoplay])').count()===2);
  await noJs.goto(new URL(tripletsPath,base).href);
  check('Triplet notation, audio and practice links are present without JavaScript',
    await noJs.locator('.score-triplets-bracket').textContent()==='3' &&
@@ -689,6 +697,30 @@ try{
      events[0][1]==='score_pickup_sample_play' && events[0][2].key==='fur-elise' &&
      events[1][1]==='score_pickup_sheet_click' && events[1][2].content_slug==='fur-elise' &&
      events.every(([, , params])=>params.location==='pickup_guide');
+ }));
+ await measured.goto(new URL(dottedNotesPath,'https://ddirori.com/').href);
+ await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ for(const name of ['half','dotted-half']){
+   const example=measured.locator('audio[data-guide-sample="'+name+'"]');
+   await example.click({position:{x:18,y:24}});
+   await measured.waitForFunction(key=>{
+     const audio=document.querySelector('audio[data-guide-sample="'+key+'"]');
+     return audio.currentTime>0 && audio.duration===3 && !audio.paused;
+   },name);
+   await example.evaluate(audio=>audio.dispatchEvent(new Event('playing')));
+ }
+ check('Dotted note comparison pauses the previous example',
+   await measured.locator('[data-guide-sample="half"]').evaluate(audio=>audio.paused));
+ await measured.evaluate(()=>document.addEventListener('click',event=>{
+   if(event.target.closest('a[data-track-event]')) event.preventDefault();
+ }));
+ await measured.getByRole('link',{name:'고향의 봄 악보와 무료 PDF'}).click();
+ check('Dotted guide records each playback once and the song page link',await measured.evaluate(()=>{
+   const events=window.dataLayer.filter(([command])=>command==='event');
+   return events.length===3 &&
+     events.slice(0,2).map(([,name,params])=>name==='score_dotted_notes_sample_play' && params.key).join(',')==='half,dotted-half' &&
+     events[2][1]==='score_dotted_notes_sheet_click' && events[2][2].content_slug==='gohyangui-bom' &&
+     events.every(([, , params])=>params.location==='dotted_notes_guide');
  }));
  await measured.goto(new URL(tripletsPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

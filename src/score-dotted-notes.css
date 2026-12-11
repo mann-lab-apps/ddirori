@@ -1,0 +1,93 @@
+.score-dotted-table {
+  width: min(100%, 560px);
+  border-collapse: collapse;
+}
+
+.score-dotted-table :is(th, td) {
+  padding: 10px 9px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.score-dotted-table thead {
+  background: var(--surface-muted);
+}
+
+.score-dotted-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 850px;
+}
+
+.score-dotted-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.score-dotted-card h3 {
+  margin: 0;
+}
+
+.score-dotted-card audio {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.score-dotted-beats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.score-dotted-beats :is(b, span) {
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.score-dotted-beats b {
+  color: #10497b;
+  background: var(--selection);
+}
+
+.score-dotted-figure {
+  max-width: 240px;
+  margin: 20px 0;
+}
+
+.score-dotted-excerpt {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 100 / 52;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.score-dotted-excerpt img {
+  position: absolute;
+  top: 0;
+  left: -413%;
+  width: 530%;
+  height: auto;
+  max-width: none;
+  transform: translateY(-9.75%);
+}
+
+.score-dotted-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .score-dotted-examples {
+    grid-template-columns: 1fr;
+  }
+}

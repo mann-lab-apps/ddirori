@@ -43,4 +43,5 @@ export function buildRestPracticeAudio(hometownScorePath, directory) {
   }
   renderExercise([[0, 1, 67], [2, .5, 64], [3, 1, 60]], path.join(directory, 'rest-practice-80.wav'));
   renderExercise([[0, 3, 74]], path.join(directory, 'hometown-spring-rest-80.wav'));
+  renderExercise([[0, 2, 74]], path.join(directory, 'hometown-spring-half-note-80.wav'));
 }
