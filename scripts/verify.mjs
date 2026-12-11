@@ -365,6 +365,16 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
  assert.equal(fs.readFileSync(path.join(dist,'assets',slug+'.pdf')).subarray(0,5).toString(),'%PDF-');
  const preview = fs.readFileSync(path.join(dist,'assets',slug+'.png'));
  assert.deepEqual([preview.readUInt32BE(16),preview.readUInt32BE(20)],[width,height],`${slug} image dimensions`);
+ if (slug === 'twinkle-twinkle') {
+   const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
+   const rows=[...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]);
+   assert.deepEqual(rows,[
+     '도 도 솔 솔','라 라 솔','파 파 미 미','레 레 도',
+     '솔 솔 파 파','미 미 레','솔 솔 파 파','미 미 레',
+     '도 도 솔 솔','라 라 솔','파 파 미 미','레 레 도',
+   ]);
+   assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+ }
  if (slug === 'nabiya') {
    const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
    assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[

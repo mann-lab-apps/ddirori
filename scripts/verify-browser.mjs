@@ -391,6 +391,14 @@ try{
    await nabiyaNotes.count()===16 && await nabiyaNotes.first().textContent()==='솔 미 미' &&
    await nabiyaNotes.nth(7).textContent()==='도 쉼' && await nabiyaNotes.last().textContent()==='도' &&
    await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
+ await keyboardDownloads.goto(new URL(twinklePath,base).href);
+ await keyboardDownloads.getByRole('link',{name:'계이름 12마디 보기'}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(twinklePath+'#score-practice',base).href);
+ const twinkleNotes=await keyboardDownloads.locator('.score-practice-measures li').allTextContents();
+ check('Twinkle Twinkle shows all twelve measures and the returning first phrase without JavaScript',
+   twinkleNotes.length===12 && twinkleNotes[0]==='도 도 솔 솔' &&
+   twinkleNotes.slice(0,4).every((text,i)=>text===twinkleNotes[i+8]) &&
+   await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
  await keyboardDownloads.goto(new URL(staffPaperPath,base).href);
  const paperLink=keyboardDownloads.getByRole('link',{name:staffPaperLabel,exact:true});
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);
@@ -1113,8 +1121,9 @@ try{
        events[1][2].link_url==='https://apps.apple.com/kr/app/id6808164371' &&
        events.every(args=>args[2].content_slug===slug);
    },slug));
-   if(['gohyangui-bom','jingle-bells','nabiya'].includes(slug)){
-     const shortcut=slug==='jingle-bells' ? '후렴 계이름 보기' : '계이름 16마디 보기';
+   const sheet=Object.values(sheetMusic).find(sheet=>sheet.slug===slug);
+   if(sheet?.showPracticeNotes){
+     const shortcut=sheet.practiceShortcut ?? `계이름 ${sheet.measures}마디 보기`;
      await measured.getByRole('link',{name:shortcut}).click();
      check(`${slug} note shortcut sends one event with its own location`,
        await measured.evaluate(sheetSlug=>{
