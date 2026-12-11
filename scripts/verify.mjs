@@ -423,6 +423,14 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
    assert.deepEqual(staff[0].timeSignature,{beats:3,beatType:4});
    assert.deepEqual(staff[0].voices[0].events[0].pitches,[{step:'F',octave:4},{step:'G',octave:4}]);
    assert(page.includes('두 손 연습 · 첫 16마디'));
+   const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
+   assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[
+     '파·솔 파·솔 파·솔','파·솔 파·솔 파·솔','미·솔 미·솔 미·솔','미·솔 미·솔 미·솔',
+     '레·시 레·시 레·시','레·시 레·시 레·시','도·도′ 도·도′ 도·도′','도·도′ 레·시 미·라',
+     '파·솔 파·솔 파·솔','파·솔 파·솔 파·솔','미·솔 미·솔 미·솔','미·솔 미·솔 미·솔',
+     '레·시 레·시 레·시','레·시 레·시 레·시','도·도′ 솔 미','도 쉼 도′·미′',
+   ]);
+   assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
  }
  if (slug === 'canon-in-d') {
    const {score,pages}=JSON.parse(fs.readFileSync(path.join(dist,'assets/studio-scores/canon-in-d.json'),'utf8'));

@@ -101,7 +101,7 @@ const sitemapLastModified = {
   'score-bpm': '2026-12-03',
   'score-metronome': '2026-12-03',
   'score-catalog': '2026-12-08',
-  'score-chopsticks': '2026-12-08',
+  'score-chopsticks': '2026-12-11',
   'score-canon-in-d': '2026-12-08',
   'score-staff-paper': '2026-12-08',
   'score-christmas-carols': '2026-12-07',

@@ -425,6 +425,15 @@ try{
    await birthdayPracticeNotes.count()===9 && await birthdayPracticeNotes.first().textContent()==='솔 솔' &&
    await birthdayPracticeNotes.nth(5).textContent()==='솔′ 미′ 도′' && await birthdayPracticeNotes.last().textContent()==='도′' &&
    await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
+ await keyboardDownloads.goto(new URL(chopsticksPath,base).href);
+ await keyboardDownloads.getByRole('link',{name:'계이름 16마디 보기'}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(chopsticksPath+'#score-practice',base).href);
+ const chopsticksPracticeNotes=keyboardDownloads.locator('.score-practice-measures li');
+ check('Chopsticks shows the note pairs and final rest without JavaScript',
+   await chopsticksPracticeNotes.count()===16 && await chopsticksPracticeNotes.first().textContent()==='파·솔 파·솔 파·솔' &&
+   await chopsticksPracticeNotes.nth(7).textContent()==='도·도′ 레·시 미·라' &&
+   await chopsticksPracticeNotes.last().textContent()==='도 쉼 도′·미′' &&
+   await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
  await keyboardDownloads.goto(new URL(staffPaperPath,base).href);
  const paperLink=keyboardDownloads.getByRole('link',{name:staffPaperLabel,exact:true});
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);
