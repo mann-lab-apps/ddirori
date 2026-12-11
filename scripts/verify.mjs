@@ -274,6 +274,12 @@ const guitar = fs.readFileSync(path.join(dist,guitarPath,'index.html'),'utf8');
 assert.equal((guitar.match(/<audio controls preload="none"/g) || []).length, 6);
 assert(guitar.includes('data-track-location="guitar_tuning_guide"'));
 assert(guitar.includes(`href="${base}/${violinPath}"`));
+const guitarLinks=[...guitar.matchAll(/href="#string-(\d)" data-track-event="score_guitar_string_jump"[^]*?<strong>([^<]+)<\/strong>/g)]
+  .map(([,number,label])=>[number,label]);
+assert.deepEqual(guitarLinks,[['6','낮은 미 E2'],['5','라 A2'],['4','레 D3'],['3','솔 G3'],['2','시 B3'],['1','높은 미 E4']]);
+for (const [number] of guitarLinks) {
+  assert(guitar.includes('id="string-'+number+'" tabindex="-1"'));
+}
 const violin = fs.readFileSync(path.join(dist,violinPath,'index.html'),'utf8');
 assert.equal((violin.match(/<audio controls preload="none"/g) || []).length, 4);
 assert(violin.includes('data-track-location="violin_tuning_guide"'));

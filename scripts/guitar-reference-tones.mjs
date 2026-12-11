@@ -20,9 +20,20 @@ function tunings(instrument) {
   }));
 }
 
+export function renderGuitarStringLinks() {
+  return tunings('guitar').map(({ pitch, name, number }) => `<li>
+          <a href="#string-${number}" data-track-event="score_guitar_string_jump"
+             data-track-location="guitar_string_summary" data-track-content-type="score"
+             data-track-content-slug="guitar-string-${number}">
+            <span>${number}번 줄</span>
+            <strong>${name} ${pitch}</strong>
+          </a>
+        </li>`).join('\n        ');
+}
+
 export function renderReferenceTones(instrument) {
   return tunings(instrument).map(({ pitch, name, frequency, number, file }) => `<li class="score-guitar-tone">
-          <h3 id="string-${number}">${number}번 줄 <strong>${pitch}</strong> <span>${name}</span></h3>
+          <h3 id="string-${number}"${instrument === 'guitar' ? ' tabindex="-1"' : ''}>${number}번 줄 <strong>${pitch}</strong> <span>${name}</span></h3>
           <p class="caption">${frequency.toFixed(2)} Hz</p>
           <audio controls preload="none" src="./assets/${instrument}-tuning/${file}"
                  aria-labelledby="string-${number}" data-${instrument}-tone="${pitch}"></audio>

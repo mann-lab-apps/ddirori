@@ -578,6 +578,11 @@ try{
  await noJs.goto(new URL(guitarPath,base).href);
  check('The six guitar pitches have native, non-autoplay audio controls without JavaScript',
    await noJs.locator('audio[controls][preload="none"]:not([autoplay])').count()===6);
+ await noJs.getByRole('link',{name:'1번 줄 높은 미 E4',exact:true}).press('Enter');
+ await noJs.waitForURL(new URL(guitarPath+'#string-1',base).href);
+ check('The high E shortcut focuses its own audio heading without JavaScript',
+   await noJs.locator('#string-1').evaluate(heading=>heading===document.activeElement) &&
+   await noJs.locator('audio[data-guitar-tone="E4"]').evaluate(audio=>audio.paused));
  await noJs.goto(new URL(bpmPath,base).href);
  check('Without JavaScript the BPM instructions and metronome link remain available',
    await noJs.getByRole('button',{name:'박에 맞춰 누르기'}).isDisabled() &&
@@ -1126,6 +1131,10 @@ try{
    }));
  await measured.goto(new URL(guitarPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.getByRole('link',{name:'6번 줄 낮은 미 E2',exact:true}).click();
+ await measured.waitForURL(new URL(guitarPath+'#string-6','https://ddirori.com/').href);
+ check('A string shortcut reaches the low E player and leaves playback paused',
+   await measured.locator('audio[data-guitar-tone="E2"]').evaluate(audio=>audio.paused));
  await measured.locator('[data-guitar-tone="E2"]').click({position:{x:18,y:24}});
  await measured.waitForFunction(()=>document.querySelector('[data-guitar-tone="E2"]').currentTime>0);
  await measured.locator('[data-guitar-tone="A2"]').click({position:{x:18,y:24}});
@@ -1135,13 +1144,15 @@ try{
    if(event.target.closest('a[data-track-event]'))event.preventDefault();
  }));
  await measured.getByRole('link',{name:'App Store에서 띠로리 스코어 받기'}).click();
- check('Guitar reference listening and App Store clicks emit one event per action',await measured.evaluate(()=>{
+ check('Guitar shortcuts, listening and App Store clicks emit one event per action',await measured.evaluate(()=>{
    const events=window.dataLayer.filter(([command])=>command==='event');
-   return events.length===3 &&
-     events[0][1]==='score_guitar_reference_play' && events[0][2].key==='E2' &&
-     events[1][1]==='score_guitar_reference_play' && events[1][2].key==='A2' &&
-     events[2][1]==='score_store_click' && events[2][2].link_url.endsWith('/id6808164371') &&
-     events.every(([, , params])=>params.location==='guitar_tuning_guide');
+   return events.length===4 &&
+     events[0][1]==='score_guitar_string_jump' && events[0][2].location==='guitar_string_summary' &&
+     events[0][2].content_slug==='guitar-string-6' && events[0][2].link_url.endsWith('/guitar-tuning/#string-6') &&
+     events[1][1]==='score_guitar_reference_play' && events[1][2].key==='E2' &&
+     events[2][1]==='score_guitar_reference_play' && events[2][2].key==='A2' &&
+     events[3][1]==='score_store_click' && events[3][2].link_url.endsWith('/id6808164371') &&
+     events.slice(1).every(([, , params])=>params.location==='guitar_tuning_guide');
  }));
  await measured.goto(new URL(violinPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));

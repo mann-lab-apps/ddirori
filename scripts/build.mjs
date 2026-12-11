@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { buildLessonAudio } from './build-lesson-audio.mjs';
 import { renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes } from './piano-keys.mjs';
-import { buildReferenceAudio, renderReferenceTones } from './guitar-reference-tones.mjs';
+import { buildReferenceAudio, renderGuitarStringLinks, renderReferenceTones } from './guitar-reference-tones.mjs';
 import path from 'node:path';
 import { buildHometownRhythmAudio } from './note-length-audio.mjs';
 import { buildPianoPedalAudio } from './piano-pedal-audio.mjs';
@@ -96,7 +96,7 @@ const sitemapLastModified = {
   'score-repeat-signs': '2026-12-10',
   'score-jump-signs': '2026-12-11',
   'score-piano-pedal': '2026-12-08',
-  'score-guitar-tuning': '2026-12-03',
+  'score-guitar-tuning': '2026-12-12',
   'score-violin-tuning': '2026-12-08',
   'score-bpm': '2026-12-03',
   'score-metronome': '2026-12-11',
@@ -163,6 +163,7 @@ function rewrite(html,name){
   const bassClef = name === 'score-bass-clef';
   html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(bassClef));
   html=html.replace('<!-- piano note keys -->',()=>renderPianoNoteKeys(bassClef));
+  html=html.replace('<!-- guitar string links -->',renderGuitarStringLinks);
   html=html.replace(/<!-- (guitar|violin) reference tones -->/g,(_,instrument)=>renderReferenceTones(instrument));
   html=html.replace('<!-- score sheet links -->',()=>Object.entries(sheetMusic)
     .filter(([route])=>route!==name)

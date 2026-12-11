@@ -4,6 +4,38 @@
 .score-guitar-guide :is(#guitar-reference-tones, #violin-reference-tones) + p {
   margin-top: 8px;
 }
+.score-guitar-summary {
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.score-guitar-string-links {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 44rem;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.score-guitar-string-links a {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-muted);
+  text-align: center;
+  line-height: 1.35;
+}
+.score-guitar-string-links a:hover { border-color: var(--action); }
+.score-guitar-string-links span { font-size: 13px; }
+.score-guitar-string-links strong { color: var(--action); font-size: 15px; }
+.score-guitar-tone:has(h3:target) { border-color: var(--action); }
+@media (max-width: 620px) {
+  .score-guitar-string-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .score-guitar-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
