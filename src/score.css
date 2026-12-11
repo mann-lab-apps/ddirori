@@ -214,11 +214,9 @@ figure{margin:0}
 .score-metronome-panel .actions { gap: 10px; }
 .score-metronome-panel .caption { margin-top: 14px; }
 .score-metronome-presets {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+  margin-top: 14px;
 }
-.score-metronome-presets .actions { margin-top: 8px; }
+.score-metronome-presets .actions { margin-top: 6px; }
 .score-metronome .score-guide-step h3 { margin-top: 24px; }
 
 
