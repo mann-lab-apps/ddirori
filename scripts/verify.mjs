@@ -387,6 +387,14 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
    ]);
    assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
  }
+ if (slug === 'ode-to-joy') {
+   const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
+   assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[
+     '미 파 솔','솔 파 미 레','도 레 미','미 레 레','미 파 솔','솔 파 미 레','도 레 미','레 도 도',
+     '레 미 도','레 미 파 미 도','레 미 파 미 레','도 레 솔↓ 미','앞 음 유지 미 파 솔','솔 파 미 레','도 레 미','레 도 도',
+   ]);
+   assert(page.includes('<meta property="og:image" content="https://ddirori.com/assets/ode-to-joy.png">'));
+ }
  if (slug === 'joy-to-the-world') {
    const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
    assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[

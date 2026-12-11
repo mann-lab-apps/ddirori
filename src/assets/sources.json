@@ -311,5 +311,18 @@
     "asset": "chopsticks-fine-source.png",
     "source": "https://commons.wikimedia.org/wiki/File:The_Celebrated_Chop_Waltz_(Solo),_1877,_p.1.png",
     "kind": "Crop of the 1877 piano solo engraving showing the Fine indication."
+  },
+  {
+    "asset": "ode-to-joy.pdf",
+    "source": "docs/scores/ode-to-joy.musicxml",
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "reference": "https://commons.wikimedia.org/wiki/File:IMSLP61853-PMLP01607-Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van),_IV._Presto.pdf",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5",
+    "notes": "Beethoven Symphony No. 9, fourth movement, 1863 Breitkopf & Härtel score, pp. 181–182. First sixteen measures of the cello theme transposed from D to C major for right hand."
+  },
+  {
+    "asset": "ode-to-joy.png",
+    "source": "ode-to-joy.pdf",
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   }
 ]

@@ -115,7 +115,12 @@
                 "/score/sheet-music/canon-in-d/",
                 "/score/sheet-music/canon-in-d/index",
                 "/score/sheet-music/canon-in-d/index.html",
-                "/score-canon-in-d.html"
+                "/score-canon-in-d.html",
+                "/score/sheet-music/ode-to-joy",
+                "/score/sheet-music/ode-to-joy/",
+                "/score/sheet-music/ode-to-joy/index",
+                "/score/sheet-music/ode-to-joy/index.html",
+                "/score-ode-to-joy.html"
               ],
               "case_sensitive": true
             }

@@ -39,6 +39,7 @@ const carolPath='score/sheet-music/christmas-carols/';
 const carolBundleFile='christmas-carols-piano-collection.pdf';
 const carolBundleLabel='캐럴 4곡 PDF 한 번에 받기';
 const joyPath='score/sheet-music/joy-to-the-world/';
+const odePath='score/sheet-music/ode-to-joy/';
 const angelsPath='score/sheet-music/angels-we-have-heard-on-high/';
 const metronomePath='score/tools/metronome/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
@@ -260,6 +261,14 @@ try{
  ]);
  check('The catalog downloads the birthday practice PDF directly',
    birthdayPdf.suggestedFilename()==='happy-birthday.pdf' && await birthdayPdf.failure()===null);
+ await page.locator('.score-catalog-score').filter({hasText:'환희의 송가'}).click();
+ await page.waitForURL(new URL(odePath,base).href);
+ await page.frameLocator('.studio-sheet-frame').locator('.vf-notehead').first().waitFor();
+ const odeViewerNotes=await page.frameLocator('.studio-sheet-frame').locator('.notation-lyric').allTextContents();
+ check('Ode to Joy opens with 56 Korean note attacks in the Studio viewer',
+   odeViewerNotes.length===56 && odeViewerNotes.slice(0,3).join(' ')==='미 파 솔' &&
+   odeViewerNotes.includes('솔↓') && odeViewerNotes.slice(-3).join(' ')==='레 도 도');
+ await page.goto(new URL(catalogPath,base).href);
  await page.locator('.score-catalog-score').filter({hasText:'생일 축하합니다'}).click();
  await page.waitForURL(new URL(birthdayPath,base).href);
  await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
@@ -469,6 +478,13 @@ try{
    angelsPracticeNotes[8]==='솔 라 솔 파 미' && angelsPracticeNotes[11]==='레 솔↓ 솔↓' &&
    angelsPracticeNotes[14]==='도' && angelsPracticeNotes[15]==='앞 음 유지 쉼' &&
    await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
+ await keyboardDownloads.goto(new URL(catalogPath,base).href);
+ await keyboardDownloads.getByRole('link',{name:'환희의 송가 계이름 보기',exact:true}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(odePath+'#score-practice',base).href);
+ const odeNotes=await keyboardDownloads.locator('.score-practice-measures li').allTextContents();
+ check('Ode to Joy displays the original phrasing and tied note from the catalog shortcut',
+   odeNotes.length===16 && odeNotes[0]==='미 파 솔' && odeNotes[11]==='도 레 솔↓ 미' &&
+   odeNotes[12]==='앞 음 유지 미 파 솔' && odeNotes.at(-1)==='레 도 도');
  await keyboardDownloads.goto(new URL(staffPaperPath,base).href);
  const paperLink=keyboardDownloads.getByRole('link',{name:staffPaperLabel,exact:true});
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);
@@ -1237,7 +1253,7 @@ try{
        params.location==='carol_collection' && params.content_slug==='christmas-carols' &&
        params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
    },carolBundleFile));
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[silentNightPath,'silent-night'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[silentNightPath,'silent-night'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world'],[odePath,'ode-to-joy']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{
