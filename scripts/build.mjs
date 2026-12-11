@@ -113,7 +113,7 @@ const sitemapLastModified = {
   'score-happy-birthday': '2026-12-11',
   'score-silent-night': '2026-12-11',
   'score-angels-we-have-heard-on-high': '2026-12-07',
-  'score-joy-to-the-world': '2026-12-07',
+  'score-joy-to-the-world': '2026-12-11',
   'score-hometown-spring': '2026-12-08',
   'score-arirang': '2026-12-11',
 };

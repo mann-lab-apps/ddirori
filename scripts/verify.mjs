@@ -365,6 +365,15 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
  assert.equal(fs.readFileSync(path.join(dist,'assets',slug+'.pdf')).subarray(0,5).toString(),'%PDF-');
  const preview = fs.readFileSync(path.join(dist,'assets',slug+'.png'));
  assert.deepEqual([preview.readUInt32BE(16),preview.readUInt32BE(20)],[width,height],`${slug} image dimensions`);
+ if (slug === 'joy-to-the-world') {
+   const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
+   assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[
+     '도′ 시 라','솔 파','미 레','도 솔','라 라','시 시','도′ 도′','도′ 시 라 솔','솔 파 미 도′',
+     '도′ 시 라 솔','솔 파 미 미','미 미 미 미 파','솔 파 미','레 레 레 레 미','파 미 레',
+     '도 도′ 라','솔 파 미 파','미 레','도',
+   ]);
+   assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+ }
  if (slug === 'happy-birthday') {
    const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
    assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[

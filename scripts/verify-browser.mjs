@@ -434,6 +434,13 @@ try{
    await chopsticksPracticeNotes.nth(7).textContent()==='도·도′ 레·시 미·라' &&
    await chopsticksPracticeNotes.last().textContent()==='도 쉼 도′·미′' &&
    await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
+ await keyboardDownloads.goto(new URL(joyPath,base).href);
+ await keyboardDownloads.getByRole('link',{name:'계이름 19마디 보기'}).press('Enter');
+ await keyboardDownloads.waitForURL(new URL(joyPath+'#score-practice',base).href);
+ const joyPracticeNotes=await keyboardDownloads.locator('.score-practice-measures li').allTextContents();
+ check('Joy to the World shows all nineteen measures and its descending melody without JavaScript',
+   joyPracticeNotes.length===19 && joyPracticeNotes.slice(0,3).join(' ')==='도′ 시 라 솔 파 미 레' &&
+   joyPracticeNotes.at(-1)==='도' && await keyboardDownloads.getByRole('link',{name:'무료 PDF 받기'}).isVisible());
  await keyboardDownloads.goto(new URL(staffPaperPath,base).href);
  const paperLink=keyboardDownloads.getByRole('link',{name:staffPaperLabel,exact:true});
  const [staffPaper]=await Promise.all([keyboardDownloads.waitForEvent('download'),paperLink.press('Enter')]);
