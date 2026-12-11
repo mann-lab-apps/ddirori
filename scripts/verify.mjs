@@ -365,6 +365,16 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
  assert.equal(fs.readFileSync(path.join(dist,'assets',slug+'.pdf')).subarray(0,5).toString(),'%PDF-');
  const preview = fs.readFileSync(path.join(dist,'assets',slug+'.png'));
  assert.deepEqual([preview.readUInt32BE(16),preview.readUInt32BE(20)],[width,height],`${slug} image dimensions`);
+ if (slug === 'arirang') {
+   const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
+   assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[
+     '솔 솔 라 솔 라','도 도 레 도 레','미 레 미 도 라','솔 솔 라 솔 라',
+     '도 도 레 도 레','미 레 도 라 솔 라','도 도 레 도','도',
+     '솔′ 솔′ 솔′','솔′ 미 레','미 레 미 도 라','솔 솔 라 솔 라',
+     '도 도 레 도 레','미 레 도 라 솔 라','도 도 레 도','도',
+   ]);
+   assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+ }
  if (slug === 'twinkle-twinkle') {
    const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
    const rows=[...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]);
