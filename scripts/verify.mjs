@@ -547,7 +547,10 @@ assert(carols.includes(`href="${base}/${catalogPath}"`));
 assert(carols.includes(`href="${base}/assets/christmas-carols-piano-collection.pdf" download data-track-early-download`));
 assert(carols.includes('data-track-event="score_pdf_download_click" data-track-location="carol_collection"'));
 assert(carols.includes('data-track-content-slug="christmas-carols"'));
-assert.equal(fs.readFileSync(path.join(dist,'assets','christmas-carols-piano-collection.pdf')).subarray(0,5).toString(),'%PDF-');
+assert(carols.includes('캐럴 5곡 PDF 한 번에 받기') && carols.includes('A4 6쪽'));
+const carolBundle = fs.readFileSync(path.join(dist,'assets','christmas-carols-piano-collection.pdf'));
+assert.equal(carolBundle.subarray(0,5).toString(),'%PDF-');
+assert.equal((carolBundle.toString('latin1').match(/\/Type \/Page\b/g) || []).length,6);
 for (const slug of ['jingle-bells', 'silent-night', 'angels-we-have-heard-on-high', 'joy-to-the-world', 'o-holy-night']) {
   assert(carols.includes(`href="${base}/${catalogPath}${slug}/"`), `Carols link to ${slug}`);
   assert(carols.includes(`src="${base}/assets/${slug}.png"`), `Carols preview ${slug}`);

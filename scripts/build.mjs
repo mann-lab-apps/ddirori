@@ -137,7 +137,7 @@ const sitemapLastModified = {
   'score-salut-damour': '2026-12-12',
   'score-auld-lang-syne': '2026-12-12',
   'score-staff-paper': '2026-12-12',
-  'score-christmas-carols': '2026-12-12',
+  'score-christmas-carols': '2026-12-13',
   'score-bach-prelude': '2026-11-29',
   'score-jingle-bells': '2026-12-11',
   'score-nabiya': '2026-12-11',
