@@ -13,6 +13,7 @@ import { buildTripletAudio } from './triplets-audio.mjs';
 import { buildTiesAndSlursAudio } from './ties-and-slurs-audio.mjs';
 import { buildPickupMeasureAudio } from './pickup-measure-audio.mjs';
 import { buildCompoundMeterAudio } from './compound-meter-audio.mjs';
+import { buildTrillAudio } from './trill-audio.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -47,7 +48,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -64,6 +65,7 @@ const nestedRoutes={
   'score-rests':'score/guides/rests',
   'score-dynamics':'score/guides/dynamics',
   'score-articulation':'score/guides/articulation',
+  'score-trill':'score/guides/trill',
   'score-ties-and-slurs':'score/guides/ties-and-slurs',
   'score-repeat-signs':'score/guides/repeat-signs',
   'score-jump-signs':'score/guides/jump-signs',
@@ -92,7 +94,8 @@ const sitemapLastModified = {
   'score-compound-meter': '2026-12-11',
   'score-rests': '2026-12-11',
   'score-dynamics': '2026-12-08',
-  'score-articulation': '2026-12-08',
+  'score-articulation': '2026-12-12',
+  'score-trill': '2026-12-12',
   'score-ties-and-slurs': '2026-12-11',
   'score-repeat-signs': '2026-12-10',
   'score-jump-signs': '2026-12-11',
@@ -257,6 +260,7 @@ buildPickupMeasureAudio(path.join(source,'assets','studio-scores','fur-elise.jso
 buildPianoPedalAudio(path.join(dist,'assets'));
 buildDynamicsAudio(path.join(source,'assets/studio-scores/twinkle-twinkle.json'),path.join(dist,'assets'));
 buildArticulationAudio(path.join(source,'assets/studio-scores/canon-in-d.json'),path.join(dist,'assets'));
+buildTrillAudio(path.join(dist,'assets'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));

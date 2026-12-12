@@ -1,0 +1,48 @@
+.score-trill .score-guide-intro { margin-bottom: clamp(24px, 4vw, 42px); }
+.score-trill-listen { max-width: 50rem; }
+.score-trill-listen > p { margin-top: 8px; }
+.score-trill-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.score-trill-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+.score-trill-board {
+  --staff-key-count: 1;
+  width: min(100%, 11rem);
+  margin-top: 12px;
+}
+.score-trill-board .score-note-staff { height: 108px; }
+.score-trill-board .score-staff-head {
+  border: 2px solid var(--ink);
+  background: var(--surface-muted);
+}
+.score-trill-board .score-staff-head::after {
+  position: absolute;
+  right: -1px;
+  bottom: 50%;
+  width: 1.5px;
+  height: 30px;
+  background: var(--ink);
+  transform: rotate(14deg);
+  transform-origin: bottom;
+  content: "";
+}
+.score-trill-symbol {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  font: bold italic 1.2rem/1 Georgia, serif;
+}
+.score-trill-card audio {
+  display: block;
+  width: 100%;
+}
