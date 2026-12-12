@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { buildLessonAudio } from './build-lesson-audio.mjs';
 import { renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes } from './piano-keys.mjs';
+import { renderKeySignatureRows } from './key-signatures.mjs';
 import { buildReferenceAudio, renderGuitarStringLinks, renderReferenceTones } from './guitar-reference-tones.mjs';
 import path from 'node:path';
 import { buildHometownRhythmAudio } from './note-length-audio.mjs';
@@ -82,7 +83,7 @@ const sitemapLastModified = {
   'score-ipad-pdf': '2026-12-07',
   'score-piano-chords': '2026-12-12',
   'score-piano-notes': '2026-12-11',
-  'score-key-signatures': '2026-12-08',
+  'score-key-signatures': '2026-12-12',
   'score-bass-clef': '2026-12-12',
   'score-note-length': '2026-12-08',
   'score-dotted-notes': '2026-12-11',
@@ -162,6 +163,7 @@ function rewrite(html,name){
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
   html=html.replace('<!-- piano chord cards -->',()=>renderPianoChordCards('diatonic'));
   html=html.replace('<!-- piano seventh comparison -->',()=>renderPianoChordCards('comparison'));
+  html=html.replace('<!-- key signature rows -->',renderKeySignatureRows);
   const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
   html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(noteLayout));
   html=html.replace('<!-- piano note keys -->',()=>renderPianoNoteKeys(noteLayout));

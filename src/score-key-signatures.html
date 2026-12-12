@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>조표 읽는 법 · 샵과 플랫 순서 | 띠로리 스코어</title>
-  <meta name="description" content="조표의 샵·플랫이 붙는 순서와 임시표·제자리표의 차이를 읽어 보세요. 피아노 음을 듣고 엘리제를 위하여 첫 마디를 무료 악보로 연습할 수 있어요.">
+  <title>조표 읽는 법 · 샵과 플랫 순서, 장조·단조 찾기 | 띠로리 스코어</title>
+  <meta name="description" content="조표에 붙은 샵이나 플랫 개수를 골라 바뀌는 음과 장조·단조를 찾으세요. 샵·플랫 순서와 임시표의 차이를 건반 소리와 엘리제 악보로 확인해 보세요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ddirori.com/score/guides/key-signatures/">
-  <meta property="og:title" content="조표 읽는 법 · 샵과 플랫 순서 | 띠로리 스코어">
-  <meta property="og:description" content="조표의 샵·플랫이 붙는 순서와 임시표·제자리표의 차이를 읽어 보세요. 피아노 음을 듣고 엘리제를 위하여 첫 마디를 무료 악보로 연습할 수 있어요.">
+  <meta property="og:title" content="조표 읽는 법 · 샵과 플랫 순서, 장조·단조 찾기 | 띠로리 스코어">
+  <meta property="og:description" content="조표에 붙은 샵이나 플랫 개수를 골라 바뀌는 음과 장조·단조를 찾으세요. 샵·플랫 순서와 임시표의 차이를 건반 소리와 엘리제 악보로 확인해 보세요.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ddirori.com/score/guides/key-signatures/">
   <meta property="og:locale" content="ko_KR">
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="./score-key-signatures.css">
   <script type="module" src="./main.js"></script>
   <script type="module" src="./score-piano-notes.js"></script>
+  <script type="module" src="./score-key-signatures.js"></script>
 </head>
 
 <body id="top" data-page="score-key-signatures">
@@ -32,6 +33,7 @@
     <header class="score-guide-intro">
       <h1>조표 읽는 법</h1>
       <p class="lead">음자리표 바로 뒤의 샵(♯)과 플랫(♭)은 악보에서 어떤 음을 기본으로 반음 올리거나 내릴지 알려줘요.</p>
+      <a class="text-link" href="#key-lookup">샵·플랫 개수로 조 찾기 <span aria-hidden="true">↓</span></a>
     </header>
 
     <section class="score-guide-sharing" aria-labelledby="signatures">
@@ -60,6 +62,29 @@
         </article>
       </div>
       <p>샵과 플랫이 없는 조표는 다장조나 가단조에서 볼 수 있어요. 조표가 바뀌거나 음 앞에 임시표가 나오면 새 기호를 따라가세요.</p>
+    </section>
+
+    <section class="score-guide-step score-guide-sharing score-signature-lookup" aria-labelledby="key-lookup">
+      <h2 id="key-lookup">조표로 장조·단조 찾기</h2>
+      <p>장조와 단조가 같은 조표를 쓸 수 있어요. 개수로 후보를 찾고 곡에서 중심이 되는 음을 확인해 보세요.</p>
+      <div data-signature-picker hidden>
+        <label for="signature-count">샵 또는 플랫 개수</label>
+        <div class="score-signature-select">
+          <select id="signature-count">
+            <option value="">개수를 고르세요</option>
+          </select>
+        </div>
+        <output for="signature-count">어떤 음이 바뀌는지 확인할 수 있어요.</output>
+      </div>
+      <details>
+        <summary>조표 전체 표 보기</summary>
+        <table aria-label="샵과 플랫 개수에 따른 장조와 단조">
+          <thead><tr><th scope="col">조표</th><th scope="col">바뀌는 음</th><th scope="col">장조</th><th scope="col">단조</th></tr></thead>
+          <tbody>
+            <!-- key signature rows -->
+          </tbody>
+        </table>
+      </details>
     </section>
 
     <section class="score-guide-step score-guide-sharing" aria-labelledby="accidental-practice">

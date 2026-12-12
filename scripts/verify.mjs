@@ -128,6 +128,9 @@ assert(pianoNotes.includes(`href="${base}/${signaturesPath}"`));
 const signatures = fs.readFileSync(path.join(dist,signaturesPath,'index.html'),'utf8');
 assert(signatures.includes(`href="${base}/${catalogPath}fur-elise/" data-track-event="score_piano_notes_sheet_click"`));
 assert(signatures.includes('data-note-location="key_signature_guide"'));
+assert(signatures.includes(`src="${base}/score-key-signatures.js"`));
+assert.deepEqual([...signatures.matchAll(/data-key-signature="(-?\d+)"/g)].map(([,count])=>Number(count)),
+  [0,1,2,3,4,5,6,7,-1,-2,-3,-4,-5,-6,-7]);
 assert.deepEqual([...signatures.matchAll(/data-midi="(\d+)"/g)].map(([,midi])=>Number(midi)),[65,66,71,70,75,74]);
 for (const kind of ['sharp','flat']) {
   assert(signatures.includes(`src="${base}/assets/key-signature-${kind}.png"`));

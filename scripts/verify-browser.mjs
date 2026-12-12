@@ -532,6 +532,12 @@ try{
    await noJs.locator('[data-staff-note] .score-staff-head').count()===8 &&
    await noJs.getByRole('img',{name:/높은음자리표에서 가운데 도/}).isVisible() &&
    await noJs.getByRole('link',{name:'나비야 악보와 무료 PDF'}).isVisible());
+ await noJs.goto(new URL(signaturesPath,base).href);
+ await noJs.getByText('조표 전체 표 보기',{exact:true}).click();
+ check('All fifteen key signatures are readable without JavaScript',
+   await noJs.getByRole('combobox',{name:'샵 또는 플랫 개수'}).count()===0 &&
+   await noJs.locator('tr[data-key-signature]').count()===15 &&
+   await noJs.getByRole('cell',{name:'내림가단조 (A♭m)',exact:true}).isVisible());
  await noJs.goto(new URL(noteLengthPath,base).href);
  await noJs.getByRole('link',{name:'못갖춘마디에서 첫 박 찾기'}).click();
  await noJs.waitForURL(new URL(pickupPath,base).href);
@@ -887,6 +893,32 @@ try{
        events[6][1]==='score_piano_notes_sheet_click' && events[6][2].content_slug==='fur-elise' &&
        events.every(([, , params])=>params.location==='key_signature_guide');
    }));
+ await measured.getByRole('link',{name:'샵·플랫 개수로 조 찾기'}).click();
+ check('The signature link jumps to the lookup',new URL(measured.url()).hash==='#key-lookup');
+ const signaturePicker=measured.getByRole('combobox',{name:'샵 또는 플랫 개수'});
+ const signatureOutput=measured.locator('[data-signature-picker] output');
+ const signatureCases=[
+   ['0','C','Am'],['1','G','Em'],['2','D','Bm'],['3','A','F♯m'],['4','E','C♯m'],
+   ['5','B','G♯m'],['6','F♯','D♯m'],['7','C♯','A♯m'],['-1','F','Dm'],['-2','B♭','Gm'],
+   ['-3','E♭','Cm'],['-4','A♭','Fm'],['-5','D♭','B♭m'],['-6','G♭','E♭m'],['-7','C♭','A♭m'],
+ ];
+ const signatureNames=[];
+ for(const [count,major,minor] of signatureCases){
+   await signaturePicker.selectOption(count);
+   const reading=await signatureOutput.textContent();
+   const notes=Number(count)<0?'시 미 라 레 솔 도 파'.split(' '):'파 도 솔 레 라 미 시'.split(' ');
+   const symbol=Number(count)<0?'♭':'♯';
+   const changes=Number(count)===0?'없음':notes.slice(0,Math.abs(Number(count))).map(note=>note+symbol).join(' · ');
+   signatureNames.push(reading.includes(`(${major})`) && reading.includes(`(${minor})`) && reading.endsWith(changes));
+ }
+ check('The lookup shows the correct key pair and affected notes for all fifteen signatures',signatureNames.every(Boolean));
+ await signaturePicker.selectOption('');
+ check('The signature picker records each choice once and leaves the placeholder untracked',
+   await measured.evaluate(keys=>{
+     const events=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_key_signature_select');
+     return events.length===keys.length && events.every(([, , params],index)=>
+       params.key===keys[index] && params.location==='key_signature_guide');
+   },signatureCases.map(([count])=>count)));
  await measured.goto(new URL(noteLengthPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  const rhythmExample=measured.locator('[data-rhythm-example]');
