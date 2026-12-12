@@ -1,0 +1,127 @@
+{
+  "search_console": [
+    {
+      "page_path": "/score/guides/major-minor-scales/",
+      "start_date": "2026-12-13",
+      "end_date": "2026-12-19"
+    }
+  ],
+  "ga4": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "name": "first_full_week",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-20"
+      }
+    ],
+    "dimensions": [
+      "date",
+      "pagePath",
+      "eventName",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "eventCount",
+      "sessions"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": false
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "page_view",
+                  "score_scale_compare_open",
+                  "score_scale_compare_play",
+                  "score_scale_compare_next"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/guides/major-minor-scales/",
+                  "/score-major-minor-scales.html",
+                  "/score/guides/key-signatures/",
+                  "/score/guides/piano-notes/"
+                ],
+                "case_sensitive": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 200
+  }
+}
