@@ -70,7 +70,13 @@ const catalogPdfs=[...catalog.matchAll(/href="([^"]+\.pdf)" download data-track-
 assert.deepEqual(catalogPdfs.sort(), [
   ...sheetMusic.map(([,sheet])=>`${base}/assets/${sheet.slug}.pdf`),
   `${base}/assets/bach-bwv-846-prelude.pdf`,
+  `${base}/assets/beginner-piano-three-songs-a4.pdf`,
 ].sort(), 'The catalog links each published PDF exactly once');
+assert(catalog.includes('data-track-location="catalog_beginner_bundle"'));
+assert(catalog.includes('초보 연습곡 3곡 PDF 받기'));
+const beginnerBundle=fs.readFileSync(path.join(dist,'assets','beginner-piano-three-songs-a4.pdf'));
+assert.equal(beginnerBundle.subarray(0,5).toString(),'%PDF-');
+assert.equal((beginnerBundle.toString('latin1').match(/\/Type \/Page\b/g) || []).length,3);
 const catalogNotes=[...catalog.matchAll(/class="score-catalog-notes" href="([^"]+)"\s+data-track-event="score_sheet_note_names_click" data-track-location="catalog_notes"/g)].map(([,href])=>href);
 const catalogPracticeSheets=sheetMusic.filter(([,sheet])=>sheet.showPracticeNotes);
 assert.deepEqual(catalogNotes.sort(),catalogPracticeSheets.map(([,sheet])=>`${base}/${catalogPath}${sheet.slug}/#score-practice`).sort());

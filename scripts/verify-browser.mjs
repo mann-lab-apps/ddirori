@@ -195,8 +195,8 @@ try{
    await noteLinks.evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44)) &&
    await page.getByRole('link',{name:'바흐 평균율 1권 1번 전주곡 계이름 보기',exact:true}).count()===0);
  check('The first download is visible on mobile and all PDF targets are at least 44 px high',
-   await page.locator('.score-catalog-download').first().evaluate(link=>link.getBoundingClientRect().bottom<=innerHeight) &&
-   await page.locator('.score-catalog-download').evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44)));
+   await page.getByRole('link',{name:'초보 연습곡 3곡 PDF 받기'}).evaluate(link=>link.getBoundingClientRect().bottom<=innerHeight) &&
+   await page.locator('main a[download]').evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44)));
  await page.getByRole('link',{name:/젓가락 행진곡 다장조/}).click();
  await page.waitForURL(new URL(chopsticksPath,base).href);
  await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();

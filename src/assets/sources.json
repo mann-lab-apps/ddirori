@@ -278,6 +278,11 @@
     "kind": "Six unchanged A4 pages of Ddirori Studio score exports with five Korean bookmarks."
   },
   {
+    "asset": "beginner-piano-three-songs-a4.pdf",
+    "source": "twinkle-twinkle.pdf, nabiya.pdf, gohyangui-bom.pdf",
+    "kind": "Three unchanged A4 pages of Ddirori Studio score exports with three Korean bookmarks."
+  },
+  {
     "asset": "treble-clef.png",
     "source": "https://github.com/steinbergmedia/bravura/releases/tag/bravura-1.480",
     "kind": "Rasterized SMuFL G clef U+E050 from the Bravura music font by Steinberg Media Technologies GmbH (SIL OFL 1.1)."
