@@ -44,6 +44,7 @@ const joyPath='score/sheet-music/joy-to-the-world/';
 const odePath='score/sheet-music/ode-to-joy/';
 const holyNightPath='score/sheet-music/o-holy-night/';
 const amazingGracePath='score/sheet-music/amazing-grace/';
+const salutDamourPath='score/sheet-music/salut-damour/';
 const angelsPath='score/sheet-music/angels-we-have-heard-on-high/';
 const metronomePath='score/tools/metronome/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
@@ -292,6 +293,17 @@ try{
  check('Amazing Grace carries the 15 measures into the text practice notes',
    await page.locator('.score-practice-measures li').count()===15 &&
    await page.locator('.score-practice-measures li').first().textContent()==='쉼 솔');
+ await page.goto(new URL(catalogPath,base).href);
+ await page.locator('[aria-labelledby="classical"] .score-catalog-score').filter({hasText:'사랑의 인사'}).click();
+ await page.waitForURL(new URL(salutDamourPath,base).href);
+ await viewerFrame.locator('.vf-notehead').first().waitFor();
+ const salutDamourNotes=await viewerFrame.locator('.notation-lyric').allTextContents();
+ check("Salut d'Amour renders the 40 attacks and two transposed sharps",
+   salutDamourNotes.length===40 && salutDamourNotes.slice(0,3).join(' ')==='미′ 솔 미′' &&
+   salutDamourNotes.includes('솔♯') && salutDamourNotes.includes('레♯′') && salutDamourNotes.at(-1)==='도′');
+ check("Salut d'Amour keeps the held final note in the text practice notes",
+   await page.locator('.score-practice-measures li').count()===16 &&
+   await page.locator('.score-practice-measures li').last().textContent()==='앞 음 유지');
  await page.goto(new URL(catalogPath,base).href);
  await page.locator('.score-catalog-score').filter({hasText:'생일 축하합니다'}).click();
  await page.waitForURL(new URL(birthdayPath,base).href);
@@ -1412,7 +1424,7 @@ try{
        params.location==='carol_collection' && params.content_slug==='christmas-carols' &&
        params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
    },carolBundleFile));
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[silentNightPath,'silent-night'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world'],[odePath,'ode-to-joy'],[holyNightPath,'o-holy-night'],[amazingGracePath,'amazing-grace']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[silentNightPath,'silent-night'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world'],[odePath,'ode-to-joy'],[holyNightPath,'o-holy-night'],[amazingGracePath,'amazing-grace'],[salutDamourPath,'salut-damour']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{

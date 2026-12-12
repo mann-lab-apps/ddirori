@@ -130,7 +130,12 @@
                 "/score/sheet-music/amazing-grace/",
                 "/score/sheet-music/amazing-grace/index",
                 "/score/sheet-music/amazing-grace/index.html",
-                "/score-amazing-grace.html"
+                "/score-amazing-grace.html",
+                "/score/sheet-music/salut-damour",
+                "/score/sheet-music/salut-damour/",
+                "/score/sheet-music/salut-damour/index",
+                "/score/sheet-music/salut-damour/index.html",
+                "/score-salut-damour.html"
               ],
               "case_sensitive": true
             }

@@ -339,6 +339,19 @@
     "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
+    "asset": "salut-damour.pdf",
+    "source": "docs/scores/salut-damour.musicxml",
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "reference": "https://s9.imslp.org/files/imglnks/usimg/1/11/IMSLP558533-PMLP03415-Elgar_Salut_d%27Amour_vn_%26_pno_in_E_Score.pdf#page=2",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5",
+    "notes": "Edward Elgar, Salut d'Amour, Op. 12, Schott & Co. 1899 imprint, p. 1. Violin measures 3–16 and the two measures of the second ending transposed down four semitones with Korean note names for right hand."
+  },
+  {
+    "asset": "salut-damour.png",
+    "source": "salut-damour.pdf",
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
+  },
+  {
     "asset": "amazing-grace.pdf",
     "source": "docs/scores/amazing-grace.musicxml",
     "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",

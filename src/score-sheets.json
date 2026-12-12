@@ -205,6 +205,23 @@
     "width": 868,
     "height": 1228
   },
+  "score-salut-damour": {
+    "slug": "salut-damour",
+    "title": "사랑의 인사",
+    "credits": "작곡 에드워드 엘가",
+    "meter": "2/4",
+    "measures": 16,
+    "catalogGroup": "classical",
+    "description": "엘가 사랑의 인사(Salut d’Amour) 첫 주제 16마디를 다장조 오른손으로 연습해 보세요. 한글 계이름과 인쇄용 무료 피아노 악보 PDF를 제공합니다.",
+    "legend": "Op. 12의 바이올린 첫 주제를 마장조에서 다장조로 옮겼어요. 반주가 먼저 나오는 두 마디를 덜고 판본의 두 번째 끝마디로 마쳐요. 계이름 뒤의 ′는 한 옥타브 높은 음이에요.",
+    "showPracticeNotes": true,
+    "practiceTitle": "사랑의 인사 계이름 16마디",
+    "practice": "첫 마디의 미′는 한 박, 솔과 다시 나오는 미′는 반 박씩 쳐요. 5마디 솔♯과 8마디 레♯′은 각각 솔과 레′ 바로 오른쪽의 검은 건반이에요. 15마디의 도′는 붙임줄을 따라 두 마디 동안 네 박 유지해요.",
+    "sourceName": "Schott & Co. · 1899년판 1쪽 · 바이올린 선율",
+    "sourceUrl": "https://s9.imslp.org/files/imglnks/usimg/1/11/IMSLP558533-PMLP03415-Elgar_Salut_d%27Amour_vn_%26_pno_in_E_Score.pdf#page=2",
+    "width": 868,
+    "height": 1228
+  },
   "score-amazing-grace": {
     "slug": "amazing-grace",
     "title": "어메이징 그레이스",

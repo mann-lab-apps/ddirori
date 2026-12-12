@@ -107,6 +107,7 @@ const sitemapLastModified = {
   'score-ode-to-joy': '2026-12-11',
   'score-o-holy-night': '2026-12-12',
   'score-amazing-grace': '2026-12-12',
+  'score-salut-damour': '2026-12-12',
   'score-staff-paper': '2026-12-12',
   'score-christmas-carols': '2026-12-12',
   'score-bach-prelude': '2026-11-29',
