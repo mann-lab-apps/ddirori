@@ -205,6 +205,22 @@
     "width": 868,
     "height": 1228
   },
+  "score-amazing-grace": {
+    "slug": "amazing-grace",
+    "title": "어메이징 그레이스",
+    "credits": "미국 전래 선율",
+    "meter": "3/4",
+    "measures": 15,
+    "description": "어메이징 그레이스(나 같은 죄인 살리신)의 New Britain 선율 한 절을 쉬운 오른손으로 연습해 보세요. 한글 계이름과 인쇄용 무료 피아노 악보 PDF를 제공합니다.",
+    "legend": "1847년판 New Britain의 가운데 보표 선율을 다장조 3/4박자 한 절로 옮겼어요. 한 번 연주하고 끝낼 수 있게 판본의 두 번째 끝마디를 썼어요. 솔′은 첫 음인 솔보다 한 옥타브 높아요.",
+    "showPracticeNotes": true,
+    "practiceTitle": "어메이징 그레이스 계이름 15마디",
+    "practice": "첫 마디는 두 박을 쉬고 셋째 박에 솔을 쳐요. 2마디의 도′는 두 박, 셋째 박의 미′·도′는 반 박씩 연주해요. 마지막 도′는 한 번 눌러 세 박 동안 유지해요.",
+    "sourceName": "The Southern Harmony · 1847년판 8쪽 · New Britain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Britain_Southern_Harmony_Amazing_Grace.jpg",
+    "width": 868,
+    "height": 1228
+  },
   "score-hometown-spring": {
     "slug": "gohyangui-bom",
     "title": "고향의 봄",

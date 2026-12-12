@@ -125,7 +125,12 @@
                 "/score/sheet-music/o-holy-night/",
                 "/score/sheet-music/o-holy-night/index",
                 "/score/sheet-music/o-holy-night/index.html",
-                "/score-o-holy-night.html"
+                "/score-o-holy-night.html",
+                "/score/sheet-music/amazing-grace",
+                "/score/sheet-music/amazing-grace/",
+                "/score/sheet-music/amazing-grace/index",
+                "/score/sheet-music/amazing-grace/index.html",
+                "/score-amazing-grace.html"
               ],
               "case_sensitive": true
             }

@@ -339,6 +339,19 @@
     "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
+    "asset": "amazing-grace.pdf",
+    "source": "docs/scores/amazing-grace.musicxml",
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "reference": "https://commons.wikimedia.org/wiki/File:New_Britain_Southern_Harmony_Amazing_Grace.jpg",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5",
+    "notes": "The Southern Harmony (1847), p. 8, New Britain, middle staff. C major and 3/4. One verse for right hand with the opening half rest and the second ending, using Korean note names."
+  },
+  {
+    "asset": "amazing-grace.png",
+    "source": "amazing-grace.pdf",
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
+  },
+  {
     "asset": "whole-note.png, half-note.png, sixteenth-note.png",
     "source": "https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae",
     "kind": "Rasterized SMuFL U+E1D2, U+E1D3, and U+E1D9 from Bravura by Steinberg Media Technologies GmbH (SIL OFL 1.1)."

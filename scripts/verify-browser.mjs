@@ -43,6 +43,7 @@ const carolBundleLabel='캐럴 4곡 PDF 한 번에 받기';
 const joyPath='score/sheet-music/joy-to-the-world/';
 const odePath='score/sheet-music/ode-to-joy/';
 const holyNightPath='score/sheet-music/o-holy-night/';
+const amazingGracePath='score/sheet-music/amazing-grace/';
 const angelsPath='score/sheet-music/angels-we-have-heard-on-high/';
 const metronomePath='score/tools/metronome/';
 const sheetPath='score/sheet-music/bach-bwv-846/';
@@ -280,6 +281,17 @@ try{
  check('Ode to Joy opens with 56 Korean note attacks in the Studio viewer',
    odeViewerNotes.length===56 && odeViewerNotes.slice(0,3).join(' ')==='미 파 솔' &&
    odeViewerNotes.includes('솔↓') && odeViewerNotes.slice(-3).join(' ')==='레 도 도');
+ await page.goto(new URL(catalogPath,base).href);
+ await page.locator('.score-catalog-score').filter({hasText:'어메이징 그레이스'}).click();
+ await page.waitForURL(new URL(amazingGracePath,base).href);
+ await viewerFrame.locator('.vf-notehead').first().waitFor();
+ const amazingGraceNotes=await viewerFrame.locator('.notation-lyric').allTextContents();
+ check('Amazing Grace renders 36 Korean note labels and starts on G',
+   amazingGraceNotes.length===36 && amazingGraceNotes.slice(0,4).join(' ')==='솔 도′ 미′ 도′' &&
+   amazingGraceNotes.at(-1)==='도′');
+ check('Amazing Grace carries the 15 measures into the text practice notes',
+   await page.locator('.score-practice-measures li').count()===15 &&
+   await page.locator('.score-practice-measures li').first().textContent()==='쉼 솔');
  await page.goto(new URL(catalogPath,base).href);
  await page.locator('.score-catalog-score').filter({hasText:'생일 축하합니다'}).click();
  await page.waitForURL(new URL(birthdayPath,base).href);
@@ -1400,7 +1412,7 @@ try{
        params.location==='carol_collection' && params.content_slug==='christmas-carols' &&
        params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
    },carolBundleFile));
- for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[silentNightPath,'silent-night'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world'],[odePath,'ode-to-joy'],[holyNightPath,'o-holy-night']]) {
+ for (const [route, slug] of [[hometownPath,'gohyangui-bom'],[jinglePath,'jingle-bells'],[silentNightPath,'silent-night'],[nabiyaPath,'nabiya'],[arirangPath,'arirang'],[twinklePath,'twinkle-twinkle'],[elisePath,'fur-elise'],[chopsticksPath,'chopsticks'],[canonPath,'canon-in-d'],[birthdayPath,'happy-birthday'],[angelsPath,'angels-we-have-heard-on-high'],[joyPath,'joy-to-the-world'],[odePath,'ode-to-joy'],[holyNightPath,'o-holy-night'],[amazingGracePath,'amazing-grace']]) {
    await measured.goto(new URL(route,'https://ddirori.com/').href);
    await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
    await measured.evaluate(()=>document.addEventListener('click',event=>{
