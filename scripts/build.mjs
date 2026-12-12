@@ -20,6 +20,7 @@ import { buildAccidentalAudio, renderAccidentalExamples } from './accidentals.mj
 import { buildFrettedChordAudio, renderFrettedChordCharts } from './fretted-chords.mjs';
 import { buildGuitarTabAudio, renderGuitarTabTable } from './guitar-tab.mjs';
 import { buildScaleComparisonAudio, renderScaleCards } from './scale-comparison.mjs';
+import { renderPianoScaleFingering } from './piano-scale-fingering.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -54,7 +55,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -64,6 +65,7 @@ const nestedRoutes={
   'score-bass-clef':'score/guides/bass-clef',
   'score-key-signatures':'score/guides/key-signatures',
   'score-major-minor-scales':'score/guides/major-minor-scales',
+  'score-piano-scale-fingering':'score/guides/piano-scale-fingering',
   'score-note-length':'score/guides/note-length',
   'score-dotted-notes':'score/guides/dotted-notes',
   'score-pickup-measure':'score/guides/pickup-measure',
@@ -100,6 +102,7 @@ const sitemapLastModified = {
   'score-piano-notes': '2026-12-13',
   'score-key-signatures': '2026-12-13',
   'score-major-minor-scales': '2026-12-13',
+  'score-piano-scale-fingering': '2026-12-13',
   'score-bass-clef': '2026-12-12',
   'score-note-length': '2026-12-12',
   'score-dotted-notes': '2026-12-11',
@@ -196,6 +199,7 @@ function rewrite(html,name){
   html=html.replace(/<!-- (guitar|ukulele) chord charts -->/g,(_,instrument)=>renderFrettedChordCharts(instrument));
   html=html.replace('<!-- guitar tab practice table -->',renderGuitarTabTable);
   html=html.replace('<!-- major and minor scale cards -->',renderScaleCards);
+  html=html.replace('<!-- piano scale fingering table -->',renderPianoScaleFingering);
   const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
   html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(noteLayout));
   html=html.replace('<!-- twinkle opening notes -->',()=>{

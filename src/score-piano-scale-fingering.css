@@ -1,0 +1,24 @@
+.score-finger-scale { max-width: 44rem; }
+.score-finger-scale > p { margin-top: 8px; }
+.score-finger-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.score-finger-table th,
+.score-finger-table td { padding: 8px 1px; border: 1px solid var(--border); text-align: center; }
+.score-finger-table th:first-child { width: clamp(48px, 13vw, 74px); font-size: clamp(.75rem, 2.5vw, 1rem); }
+.score-finger-table thead,
+.score-finger-table tbody th { background: var(--surface-muted); }
+.score-finger-table th span {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(.64rem, 2.6vw, .86rem);
+  font-weight: 400;
+}
+.score-finger-table .score-scale-crossing { background: var(--selection); font-weight: 700; }
+.score-finger-scale ul { padding-inline-start: 1.3em; line-height: 1.7; }
+.score-finger-scale li + li { margin-top: 6px; }
+.score-finger-scale audio { display: block; width: min(100%, 26rem); margin-block: 12px; }

@@ -15,6 +15,7 @@ const notesPath = 'score/guides/piano-notes/';
 const bassPath = 'score/guides/bass-clef/';
 const signaturesPath = 'score/guides/key-signatures/';
 const scaleComparisonPath = 'score/guides/major-minor-scales/';
+const pianoFingeringPath = 'score/guides/piano-scale-fingering/';
 const noteLengthPath = 'score/guides/note-length/';
 const dottedNotesPath = 'score/guides/dotted-notes/';
 const pickupPath = 'score/guides/pickup-measure/';
@@ -42,7 +43,7 @@ const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),scaleComparisonPath.slice(0,-1),noteLengthPath.slice(0,-1),dottedNotesPath.slice(0,-1),pickupPath.slice(0,-1),tripletsPath.slice(0,-1),compoundMeterPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),articulationPath.slice(0,-1),trillPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),guitarChordsPath.slice(0,-1),guitarTabPath.slice(0,-1),violinPath.slice(0,-1),ukulelePath.slice(0,-1),ukuleleChordsPath.slice(0,-1),violinFingeringPath.slice(0,-1),recorderFingeringPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),scaleComparisonPath.slice(0,-1),pianoFingeringPath.slice(0,-1),noteLengthPath.slice(0,-1),dottedNotesPath.slice(0,-1),pickupPath.slice(0,-1),tripletsPath.slice(0,-1),compoundMeterPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),articulationPath.slice(0,-1),trillPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),guitarChordsPath.slice(0,-1),guitarTabPath.slice(0,-1),violinPath.slice(0,-1),ukulelePath.slice(0,-1),ukuleleChordsPath.slice(0,-1),violinFingeringPath.slice(0,-1),recorderFingeringPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -152,6 +153,18 @@ assert.deepEqual([...scaleComparison.matchAll(/data-scale-midi="(\d+)"/g)].map((
   [60,62,64,65,67,69,71,72,60,62,63,65,67,68,70,72]);
 assert(scaleComparison.includes('반음</strong> 미–파, 시–높은 도'));
 assert(scaleComparison.includes('반음</strong> 레–미♭, 솔–라♭'));
+const pianoFingering=fs.readFileSync(path.join(dist,pianoFingeringPath,'index.html'),'utf8');
+assert.deepEqual([...pianoFingering.matchAll(/data-fingering-midi="(\d+)"/g)].map(([,midi])=>Number(midi)),
+  [60,62,64,65,67,69,71,72]);
+assert.deepEqual([...pianoFingering.matchAll(/<td(?: class="score-scale-crossing")?>([1-5])<\/td>/g)].map(([,finger])=>Number(finger)),
+  [1,2,3,1,2,3,4,5,5,4,3,2,1,3,2,1]);
+assert.equal((pianoFingering.match(/class="score-scale-crossing"/g) || []).length,2);
+assert(pianoFingering.includes(`src="${base}/assets/piano-scale-major-80.wav"`));
+assert(pianoFingering.includes(`href="${base}/${metronomePath}?bpm=60"`));
+assert(pianoFingering.includes(`href="${base}/${scaleComparisonPath}"`));
+for (const page of [pianoNotes,scaleComparison]) {
+  assert(page.includes(`href="${base}/${pianoFingeringPath}" data-track-event="score_piano_scale_fingering_open"`));
+}
 for (const mode of ['major','natural-minor']) {
   const file=`assets/piano-scale-${mode}-80.wav`;
   assert(scaleComparison.includes(`data-guide-sample="${mode}" src="${base}/${file}"`));
@@ -751,7 +764,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, scaleComparisonPath, noteLengthPath, dottedNotesPath, pickupPath, tripletsPath, compoundMeterPath, restsPath, dynamicsPath, articulationPath, trillPath, tiesAndSlursPath, repeatPath, jumpPath, pedalPath, guitarPath, guitarChordsPath, guitarTabPath, violinPath, ukulelePath, ukuleleChordsPath, violinFingeringPath, recorderFingeringPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, scaleComparisonPath, pianoFingeringPath, noteLengthPath, dottedNotesPath, pickupPath, tripletsPath, compoundMeterPath, restsPath, dynamicsPath, articulationPath, trillPath, tiesAndSlursPath, repeatPath, jumpPath, pedalPath, guitarPath, guitarChordsPath, guitarTabPath, violinPath, ukulelePath, ukuleleChordsPath, violinFingeringPath, recorderFingeringPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = {};
