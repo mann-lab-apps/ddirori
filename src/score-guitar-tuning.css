@@ -1,7 +1,7 @@
 .score-guitar-guide .score-guide-intro {
   margin-bottom: clamp(24px, 4vw, 48px);
 }
-.score-guitar-guide :is(#guitar-reference-tones, #violin-reference-tones) + p {
+.score-guitar-guide :is(#guitar-reference-tones, #violin-reference-tones, #ukulele-reference-tones) + p {
   margin-top: 8px;
 }
 .score-guitar-summary {
@@ -87,5 +87,6 @@
 }
 
 @media (min-width: 951px) {
-  .score-violin-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .score-violin-grid, .score-four-string-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+.score-ukulele-low-tone { max-width: 24rem; margin-block: 16px 8px; }

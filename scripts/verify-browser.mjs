@@ -33,6 +33,7 @@ const pedalPath='score/guides/piano-pedal/';
 const guitarPath='score/guides/guitar-tuning/';
 const guitarChordsPath='score/guides/guitar-chords/';
 const violinPath='score/guides/violin-tuning/';
+const ukulelePath='score/guides/ukulele-tuning/';
 const violinFingeringPath='score/guides/violin-fingering/';
 const recorderFingeringPath='score/guides/recorder-fingering/';
 const bpmPath='score/guides/bpm/';
@@ -64,7 +65,7 @@ const chopsticksPath='score/sheet-music/chopsticks/';
 const canonPath='score/sheet-music/canon-in-d/';
 const birthdayPath='score/sheet-music/happy-birthday/';
 const sheetMusic=JSON.parse(fs.readFileSync(new URL('../src/score-sheets.json',import.meta.url),'utf8'));
-const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-violin-tuning','score-violin-fingering','score-recorder-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
+const pages=['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-violin-tuning','score-ukulele-tuning','score-violin-fingering','score-recorder-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','support','privacy'];
 const studioManifest=await fetch(new URL('download-manifest.json',base)).then(response=>response.json());
 const studioDownloads=Object.fromEntries(studioManifest.downloads.map(item=>[item.id,item]));
 const expectedMeasurementId=process.env.GA4_MEASUREMENT_ID??'G-DDIRORIQA';
@@ -78,7 +79,7 @@ try{
  for(const name of pages)for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:1000});
   const route = sheetMusic[name]?`score/sheet-music/${sheetMusic[name].slug}/`:
-    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-dotted-notes':dottedNotesPath,'score-pickup-measure':pickupPath,'score-triplets':tripletsPath,'score-compound-meter':compoundMeterPath,'score-rests':restsPath,'score-dynamics':dynamicsPath,'score-articulation':articulationPath,'score-trill':trillPath,'score-ties-and-slurs':tiesAndSlursPath,'score-repeat-signs':repeatPath,'score-jump-signs':jumpPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-guitar-chords':guitarChordsPath,'score-violin-tuning':violinPath,'score-violin-fingering':violinFingeringPath,'score-recorder-fingering':recorderFingeringPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
+    {'score-ipad-pdf':scoreGuidePath,'score-piano-chords':chordsPath,'score-piano-notes':notesPath,'score-bass-clef':bassPath,'score-key-signatures':signaturesPath,'score-note-length':noteLengthPath,'score-dotted-notes':dottedNotesPath,'score-pickup-measure':pickupPath,'score-triplets':tripletsPath,'score-compound-meter':compoundMeterPath,'score-rests':restsPath,'score-dynamics':dynamicsPath,'score-articulation':articulationPath,'score-trill':trillPath,'score-ties-and-slurs':tiesAndSlursPath,'score-repeat-signs':repeatPath,'score-jump-signs':jumpPath,'score-piano-pedal':pedalPath,'score-guitar-tuning':guitarPath,'score-guitar-chords':guitarChordsPath,'score-violin-tuning':violinPath,'score-ukulele-tuning':ukulelePath,'score-violin-fingering':violinFingeringPath,'score-recorder-fingering':recorderFingeringPath,'score-bpm':bpmPath,'score-metronome':metronomePath,'score-catalog':catalogPath,'score-staff-paper':staffPaperPath,'score-christmas-carols':carolPath,'score-bach-prelude':sheetPath}[name] ?? name+'.html';
   await page.goto(new URL(route,base).href);
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
@@ -90,7 +91,7 @@ try{
   check(`${id} only active apps in service menu`,await page.locator('.service-dropdown a').count()===3);
   check(`${id} no deferred-service routes`,await page.locator('a[href*="stage.html"],a[href*="talk.html"],a[href*="practice.html"]').count()===0);
   result.layouts.push(id);
-  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-violin-tuning','score-violin-fingering','score-recorder-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+  if([390,1440].includes(width)&&(sheetMusic[name]||['index','studio','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-violin-tuning','score-ukulele-tuning','score-violin-fingering','score-recorder-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude','play'].includes(name)))await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await page.goto(base);
  const homeScores=page.locator('.hero-score-action').getByRole('link',{name:'무료 피아노 악보 모아보기'});
