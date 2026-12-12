@@ -1,0 +1,33 @@
+.score-recorder-chart { max-width: 38rem; }
+.score-recorder-legend { display: flex; gap: 16px; margin-block: 12px; }
+.score-recorder-legend > span { display: inline-flex; gap: 6px; align-items: center; }
+.score-recorder-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 12px;
+  text-align: start;
+}
+.score-recorder-table th,
+.score-recorder-table td { border: 1px solid var(--border); padding: 8px; text-align: start; }
+.score-recorder-table thead,
+.score-recorder-table [data-recorder-pitch="F5"] { background: var(--surface-muted); }
+.score-recorder-table tbody th span { display: block; color: var(--muted); font-size: .82rem; font-weight: 400; }
+.score-recorder-holes {
+  display: inline-flex;
+  gap: clamp(2px, .75vw, 7px);
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.score-recorder-hole {
+  display: inline-grid;
+  place-items: center;
+  width: clamp(16px, 5vw, 24px);
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-size: .75rem;
+  line-height: 1;
+}
+.score-recorder-holes > :first-child { margin-inline-end: 4px; }
+.score-recorder-hole.is-closed { background: var(--ink); color: #fff; }
+.score-recorder-audio { display: block; width: min(100%, 26rem); margin-block: 12px; }
