@@ -401,6 +401,15 @@ const guitarChords=fs.readFileSync(path.join(dist,guitarChordsPath,'index.html')
 assert(guitarChords.includes(`href="${base}/${guitarPath}"`));
 assert(guitarChords.includes(`href="${base}/${metronomePath}?bpm=60"`));
 assert(guitarChords.includes(`href="${base}/${guitarTabPath}" data-track-event="score_guitar_tab_open"`));
+assert(guitarChords.includes('href="#guitar-capo" data-track-event="score_guitar_capo_open"'));
+const capo = guitarChords.match(/aria-labelledby="guitar-capo"\s+data-sample-event="score_guitar_capo_play"([\s\S]*?)<\/section>/)?.[1] ?? '';
+assert.deepEqual([...capo.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)]
+  .map(([,shape,sounding])=>[shape,sounding]),[['G','A'],['Em','F♯m'],['C','D'],['D','E']]);
+assert(capo.includes(`data-guide-sample="without_capo" src="${base}/assets/guitar-chord-g.wav"`));
+assert(capo.includes(`data-guide-sample="capo_2" src="${base}/assets/guitar-chord-g-capo-2.wav"`));
+const capoWave=fs.readFileSync(path.join(dist,'assets','guitar-chord-g-capo-2.wav'));
+assert.equal(capoWave.subarray(8,12).toString(),'WAVE');
+assert.equal(capoWave.readUInt32LE(40),6*8820*2);
 const guitarTab=fs.readFileSync(path.join(dist,guitarTabPath,'index.html'),'utf8');
 assert.deepEqual([...guitarTab.matchAll(/data-tab-string="(\d)" data-tab-beat="(\d)" data-tab-fret="(\d)"/g)]
   .map(([,string,beat,fret])=>[Number(string),Number(beat),Number(fret)]),

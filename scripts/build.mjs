@@ -119,7 +119,7 @@ const sitemapLastModified = {
   'score-jump-signs': '2026-12-11',
   'score-piano-pedal': '2026-12-12',
   'score-guitar-tuning': '2026-12-12',
-  'score-guitar-chords': '2026-12-12',
+  'score-guitar-chords': '2026-12-13',
   'score-guitar-tab': '2026-12-12',
   'score-violin-tuning': '2026-12-12',
   'score-ukulele-tuning': '2026-12-12',

@@ -56,23 +56,31 @@ export function renderFrettedChordCharts(instrument) {
   }).join('\n        ');
 }
 
-export function buildFrettedChordAudio(instrument, outputDirectory) {
+function writeFrettedChordAudio(strings, placements, destination, capoFret = 0) {
   const rate = 22050;
   const framesPerString = rate * .4;
+  const frequencies = placements.flatMap((position, index) => {
+    if (!position) return [];
+    const midi = strings[index][2] + position[0] + capoFret;
+    return [440 * 2 ** ((midi - 69) / 12)];
+  });
+  const wave = renderMonoPcmWave(rate, frequencies.length * framesPerString, index => {
+    const frequency = frequencies[Math.floor(index / framesPerString)];
+    const time = index % framesPerString / rate;
+    const phase = 2 * Math.PI * frequency * time;
+    const envelope = Math.min(time / .01, 1, (.4 - time) / .04) * Math.exp(-2 * time);
+    return Math.round(12000 * envelope * (.8 * Math.sin(phase) + .2 * Math.sin(2 * phase)));
+  });
+  writeFileSync(destination, wave);
+}
+
+export function buildFrettedChordAudio(instrument, outputDirectory) {
   const strings = tuning[instrument];
   for (const { name, placements } of chordCharts[instrument]) {
-    const frequencies = placements.flatMap((position, index) => {
-      if (!position) return [];
-      const midi = strings[index][2] + position[0];
-      return [440 * 2 ** ((midi - 69) / 12)];
-    });
-    const wave = renderMonoPcmWave(rate, frequencies.length * framesPerString, index => {
-      const frequency = frequencies[Math.floor(index / framesPerString)];
-      const time = index % framesPerString / rate;
-      const phase = 2 * Math.PI * frequency * time;
-      const envelope = Math.min(time / .01, 1, (.4 - time) / .04) * Math.exp(-2 * time);
-      return Math.round(12000 * envelope * (.8 * Math.sin(phase) + .2 * Math.sin(2 * phase)));
-    });
-    writeFileSync(path.join(outputDirectory, fileName(instrument, name)), wave);
+    writeFrettedChordAudio(strings, placements, path.join(outputDirectory, fileName(instrument, name)));
+  }
+  if (instrument === 'guitar') {
+    const { placements } = chordCharts.guitar.find(({ name }) => name === 'G');
+    writeFrettedChordAudio(strings, placements, path.join(outputDirectory, 'guitar-chord-g-capo-2.wav'), 2);
   }
 }
