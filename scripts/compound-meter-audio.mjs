@@ -32,13 +32,15 @@ function openingNotes(scorePath) {
 
 export function buildCompoundMeterAudio(scorePath, directory) {
   const melody = openingNotes(scorePath);
-  for (const [name, groupSize, notes] of [
-    ['six-eight-click', 3, []],
-    ['three-four-click', 2, []],
-    ['silent-night-60', 3, melody],
+  for (const [name, eighthsPerBar, groupSize, notes] of [
+    ['six-eight-click', 6, 3, []],
+    ['three-four-click', 6, 2, []],
+    ['silent-night-60', 6, 3, melody],
+    ['two-four-click', 4, 2, []],
+    ['four-four-click', 8, 2, []],
   ]) {
-    const wave = renderMonoPcmWave(sampleRate, 12 * framesPerEighth, index => {
-      const division = Math.floor(index / framesPerEighth) % 6;
+    const wave = renderMonoPcmWave(sampleRate, 2 * eighthsPerBar * framesPerEighth, index => {
+      const division = Math.floor(index / framesPerEighth) % eighthsPerBar;
       const age = (index % framesPerEighth) / sampleRate;
       const accent = division === 0 ? 8400 : division % groupSize === 0 ? 5200 : 1900;
       const click = age < 0.04 ? accent * Math.exp(-115 * age) * Math.sin(2 * Math.PI * 1450 * age) : 0;

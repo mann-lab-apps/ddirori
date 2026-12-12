@@ -54,6 +54,20 @@
   min-width: 0;
 }
 
+.score-time-signature-table {
+  width: 100%;
+  max-width: 38rem;
+  margin-block: 1rem;
+  border-collapse: collapse;
+}
+.score-time-signature-table :is(th, td) {
+  padding: .5rem .55rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.score-time-signature-table th { background: var(--surface-muted); }
+.score-time-signature-table th[scope="row"] { white-space: nowrap; }
+
 .score-meter-figure,
 .score-meter-song {
   max-width: 630px;
