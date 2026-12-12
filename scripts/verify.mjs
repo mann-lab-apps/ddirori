@@ -286,6 +286,8 @@ assert.deepEqual([...jumps.matchAll(/data-repeat-key="(\w+)"[\s\S]*?<\/ol>/g)].m
   [key,[...example.matchAll(/data-repeat-step="(\d+)"/g)].map(match=>match[1]).join(' ')]),
   [['dc','1 2 3 4 5 1 2 3'],['ds','1 2 3 4 5 2 3']]);
 const pedal = fs.readFileSync(path.join(dist,pedalPath,'index.html'),'utf8');
+assert(pedal.includes('href="#pedal-types" data-track-event="score_pedal_types_click"'));
+assert(pedal.includes('id="pedal-types" tabindex="-1"'));
 assert.equal((pedal.match(/<audio controls preload="none"/g) || []).length, 2);
 assert(pedal.includes('src="' + base + '/assets/piano-pedal-off.wav"'));
 assert(pedal.includes('src="' + base + '/assets/piano-pedal-on.wav"'));

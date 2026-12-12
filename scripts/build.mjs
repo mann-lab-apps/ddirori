@@ -96,7 +96,7 @@ const sitemapLastModified = {
   'score-ties-and-slurs': '2026-12-11',
   'score-repeat-signs': '2026-12-10',
   'score-jump-signs': '2026-12-11',
-  'score-piano-pedal': '2026-12-08',
+  'score-piano-pedal': '2026-12-12',
   'score-guitar-tuning': '2026-12-12',
   'score-violin-tuning': '2026-12-08',
   'score-bpm': '2026-12-12',

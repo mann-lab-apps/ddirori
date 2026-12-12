@@ -48,6 +48,12 @@
 .score-pedal-notation dd {
   margin: 4px 0 0;
 }
+[aria-labelledby="pedal-types"] h2 {
+  width: fit-content;
+}
+[aria-labelledby="pedal-types"] dd {
+  word-break: keep-all;
+}
 .score-pedal-sign {
   width: 5rem;
   font-family: Georgia, serif;

@@ -592,6 +592,11 @@ try{
  await noJs.goto(new URL(pedalPath,base).href);
  check('Both pedal examples offer native audio controls without JavaScript',
    await noJs.locator('audio[data-guide-sample][controls]:not([autoplay])').count()===2);
+ await noJs.getByRole('link',{name:'왼쪽·가운데·오른쪽 페달 역할 보기'}).press('Enter');
+ await noJs.waitForURL(new URL(pedalPath+'#pedal-types',base).href);
+ check('The pedal guide reaches the three descriptions by keyboard without JavaScript',
+   await noJs.locator('#pedal-types').evaluate(heading=>heading===document.activeElement) &&
+   (await noJs.locator('[aria-labelledby="pedal-types"] dt').allTextContents()).length===3);
  await noJs.goto(new URL(guitarPath,base).href);
  check('The six guitar pitches have native, non-autoplay audio controls without JavaScript',
    await noJs.locator('audio[controls][preload="none"]:not([autoplay])').count()===6);
@@ -1207,6 +1212,8 @@ try{
  }));
  await measured.goto(new URL(pedalPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
+ await measured.getByRole('link',{name:'왼쪽·가운데·오른쪽 페달 역할 보기'}).click();
+ await measured.waitForURL(new URL(pedalPath+'#pedal-types','https://ddirori.com/').href);
  const pedalOff=measured.locator('[data-guide-sample="off"]');
  const pedalOn=measured.locator('[data-guide-sample="on"]');
  await pedalOff.click({position:{x:18,y:24}});
@@ -1221,12 +1228,13 @@ try{
    if(event.target.closest('a[data-track-event]')) event.preventDefault();
  }));
  await measured.getByRole('link',{name:'작은별 악보와 무료 PDF'}).click();
- check('Pedal guide records one play per example and the sheet link',
+ check('Pedal guide records the role link, one play per example and the sheet link',
    await measured.evaluate(()=>{
      const events=window.dataLayer.filter(([command])=>command==='event');
-     return events.length===3 &&
-       events.slice(0,2).map(([,name,params])=>name==='score_pedal_sample_play' && params.key).join(',')==='off,on' &&
-       events[2][1]==='score_pedal_sheet_click' && events[2][2].content_slug==='twinkle-twinkle' &&
+     return events.length===4 && events[0][1]==='score_pedal_types_click' &&
+       events[0][2].link_url.endsWith('/piano-pedal/#pedal-types') &&
+       events.slice(1,3).map(([,name,params])=>name==='score_pedal_sample_play' && params.key).join(',')==='off,on' &&
+       events[3][1]==='score_pedal_sheet_click' && events[3][2].content_slug==='twinkle-twinkle' &&
        events.every(([, , params])=>params.location==='piano_pedal_guide');
    }));
  await measured.goto(new URL(guitarPath,'https://ddirori.com/').href);
