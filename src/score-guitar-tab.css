@@ -1,0 +1,30 @@
+.score-tab-exercise { max-width: 46rem; }
+.score-tab-exercise > p { margin-block: 8px 12px; }
+.score-tab-table {
+  width: 100%;
+  max-width: 36rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.score-tab-table th,
+.score-tab-table td { text-align: center; }
+.score-tab-table thead th { padding: 6px; background: var(--surface-muted); }
+.score-tab-table th:first-child { width: clamp(66px, 18vw, 94px); }
+.score-tab-table tbody th { padding: 5px 4px; color: var(--muted); font-size: .88rem; }
+.score-tab-table td {
+  position: relative;
+  background: linear-gradient(to bottom, transparent calc(50% - .5px), var(--control-border) calc(50% - .5px), var(--control-border) calc(50% + .5px), transparent calc(50% + .5px));
+}
+.score-tab-table td:last-child { border-right: 1px solid var(--control-border); }
+.score-tab-table td span {
+  display: inline-block;
+  position: relative;
+  padding-inline: 5px;
+  border-radius: 3px;
+  background: var(--selection);
+  color: var(--ink);
+  font-weight: 700;
+}
+.score-tab-exercise audio { display: block; width: min(100%, 26rem); margin-top: 12px; }

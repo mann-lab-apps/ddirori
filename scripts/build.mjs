@@ -18,6 +18,7 @@ import { buildViolinFingeringAudio, renderViolinFingeringTables } from './violin
 import { buildRecorderScaleAudio, renderRecorderFingeringTable } from './recorder-fingering.mjs';
 import { buildAccidentalAudio, renderAccidentalExamples } from './accidentals.mjs';
 import { buildFrettedChordAudio, renderFrettedChordCharts } from './fretted-chords.mjs';
+import { buildGuitarTabAudio, renderGuitarTabTable } from './guitar-tab.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -52,7 +53,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -76,6 +77,7 @@ const nestedRoutes={
   'score-piano-pedal':'score/guides/piano-pedal',
   'score-guitar-tuning':'score/guides/guitar-tuning',
   'score-guitar-chords':'score/guides/guitar-chords',
+  'score-guitar-tab':'score/guides/guitar-tab',
   'score-violin-tuning':'score/guides/violin-tuning',
   'score-ukulele-tuning':'score/guides/ukulele-tuning',
   'score-ukulele-chords':'score/guides/ukulele-chords',
@@ -111,6 +113,7 @@ const sitemapLastModified = {
   'score-piano-pedal': '2026-12-12',
   'score-guitar-tuning': '2026-12-12',
   'score-guitar-chords': '2026-12-12',
+  'score-guitar-tab': '2026-12-12',
   'score-violin-tuning': '2026-12-12',
   'score-ukulele-tuning': '2026-12-12',
   'score-ukulele-chords': '2026-12-12',
@@ -188,6 +191,7 @@ function rewrite(html,name){
   html=html.replace('<!-- violin fingering scale tables -->',renderViolinFingeringTables);
   html=html.replace('<!-- recorder fingering table -->',renderRecorderFingeringTable);
   html=html.replace(/<!-- (guitar|ukulele) chord charts -->/g,(_,instrument)=>renderFrettedChordCharts(instrument));
+  html=html.replace('<!-- guitar tab practice table -->',renderGuitarTabTable);
   const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
   html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(noteLayout));
   html=html.replace('<!-- twinkle opening notes -->',()=>{
@@ -284,6 +288,7 @@ buildViolinFingeringAudio(path.join(dist,'assets'));
 buildRecorderScaleAudio(path.join(dist,'assets'));
 buildAccidentalAudio(path.join(dist,'assets'));
 for (const instrument of ['guitar','ukulele']) buildFrettedChordAudio(instrument,path.join(dist,'assets'));
+buildGuitarTabAudio(path.join(dist,'assets'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));
