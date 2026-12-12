@@ -1,0 +1,126 @@
+{
+  "search_console": [
+    {
+      "page_path": "/score/sheet-music/salut-damour/",
+      "start_date": "2026-12-12",
+      "end_date": "2026-12-18"
+    }
+  ],
+  "ga4": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-19",
+        "name": "first_full_week"
+      }
+    ],
+    "dimensions": [
+      "pagePath",
+      "eventName",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "string_filter": {
+                "match_type": 1,
+                "value": "KR",
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/sheet-music/salut-damour",
+                  "/score/sheet-music/salut-damour/",
+                  "/score/sheet-music/salut-damour/index",
+                  "/score/sheet-music/salut-damour/index.html",
+                  "/score-salut-damour.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "page_view",
+                  "score_sheet_note_names_click",
+                  "score_pdf_download_click",
+                  "score_store_click"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 500
+  }
+}
