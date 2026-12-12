@@ -135,7 +135,12 @@
                 "/score/sheet-music/salut-damour/",
                 "/score/sheet-music/salut-damour/index",
                 "/score/sheet-music/salut-damour/index.html",
-                "/score-salut-damour.html"
+                "/score-salut-damour.html",
+                "/score/sheet-music/auld-lang-syne",
+                "/score/sheet-music/auld-lang-syne/",
+                "/score/sheet-music/auld-lang-syne/index",
+                "/score/sheet-music/auld-lang-syne/index.html",
+                "/score-auld-lang-syne.html"
               ],
               "case_sensitive": true
             }

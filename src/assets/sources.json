@@ -339,6 +339,19 @@
     "kind": "First-page fallback rendered from the Ddirori Studio PDF"
   },
   {
+    "asset": "auld-lang-syne.pdf",
+    "source": "docs/scores/auld-lang-syne.musicxml",
+    "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",
+    "reference": "https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=86257&itemId=26058#page=143",
+    "studioRevision": "5609c90a90b9e2ae4253c42a04ccd05a6ac5a3e5",
+    "notes": "The Progressive Music Series, One-Book Course (Silver, Burdett and Company, 1917), p. 139. Upper melody of one verse and refrain in F major, transposed up seven semitones to C major for right hand with Korean note names."
+  },
+  {
+    "asset": "auld-lang-syne.png",
+    "source": "auld-lang-syne.pdf",
+    "kind": "First-page fallback rendered from the Ddirori Studio PDF"
+  },
+  {
     "asset": "salut-damour.pdf",
     "source": "docs/scores/salut-damour.musicxml",
     "kind": "Ddirori Studio 0.1.0-alpha.47 direct PDF export",

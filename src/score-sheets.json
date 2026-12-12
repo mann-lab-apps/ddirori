@@ -205,6 +205,24 @@
     "width": 868,
     "height": 1228
   },
+  "score-auld-lang-syne": {
+    "slug": "auld-lang-syne",
+    "title": "올드 랭 사인 (석별의 정)",
+    "credits": "스코틀랜드 전래 선율",
+    "catalogDetails": "스코틀랜드 전래 선율 · 한 절과 후렴 · 4/4박자",
+    "meter": "4/4",
+    "measures": 18,
+    "description": "올드 랭 사인(석별의 정, Auld Lang Syne) 한 절과 후렴을 다장조 오른손으로 연습해 보세요. 한글 계이름과 인쇄용 무료 피아노 악보 PDF를 제공합니다.",
+    "legend": "1917년 The Progressive Music Series에서 윗성부를 다장조로 옮겼어요. 한 절과 후렴은 각각 한 박짜리 못갖춘마디에서 시작해요. 도′와 도″는 가운데 도보다 각각 한 옥타브, 두 옥타브 위에 있어요.",
+    "showPracticeNotes": true,
+    "practiceShortcut": "절·후렴 계이름 보기",
+    "practiceTitle": "올드 랭 사인 절·후렴 계이름",
+    "practice": "첫 솔을 한 박 치고 다음 마디의 도′에서 ‘하나’를 세어요. 악보에 ‘후렴’이 표시된 라′에서 손을 위로 옮겨 보세요. 후렴에서 가장 높은 음은 도″이고, 마지막 도′는 세 박 유지해요.",
+    "sourceName": "The Progressive Music Series · 1917년판 139쪽",
+    "sourceUrl": "https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=86257&itemId=26058#page=143",
+    "width": 868,
+    "height": 1228
+  },
   "score-salut-damour": {
     "slug": "salut-damour",
     "title": "사랑의 인사",
