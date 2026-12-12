@@ -50,7 +50,7 @@
   position: relative;
   text-align: center;
 }
-.score-staff-note[data-staff-note="C4"]::before,
+.score-staff-note:is([data-staff-note="C4"], [data-example-note="C4"])::before,
 .score-note-board-ledger .score-staff-note:is([data-staff-note="D4"], [data-staff-note="E4"])::before {
   position: absolute;
   top: var(--first-ledger-line);
@@ -147,4 +147,45 @@
   background: #182439;
 }
 .score-note-status { min-height: 1.65em; margin-top: 8px; }
-.score-note-practice { margin-top: clamp(20px, 4vw, 42px); }
+.score-note-practice {
+  margin-top: clamp(20px, 4vw, 42px);
+  scroll-margin-top: 80px;
+}
+.score-first-measure {
+  --clef-width: 68px;
+  --staff-key-count: 4;
+  width: min(100%, 26rem);
+  margin-bottom: 8px;
+}
+.score-first-measure .score-note-staff .score-staff-clef { width: 44px; }
+.score-first-measure .score-note-staff::after {
+  position: absolute;
+  inset: var(--staff-top) 0 auto auto;
+  height: 49px;
+  border-right: 1px solid #637081;
+  content: "";
+}
+.score-first-meter {
+  position: absolute;
+  top: 36px;
+  left: 43px;
+  color: var(--ink);
+  font: 700 20px/18px Georgia, serif;
+  text-align: center;
+}
+.score-first-measure .score-staff-head::after {
+  position: absolute;
+  right: 0;
+  bottom: 50%;
+  width: 1.5px;
+  height: 30px;
+  background: var(--ink);
+  transform: rotate(14deg);
+  transform-origin: bottom;
+  content: "";
+}
+.score-note-practice audio {
+  display: block;
+  width: min(100%, 26rem);
+  margin: 4px 0 12px;
+}

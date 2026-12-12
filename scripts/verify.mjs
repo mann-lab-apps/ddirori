@@ -104,6 +104,10 @@ const staffNotes = [...pianoNotes.matchAll(/data-staff-note="([A-G][45])" style=
 assert.deepEqual(staffNotes,noteButtons.map(([,pitch],index)=>[pitch,index]));
 assert(pianoNotes.includes(`src="${base}/assets/treble-clef.png"`));
 assert(pianoNotes.includes('아래 첫 덧줄') && pianoNotes.includes('솔·미·미'));
+assert(pianoNotes.includes('href="#first-measure"') && pianoNotes.includes('id="first-measure"'));
+assert(pianoNotes.includes(`src="${base}/assets/dynamics-steady.wav"`));
+assert.deepEqual([...pianoNotes.matchAll(/data-example-note="([CG]4)" style="--staff-step:(\d+)"/g)]
+  .map(([, pitch, step])=>[pitch,Number(step)]),[['C4',0],['C4',0],['G4',4],['G4',4]]);
 assert.equal((pianoNotes.match(/<i aria-hidden="true" style="--key-position:/g) || []).length, 5);
 for (const slug of ['twinkle-twinkle','nabiya']) {
   assert(pianoNotes.includes(`href="${base}/${catalogPath}${slug}/"`));

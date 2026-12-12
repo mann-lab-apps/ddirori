@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { buildLessonAudio } from './build-lesson-audio.mjs';
-import { renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes } from './piano-keys.mjs';
+import { renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes, renderTwinkleOpeningNotes } from './piano-keys.mjs';
 import { renderKeySignatureRows } from './key-signatures.mjs';
 import { buildReferenceAudio, renderGuitarStringLinks, renderReferenceTones } from './guitar-reference-tones.mjs';
 import path from 'node:path';
@@ -82,7 +82,7 @@ const nestedRoutes={
 const sitemapLastModified = {
   'score-ipad-pdf': '2026-12-07',
   'score-piano-chords': '2026-12-12',
-  'score-piano-notes': '2026-12-11',
+  'score-piano-notes': '2026-12-12',
   'score-key-signatures': '2026-12-12',
   'score-bass-clef': '2026-12-12',
   'score-note-length': '2026-12-12',
@@ -169,6 +169,10 @@ function rewrite(html,name){
   html=html.replace('<!-- key signature rows -->',renderKeySignatureRows);
   const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
   html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(noteLayout));
+  html=html.replace('<!-- twinkle opening notes -->',()=>{
+    const { score }=JSON.parse(fs.readFileSync(path.join(source,'assets/studio-scores/twinkle-twinkle.json'),'utf8'));
+    return renderTwinkleOpeningNotes(score.parts[0].staves[0].measures[0]);
+  });
   html=html.replace('<!-- piano note keys -->',()=>renderPianoNoteKeys(noteLayout));
   html=html.replace('<!-- bass ledger notes -->',()=>renderPianoStaffNotes('ledger'));
   html=html.replace('<!-- bass ledger keys -->',()=>renderPianoNoteKeys('ledger'));

@@ -62,6 +62,19 @@ export function renderPianoStaffNotes(layout) {
           </span>`).join('\n          ');
 }
 
+export function renderTwinkleOpeningNotes(measure) {
+  return measure.voices[0].events.map(({ pitch }, index) => {
+    const name = pitch.step + pitch.octave;
+    const step = whiteKeys.findIndex(([, , key]) => key === name);
+    if (step === -1) throw Error(`Unexpected pitch in the Twinkle Twinkle staff: ${name}`);
+    const [solfege] = whiteKeys[step];
+    return `<span class="score-staff-note" data-example-note="${name}" style="--staff-step:${step}">
+            <span class="score-staff-head"></span>
+            <span class="score-staff-label">${index + 1}박 · ${solfege}</span>
+          </span>`;
+  }).join('\n          ');
+}
+
 export function renderPianoNoteKeys(layout) {
   const { keys, blackPositions } = noteLayouts[layout];
   const whites = keys.map(([name, midi, pitch]) =>

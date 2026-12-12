@@ -848,6 +848,23 @@ try{
      return events.length===1 && params.location==='piano_keyboard_pdf' && params.content_slug==='piano-notes' &&
        params.file_name===filename && params.link_url.endsWith('/assets/'+filename);
    },keyboardPdfFile));
+ await measured.getByRole('link',{name:'작은별 첫 마디 따라 읽기'}).click();
+ check('The piano guide jumps to the four beats in the Twinkle Twinkle example',
+   new URL(measured.url()).hash==='#first-measure' &&
+   (await measured.locator('#first-measure .score-staff-label').allTextContents()).join('|')==='1박 · 도|2박 · 도|3박 · 솔|4박 · 솔');
+ const firstMeasureAudio=measured.locator('audio[data-guide-sample="twinkle_opening"]');
+ await firstMeasureAudio.click({position:{x:18,y:24}});
+ await measured.waitForFunction(()=>{
+   const audio=document.querySelector('audio[data-guide-sample="twinkle_opening"]');
+   return audio.currentTime>0 && audio.duration===3 && !audio.paused;
+ });
+ await firstMeasureAudio.evaluate(audio=>audio.dispatchEvent(new Event('playing')));
+ check('The first measure tracks one playback separately from the keyboard PDF',await measured.evaluate(()=>{
+   const plays=window.dataLayer.filter(([command,name])=>command==='event'&&name==='score_piano_first_measure_play');
+   const params=plays[0]?.[2];
+   return plays.length===1 && params.location==='piano_first_measure' &&
+     params.content_slug==='piano-notes' && params.key==='twinkle_opening';
+ }));
  await measured.goto(new URL(bassPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  await measured.evaluate(()=>{
