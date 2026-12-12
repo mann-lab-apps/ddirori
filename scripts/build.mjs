@@ -104,7 +104,7 @@ const sitemapLastModified = {
   'score-key-signatures': '2026-12-13',
   'score-major-minor-scales': '2026-12-13',
   'score-piano-scale-fingering': '2026-12-13',
-  'score-bass-clef': '2026-12-12',
+  'score-bass-clef': '2026-12-13',
   'score-note-length': '2026-12-12',
   'score-dotted-notes': '2026-12-11',
   'score-pickup-measure': '2026-12-11',
@@ -204,10 +204,10 @@ function rewrite(html,name){
   html=html.replace('<!-- piano scale fingering table -->',renderPianoScaleFingering);
   const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
   html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(noteLayout));
-  html=html.replace('<!-- twinkle opening notes -->',()=>{
+  if (html.includes('<!-- twinkle opening notes -->')) {
     const { score }=JSON.parse(fs.readFileSync(path.join(source,'assets/studio-scores/twinkle-twinkle.json'),'utf8'));
-    return renderTwinkleOpeningNotes(score.parts[0].staves[0].measures[0]);
-  });
+    html=html.replaceAll('<!-- twinkle opening notes -->',renderTwinkleOpeningNotes(score.parts[0].staves[0].measures[0]));
+  }
   html=html.replace('<!-- piano note keys -->',()=>renderPianoNoteKeys(noteLayout));
   html=html.replace('<!-- bass ledger notes -->',()=>renderPianoStaffNotes('ledger'));
   html=html.replace('<!-- bass ledger keys -->',()=>renderPianoNoteKeys('ledger'));

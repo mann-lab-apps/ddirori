@@ -135,8 +135,18 @@ assert(pianoNotes.includes(`src="${base}/assets/treble-clef.png"`));
 assert(pianoNotes.includes('아래 첫 덧줄') && pianoNotes.includes('솔·미·미'));
 assert(pianoNotes.includes('href="#first-measure"') && pianoNotes.includes('id="first-measure"'));
 assert(pianoNotes.includes(`src="${base}/assets/dynamics-steady.wav"`));
-assert.deepEqual([...pianoNotes.matchAll(/data-example-note="([CG]4)" style="--staff-step:(\d+)"/g)]
-  .map(([, pitch, step])=>[pitch,Number(step)]),[['C4',0],['C4',0],['G4',4],['G4',4]]);
+const firstMeasure = pianoNotes.match(/<section[^>]+id="first-measure"[\s\S]*?<\/section>/)?.[0] ?? '';
+const grandStaff = pianoNotes.match(/<section[^>]+id="grand-staff-practice"[\s\S]*?<\/section>/)?.[0] ?? '';
+for (const measure of [firstMeasure, grandStaff]) {
+  assert.deepEqual([...measure.matchAll(/data-example-note="([CG]4)" style="--staff-step:(\d+)"/g)]
+    .map(([, pitch, step])=>[pitch,Number(step)]),[['C4',0],['C4',0],['G4',4],['G4',4]]);
+}
+assert(grandStaff.includes('data-bass-note="C3" style="--staff-step:3"'));
+assert(grandStaff.includes(`href="${base}/${catalogPath}twinkle-twinkle/#score-practice"`));
+assert(grandStaff.includes(`src="${base}/assets/twinkle-grand-staff-80.wav"`));
+const grandStaffWave=fs.readFileSync(path.join(dist,'assets','twinkle-grand-staff-80.wav'));
+assert.equal(grandStaffWave.subarray(8,12).toString(),'WAVE');
+assert.equal(grandStaffWave.readUInt32LE(40) / grandStaffWave.readUInt32LE(28),3);
 assert.equal((pianoNotes.match(/<i aria-hidden="true" style="--key-position:/g) || []).length, 5);
 for (const slug of ['twinkle-twinkle','nabiya']) {
   assert(pianoNotes.includes(`href="${base}/${catalogPath}${slug}/"`));
@@ -144,6 +154,7 @@ for (const slug of ['twinkle-twinkle','nabiya']) {
 }
 assert(pianoNotes.includes(`href="${base}/${bassPath}"`));
 const bass = fs.readFileSync(path.join(dist,bassPath,'index.html'),'utf8');
+assert(bass.includes(`href="${base}/${notesPath}#grand-staff-practice"`));
 assert(bass.includes(`<link rel="canonical" href="https://ddirori.com/${bassPath}">`));
 const bassButtons = [...bass.matchAll(/data-midi="(\d+)" data-piano-note="([A-G][234])"/g)]
   .map(([,midi,pitch])=>[Number(midi),pitch]);

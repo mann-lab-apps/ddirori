@@ -23,17 +23,26 @@ export function buildDynamicsAudio(scorePath, outputDirectory) {
     const midi = (pitch.octave + 1) * 12 + semitones[pitch.step] + (pitch.alter ?? 0);
     return 440 * 2 ** ((midi - 69) / 12);
   });
+  const duration = events.length * secondsPerBeat;
+  const frames = duration * sampleRate;
+  const melodyAt = (time, levels) => {
+    const beat = Math.floor(time / secondsPerBeat);
+    const age = time - beat * secondsPerBeat;
+    const phase = 2 * Math.PI * frequencies[beat] * age;
+    const envelope = Math.min(age / 0.015, 1, (secondsPerBeat - age) / 0.05);
+    return 14000 * levels[beat] * envelope * Math.exp(-1.2 * age) *
+      (0.74 * Math.sin(phase) + 0.18 * Math.sin(phase * 2) + 0.06 * Math.sin(phase * 3));
+  };
   for (const [name, levels] of Object.entries(samples)) {
-    const frames = events.length * secondsPerBeat * sampleRate;
-    const wave = renderMonoPcmWave(sampleRate, frames, index => {
-      const time = index / sampleRate;
-      const beat = Math.floor(time / secondsPerBeat);
-      const age = time - beat * secondsPerBeat;
-      const phase = 2 * Math.PI * frequencies[beat] * age;
-      const envelope = Math.min(age / 0.015, 1, (secondsPerBeat - age) / 0.05);
-      return Math.round(14000 * levels[beat] * envelope * Math.exp(-1.2 * age) *
-        (0.74 * Math.sin(phase) + 0.18 * Math.sin(phase * 2) + 0.06 * Math.sin(phase * 3)));
-    });
+    const wave = renderMonoPcmWave(sampleRate, frames, index => Math.round(melodyAt(index / sampleRate, levels)));
     writeFileSync(path.join(outputDirectory, 'dynamics-' + name + '.wav'), wave);
   }
+  const bassFrequency = 440 * 2 ** ((48 - 69) / 12);
+  const grandStaffWave = renderMonoPcmWave(sampleRate, frames, index => {
+    const time = index / sampleRate;
+    const envelope = Math.min(time / 0.015, 1, (duration - time) / 0.05);
+    const bass = 5400 * envelope * Math.exp(-0.6 * time) * Math.sin(2 * Math.PI * bassFrequency * time);
+    return Math.round(melodyAt(time, samples.steady) + bass);
+  });
+  writeFileSync(path.join(outputDirectory, 'twinkle-grand-staff-80.wav'), grandStaffWave);
 }
