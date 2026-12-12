@@ -139,6 +139,17 @@ assert(signatures.includes(`src="${base}/score-key-signatures.js"`));
 assert.deepEqual([...signatures.matchAll(/data-key-signature="(-?\d+)"/g)].map(([,count])=>Number(count)),
   [0,1,2,3,4,5,6,7,-1,-2,-3,-4,-5,-6,-7]);
 assert.deepEqual([...signatures.matchAll(/data-midi="(\d+)"/g)].map(([,midi])=>Number(midi)),[65,66,71,70,75,74]);
+assert(signatures.includes('href="#accidental-practice" data-track-event="score_accidental_jump"'));
+assert(signatures.includes('data-sample-event="score_accidental_sample_play"'));
+assert.deepEqual([...signatures.matchAll(/data-example-midi="(\d+)"/g)].map(([,midi])=>Number(midi)),
+  [65,65,66,66,66,65]);
+for (const sample of ['natural','sharp']) {
+  const file=`assets/accidental-${sample}-two-bars-80.wav`;
+  assert(signatures.includes(`data-guide-sample="${sample}"\n                 src="${base}/${file}"`));
+  const wave=fs.readFileSync(path.join(dist,file));
+  assert.equal(wave.subarray(8,12).toString(),'WAVE');
+  assert.equal(wave.readUInt32LE(40),wave.readUInt32LE(24)*3*2);
+}
 for (const kind of ['sharp','flat']) {
   assert(signatures.includes(`src="${base}/assets/key-signature-${kind}.png"`));
 }

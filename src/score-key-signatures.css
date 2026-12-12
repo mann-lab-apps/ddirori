@@ -113,3 +113,59 @@
   overflow-wrap: normal;
 }
 .score-signature-lookup td span { white-space: nowrap; }
+
+.score-accidental-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 12px;
+  margin-block: 16px 28px;
+}
+.score-accidental-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+.score-accidental-card audio { display: block; width: 100%; }
+.score-accidental-board { --clef-width: 90px; --staff-key-count: 3; }
+.score-accidental-board .score-note-staff .score-staff-clef { width: 44px; }
+.score-accidental-board .score-staff-head::after {
+  position: absolute;
+  right: -1px;
+  bottom: 50%;
+  width: 1.5px;
+  height: 30px;
+  background: var(--ink);
+  transform: rotate(14deg);
+  transform-origin: bottom;
+  content: "";
+}
+.score-accidental-board .score-accidental-half {
+  border: 2px solid var(--ink);
+  background: var(--surface-muted);
+}
+.score-accidental-board .score-accidental-next::before {
+  position: absolute;
+  inset: var(--staff-top) auto auto 0;
+  width: 1px;
+  height: 49px;
+  background: #637081;
+  content: "";
+}
+.score-accidental-key-sharp,
+.score-accidental-mark {
+  position: absolute;
+  font-size: 1.45rem;
+  line-height: 1;
+  translate: -50% -50%;
+}
+.score-accidental-key-sharp { inset: var(--staff-top) auto auto 48px; }
+.score-accidental-mark { top: var(--note-center); left: calc(50% - 17px); }
+.score-accidental-meter {
+  position: absolute;
+  left: 66px;
+  top: calc(var(--staff-top) + 1px);
+  font: 700 1.35rem/24px Georgia, serif;
+  text-align: center;
+}

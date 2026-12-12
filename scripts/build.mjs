@@ -16,6 +16,7 @@ import { buildCompoundMeterAudio } from './compound-meter-audio.mjs';
 import { buildTrillAudio } from './trill-audio.mjs';
 import { buildViolinFingeringAudio, renderViolinFingeringTables } from './violin-fingering.mjs';
 import { buildRecorderScaleAudio, renderRecorderFingeringTable } from './recorder-fingering.mjs';
+import { buildAccidentalAudio, renderAccidentalExamples } from './accidentals.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -176,6 +177,7 @@ function rewrite(html,name){
   html=html.replace('<!-- piano chord cards -->',()=>renderPianoChordCards('diatonic'));
   html=html.replace('<!-- piano seventh comparison -->',()=>renderPianoChordCards('comparison'));
   html=html.replace('<!-- key signature rows -->',renderKeySignatureRows);
+  html=html.replace('<!-- accidental examples -->',renderAccidentalExamples);
   html=html.replace('<!-- violin fingering scale tables -->',renderViolinFingeringTables);
   html=html.replace('<!-- recorder fingering table -->',renderRecorderFingeringTable);
   const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
@@ -271,6 +273,7 @@ buildArticulationAudio(path.join(source,'assets/studio-scores/canon-in-d.json'),
 buildTrillAudio(path.join(dist,'assets'));
 buildViolinFingeringAudio(path.join(dist,'assets'));
 buildRecorderScaleAudio(path.join(dist,'assets'));
+buildAccidentalAudio(path.join(dist,'assets'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));
