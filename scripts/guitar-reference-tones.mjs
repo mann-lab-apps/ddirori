@@ -2,11 +2,12 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { renderMonoPcmWave } from './pcm-wave.mjs';
 
+export const guitarStrings = [
+  ['E2', '낮은 미', 40], ['A2', '라', 45], ['D3', '레', 50],
+  ['G3', '솔', 55], ['B3', '시', 59], ['E4', '높은 미', 64],
+];
 const strings = {
-  guitar: [
-    ['E2', '낮은 미', 40], ['A2', '라', 45], ['D3', '레', 50],
-    ['G3', '솔', 55], ['B3', '시', 59], ['E4', '높은 미', 64],
-  ],
+  guitar: guitarStrings,
   violin: [
     ['G3', '솔', 55], ['D4', '레', 62], ['A4', '라', 69], ['E5', '미', 76],
   ],

@@ -1,0 +1,68 @@
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { guitarStrings } from './guitar-reference-tones.mjs';
+import { renderMonoPcmWave } from './pcm-wave.mjs';
+
+// Each placement holds the fret and left-hand finger. Zero is open; null is skipped.
+const chords = [
+  { name: 'G', placements: [[3,2],[2,1],[0],[0],[0],[3,3]] },
+  { name: 'Em', placements: [[0],[2,2],[2,3],[0],[0],[0]] },
+  { name: 'C', placements: [null,[3,3],[2,2],[0],[1,1],[0]] },
+  { name: 'D', placements: [null,null,[0],[2,1],[3,3],[2,2]] },
+];
+const fingers = ['','검지','중지','약지'];
+const fileName = name => `guitar-chord-${name.toLowerCase()}.wav`;
+
+export function renderGuitarChordCharts() {
+  return chords.map(({ name, placements }) => {
+    const id = `chord-${name.toLowerCase()}`;
+    const fingering = placements.map((position, index) => {
+      const number = placements.length - index;
+      if (!position) return `${number}번 줄 치지 않음`;
+      const [fret, finger] = position;
+      return fret ? `${number}번 줄 ${fret}프렛 ${fingers[finger]}` : `${number}번 줄 개방현`;
+    }).join(', ');
+    const markers = placements.map(position => {
+      if (!position) return '<span>×</span>';
+      return position[0] ? '<span></span>' : '<span class="score-guitar-open-string"></span>';
+    }).join('');
+    const rows = [1,2,3].map(fret => `<div class="score-guitar-fret">
+              <span class="score-guitar-fret-number">${fret}</span>
+              ${placements.map(position => `<span class="score-guitar-string-cell">${position?.[0] === fret
+                ? `<b class="score-guitar-fret-finger">${position[1]}</b>` : ''}</span>`).join('')}
+            </div>`).join('\n            ');
+    const stringNumbers = guitarStrings.map((_, index) => `<span>${guitarStrings.length-index}</span>`).join('');
+    const first = guitarStrings.length - placements.findIndex(Boolean);
+    const pattern = placements.map(position => position?.[0] ?? 'x').join('');
+    return `<article class="score-guitar-chord-card" data-chord-pattern="${pattern}">
+          <h3 id="${id}">${name} 코드</h3>
+          <div class="score-guitar-chord-box" role="img" aria-label="${fingering}">
+            <div class="score-guitar-chord-markers">${markers}</div>
+            ${rows}
+            <div class="score-guitar-chord-strings">${stringNumbers}</div>
+          </div>
+          <p class="caption">${first}번 줄부터 치기</p>
+          <audio controls preload="none" aria-labelledby="${id}" data-guide-sample="${name.toLowerCase()}" src="./assets/${fileName(name)}"></audio>
+        </article>`;
+  }).join('\n        ');
+}
+
+export function buildGuitarChordAudio(outputDirectory) {
+  const rate = 22050;
+  const framesPerString = rate * .4;
+  for (const { name, placements } of chords) {
+    const frequencies = placements.flatMap((position, index) => {
+      if (!position) return [];
+      const midi = guitarStrings[index][2] + position[0];
+      return [440 * 2 ** ((midi - 69) / 12)];
+    });
+    const wave = renderMonoPcmWave(rate, frequencies.length * framesPerString, index => {
+      const frequency = frequencies[Math.floor(index / framesPerString)];
+      const time = index % framesPerString / rate;
+      const phase = 2 * Math.PI * frequency * time;
+      const envelope = Math.min(time / .01, 1, (.4 - time) / .04) * Math.exp(-2 * time);
+      return Math.round(12000 * envelope * (.8 * Math.sin(phase) + .2 * Math.sin(2 * phase)));
+    });
+    writeFileSync(path.join(outputDirectory, fileName(name)), wave);
+  }
+}

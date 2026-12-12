@@ -1,0 +1,81 @@
+.score-guitar-chords #guitar-chord-charts ~ p { margin-top: 8px; }
+.score-guitar-chord-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+  margin-block: 15px;
+}
+.score-guitar-chord-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+.score-guitar-chord-box {
+  max-width: 15rem;
+  margin-block: 8px 10px;
+  margin-inline-start: 12px;
+}
+.score-guitar-chord-markers,
+.score-guitar-fret,
+.score-guitar-chord-strings {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  text-align: center;
+}
+.score-guitar-chord-markers,
+.score-guitar-chord-strings {
+  align-items: center;
+  justify-items: center;
+  min-height: 24px;
+  font-size: .85rem;
+}
+.score-guitar-chord-strings { color: var(--muted); }
+.score-guitar-open-string {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.score-guitar-fret { position: relative; min-height: 29px; }
+.score-guitar-fret::before {
+  position: absolute;
+  inset: 0 calc(100% / 12);
+  border-bottom: 1px solid var(--control-border);
+  content: "";
+}
+.score-guitar-chord-markers + .score-guitar-fret::before { border-top: 3px solid var(--ink); }
+.score-guitar-fret-number {
+  position: absolute;
+  align-self: center;
+  left: -9px;
+  color: var(--muted);
+  font-size: .72rem;
+}
+.score-guitar-string-cell {
+  position: relative;
+  display: grid;
+  min-height: 29px;
+  place-items: center;
+}
+.score-guitar-string-cell::before {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: var(--control-border);
+  content: "";
+}
+.score-guitar-fret-finger {
+  position: relative;
+  display: grid;
+  width: 21px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: .8rem;
+  line-height: 1;
+}
+.score-guitar-chord-card audio { display: block; width: 100%; margin-top: 8px; }
