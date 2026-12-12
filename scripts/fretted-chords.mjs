@@ -1,20 +1,29 @@
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { guitarStrings } from './guitar-reference-tones.mjs';
+import { guitarStrings, ukuleleStrings } from './guitar-reference-tones.mjs';
 import { renderMonoPcmWave } from './pcm-wave.mjs';
 
 // Each placement holds the fret and left-hand finger. Zero is open; null is skipped.
-const chords = [
-  { name: 'G', placements: [[3,2],[2,1],[0],[0],[0],[3,3]] },
-  { name: 'Em', placements: [[0],[2,2],[2,3],[0],[0],[0]] },
-  { name: 'C', placements: [null,[3,3],[2,2],[0],[1,1],[0]] },
-  { name: 'D', placements: [null,null,[0],[2,1],[3,3],[2,2]] },
-];
+const chordCharts = {
+  guitar: [
+    { name: 'G', placements: [[3,2],[2,1],[0],[0],[0],[3,3]] },
+    { name: 'Em', placements: [[0],[2,2],[2,3],[0],[0],[0]] },
+    { name: 'C', placements: [null,[3,3],[2,2],[0],[1,1],[0]] },
+    { name: 'D', placements: [null,null,[0],[2,1],[3,3],[2,2]] },
+  ],
+  ukulele: [
+    { name: 'C', placements: [[0],[0],[0],[3,3]] },
+    { name: 'Am', placements: [[2,2],[0],[0],[0]] },
+    { name: 'F', placements: [[2,2],[0],[1,1],[0]] },
+    { name: 'G7', placements: [[0],[2,2],[1,1],[2,3]] },
+  ],
+};
+const tuning = { guitar: guitarStrings, ukulele: ukuleleStrings };
 const fingers = ['','검지','중지','약지'];
-const fileName = name => `guitar-chord-${name.toLowerCase()}.wav`;
+const fileName = (instrument, name) => `${instrument}-chord-${name.toLowerCase()}.wav`;
 
-export function renderGuitarChordCharts() {
-  return chords.map(({ name, placements }) => {
+export function renderFrettedChordCharts(instrument) {
+  return chordCharts[instrument].map(({ name, placements }) => {
     const id = `chord-${name.toLowerCase()}`;
     const fingering = placements.map((position, index) => {
       const number = placements.length - index;
@@ -31,8 +40,8 @@ export function renderGuitarChordCharts() {
               ${placements.map(position => `<span class="score-guitar-string-cell">${position?.[0] === fret
                 ? `<b class="score-guitar-fret-finger">${position[1]}</b>` : ''}</span>`).join('')}
             </div>`).join('\n            ');
-    const stringNumbers = guitarStrings.map((_, index) => `<span>${guitarStrings.length-index}</span>`).join('');
-    const first = guitarStrings.length - placements.findIndex(Boolean);
+    const stringNumbers = placements.map((_, index) => `<span>${placements.length-index}</span>`).join('');
+    const first = placements.length - placements.findIndex(Boolean);
     const pattern = placements.map(position => position?.[0] ?? 'x').join('');
     return `<article class="score-guitar-chord-card" data-chord-pattern="${pattern}">
           <h3 id="${id}">${name} 코드</h3>
@@ -42,18 +51,19 @@ export function renderGuitarChordCharts() {
             <div class="score-guitar-chord-strings">${stringNumbers}</div>
           </div>
           <p class="caption">${first}번 줄부터 치기</p>
-          <audio controls preload="none" aria-labelledby="${id}" data-guide-sample="${name.toLowerCase()}" src="./assets/${fileName(name)}"></audio>
+          <audio controls preload="none" aria-labelledby="${id}" data-guide-sample="${name.toLowerCase()}" src="./assets/${fileName(instrument, name)}"></audio>
         </article>`;
   }).join('\n        ');
 }
 
-export function buildGuitarChordAudio(outputDirectory) {
+export function buildFrettedChordAudio(instrument, outputDirectory) {
   const rate = 22050;
   const framesPerString = rate * .4;
-  for (const { name, placements } of chords) {
+  const strings = tuning[instrument];
+  for (const { name, placements } of chordCharts[instrument]) {
     const frequencies = placements.flatMap((position, index) => {
       if (!position) return [];
-      const midi = guitarStrings[index][2] + position[0];
+      const midi = strings[index][2] + position[0];
       return [440 * 2 ** ((midi - 69) / 12)];
     });
     const wave = renderMonoPcmWave(rate, frequencies.length * framesPerString, index => {
@@ -63,6 +73,6 @@ export function buildGuitarChordAudio(outputDirectory) {
       const envelope = Math.min(time / .01, 1, (.4 - time) / .04) * Math.exp(-2 * time);
       return Math.round(12000 * envelope * (.8 * Math.sin(phase) + .2 * Math.sin(2 * phase)));
     });
-    writeFileSync(path.join(outputDirectory, fileName(name)), wave);
+    writeFileSync(path.join(outputDirectory, fileName(instrument, name)), wave);
   }
 }

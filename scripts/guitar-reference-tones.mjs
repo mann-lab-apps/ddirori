@@ -6,14 +6,15 @@ export const guitarStrings = [
   ['E2', '낮은 미', 40], ['A2', '라', 45], ['D3', '레', 50],
   ['G3', '솔', 55], ['B3', '시', 59], ['E4', '높은 미', 64],
 ];
+export const ukuleleStrings = [
+  ['G4', '높은 솔', 67], ['C4', '도', 60], ['E4', '미', 64], ['A4', '라', 69],
+];
 const strings = {
   guitar: guitarStrings,
   violin: [
     ['G3', '솔', 55], ['D4', '레', 62], ['A4', '라', 69], ['E5', '미', 76],
   ],
-  ukulele: [
-    ['G4', '높은 솔', 67], ['C4', '도', 60], ['E4', '미', 64], ['A4', '라', 69],
-  ],
+  ukulele: ukuleleStrings,
 };
 const ukuleleLowG = tuning(['G3', '낮은 솔', 55], 4);
 

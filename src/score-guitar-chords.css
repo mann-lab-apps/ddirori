@@ -1,4 +1,5 @@
-.score-guitar-chords #guitar-chord-charts ~ p { margin-top: 8px; }
+.score-guide :is(#guitar-chord-charts, #ukulele-chord-charts) ~ p { margin-top: 8px; }
+.score-ukulele-chord-grid { --chord-string-count: 4; }
 .score-guitar-chord-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -21,7 +22,7 @@
 .score-guitar-fret,
 .score-guitar-chord-strings {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--chord-string-count, 6), minmax(0, 1fr));
   text-align: center;
 }
 .score-guitar-chord-markers,
@@ -41,7 +42,7 @@
 .score-guitar-fret { position: relative; min-height: 29px; }
 .score-guitar-fret::before {
   position: absolute;
-  inset: 0 calc(100% / 12);
+  inset: 0 calc(100% / (2 * var(--chord-string-count, 6)));
   border-bottom: 1px solid var(--control-border);
   content: "";
 }
