@@ -77,12 +77,16 @@ for (const [,sheet] of catalogPracticeSheets) {
 }
 assert(catalog.includes('aria-label="징글벨 후렴 계이름 보기"'));
 const beginner = catalog.match(/<section[^>]+aria-labelledby="beginner-scores"[\s\S]*?<\/section>/)?.[0] ?? '';
-for (const slug of ['nabiya', 'twinkle-twinkle', 'jingle-bells', 'gohyangui-bom']) {
-  assert(beginner.includes(`href="${base}/${catalogPath}${slug}/"`), `Beginners can open ${slug}`);
-}
-assert(beginner.includes(`href="${base}/${metronomePath}"`));
+const starterLinks=[...beginner.matchAll(/href="([^"]+)"[^>]*data-track-event="score_beginner_pick_click"[^>]*data-track-content-slug="([^"]+)"/g)]
+  .map(([,href,slug])=>[href,slug]);
+assert.deepEqual(starterLinks,['nabiya','twinkle-twinkle','jingle-bells','gohyangui-bom']
+  .map(slug=>[`${base}/${catalogPath}${slug}/#score-practice`,slug]));
+assert(catalog.indexOf('id="beginner-scores"')<catalog.indexOf('id="one-hand"'));
+assert(catalog.includes('href="#beginner-scores"') && catalog.includes('href="#one-hand"'));
+const catalogTools=catalog.match(/<section[^>]+aria-labelledby="catalog-practice-tools"[\s\S]*?<\/section>/)?.[0] ?? '';
+assert(catalogTools.includes(`href="${base}/${metronomePath}"`));
 assert(score.includes(`href="${base}/${metronomePath}"`));
-assert(beginner.includes(`href="${base}/${chordsPath}"`));
+assert(catalogTools.includes(`href="${base}/${chordsPath}"`));
 assert(score.includes(`href="${base}/${chordsPath}"`));
 const chords = fs.readFileSync(path.join(dist,chordsPath,'index.html'),'utf8');
 assert.equal((chords.match(/class="score-chord-card"/g) || []).length, 10);
@@ -98,7 +102,7 @@ assert.equal(fs.readFileSync(path.join(dist,'assets/piano-chords-c-major-a4.pdf'
 assert(chords.includes(`href="${base}/${catalogPath}twinkle-twinkle/"`));
 assert(chords.includes('data-track-event="score_chord_sheet_click"'));
 assert(chords.includes('data-track-event="score_store_click"'));
-assert(beginner.includes(`href="${base}/${notesPath}"`));
+assert(catalogTools.includes(`href="${base}/${notesPath}"`));
 const pianoNotes = fs.readFileSync(path.join(dist,notesPath,'index.html'),'utf8');
 assert(pianoNotes.includes('href="'+base+'/assets/piano-keyboard-notes-a4.pdf" download data-track-early-download'));
 assert(pianoNotes.includes('data-track-location="piano_keyboard_pdf"'));
