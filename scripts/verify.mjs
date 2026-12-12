@@ -143,6 +143,29 @@ assert(noteLength.includes(`href="${base}/${metronomePath}?bpm=80"`));
 const rhythmWave = fs.readFileSync(path.join(dist,'assets/hometown-spring-rhythm.wav'));
 assert.equal(rhythmWave.subarray(8,12).toString(),'WAVE');
 assert.equal(rhythmWave.readUInt32LE(40),rhythmWave.readUInt32LE(24)*3*2);
+assert(noteLength.includes(`data-note-duration-comparison src="${base}/assets/note-duration-comparison-80.wav"`));
+for(const icon of ['whole','half','quarter','eighth','sixteenth']){
+  assert(noteLength.includes(`src="${base}/assets/${icon}-note.png"`));
+}
+const durationWave=fs.readFileSync(path.join(dist,'assets/note-duration-comparison-80.wav'));
+const durationRate=durationWave.readUInt32LE(24);
+assert.equal(durationRate,22050);
+assert.equal(durationWave.readUInt32LE(40),durationRate*15*2);
+function peakInDurationSample(from,to){
+  let peak=0;
+  for(let i=Math.ceil(from*durationRate);i<Math.floor(to*durationRate);i++){
+    peak=Math.max(peak,Math.abs(durationWave.readInt16LE(44+i*2)));
+  }
+  return peak;
+}
+for(const [index,length] of [3,1.5,0.75,0.375,0.1875].entries()){
+  const end=index*3+length;
+  assert(peakInDurationSample(end-.048,end-.032)>500,'The tone reaches its note length');
+  if(index>0){
+    assert.equal(peakInDurationSample(end+.035,end+.065),0,'The tone ends at the expected boundary');
+  }
+}
+assert(peakInDurationSample(12.754,12.763)>300,'The metronome clicks after the sixteenth note ends');
 const pickup = fs.readFileSync(path.join(dist,pickupPath,'index.html'),'utf8');
 assert(noteLength.includes(`href="${base}/${pickupPath}"`));
 assert(pickup.includes(`src="${base}/assets/fur-elise.png"`));

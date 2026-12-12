@@ -4,7 +4,7 @@ import { renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes } fro
 import { renderKeySignatureRows } from './key-signatures.mjs';
 import { buildReferenceAudio, renderGuitarStringLinks, renderReferenceTones } from './guitar-reference-tones.mjs';
 import path from 'node:path';
-import { buildHometownRhythmAudio } from './note-length-audio.mjs';
+import { buildHometownRhythmAudio, buildNoteDurationAudio } from './note-length-audio.mjs';
 import { buildPianoPedalAudio } from './piano-pedal-audio.mjs';
 import { buildDynamicsAudio } from './dynamics-audio.mjs';
 import { buildArticulationAudio } from './articulation-audio.mjs';
@@ -85,7 +85,7 @@ const sitemapLastModified = {
   'score-piano-notes': '2026-12-11',
   'score-key-signatures': '2026-12-12',
   'score-bass-clef': '2026-12-12',
-  'score-note-length': '2026-12-08',
+  'score-note-length': '2026-12-12',
   'score-dotted-notes': '2026-12-11',
   'score-pickup-measure': '2026-12-11',
   'score-triplets': '2026-12-11',
@@ -241,6 +241,7 @@ for(const instrument of ['guitar','violin']) {
 }
 buildHometownRhythmAudio(path.join(source,'assets/studio-scores/gohyangui-bom.json'),
   path.join(dist,'assets/hometown-spring-rhythm.wav'));
+buildNoteDurationAudio(path.join(dist,'assets/note-duration-comparison-80.wav'));
 buildRestPracticeAudio(path.join(source,'assets/studio-scores/gohyangui-bom.json'),path.join(dist,'assets'));
 buildTripletAudio(path.join(dist,'assets'));
 buildCompoundMeterAudio(path.join(source,'assets','studio-scores','silent-night.json'), path.join(dist,'assets'));

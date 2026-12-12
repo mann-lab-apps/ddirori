@@ -1,8 +1,16 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { renderMonoPcmWave } from './pcm-wave.mjs';
+import { renderRhythmExercise } from './rhythm-audio.mjs';
 
 const semitones = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const beats = { quarter: 1, eighth: 0.5 };
+
+export function buildNoteDurationAudio(outputPath) {
+  const beatsPerMeasure = 4;
+  const noteLengths = [4, 2, 1, 0.5, 0.25];
+  const notes = noteLengths.map((length, measure) => [measure * beatsPerMeasure, length, 67]);
+  renderRhythmExercise(notes, outputPath, noteLengths.length * beatsPerMeasure);
+}
 
 export function buildHometownRhythmAudio(studioScorePath, outputPath) {
   const { score } = JSON.parse(readFileSync(studioScorePath, 'utf8'));

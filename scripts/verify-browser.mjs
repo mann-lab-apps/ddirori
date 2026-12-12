@@ -937,6 +937,20 @@ try{
      events[1][1]==='score_rhythm_sheet_click' &&
      events.every(([, , params])=>params.content_slug==='gohyangui-bom' && params.location==='note_length_guide');
  }));
+ await measured.getByRole('link',{name:'다섯 음표 길이 듣기'}).click();
+ check('The duration link jumps to the comparison and the chart has the five exact lengths',
+   new URL(measured.url()).hash==='#note-duration-listen' &&
+   (await measured.locator('[data-note-duration-table] tbody tr td:last-child').allTextContents()).join(',')==='3초,1.5초,0.75초,0.375초,0.1875초');
+ const durationComparison=measured.locator('[data-note-duration-comparison]');
+ await durationComparison.click({position:{x:18,y:24}});
+ await measured.waitForFunction(()=>document.querySelector('[data-note-duration-comparison]').currentTime>0);
+ await durationComparison.evaluate(audio=>audio.dispatchEvent(new Event('playing')));
+ check('The 15-second comparison pauses the piece and records one separate start',
+   await durationComparison.evaluate(audio=>audio.duration===15 && !audio.paused) &&
+   await rhythmExample.evaluate(audio=>audio.paused) && await measured.evaluate(()=>{
+     const events=window.dataLayer.filter(([command])=>command==='event');
+     return events.length===3 && events[2][1]==='score_note_duration_play' && events[2][2].content_slug==='note-length';
+   }));
  await measured.goto(new URL(pickupPath,'https://ddirori.com/').href);
  await measured.waitForFunction(()=>window.dataLayer?.some(args=>args[0]==='config'));
  const pickupAudio=measured.locator('audio[data-guide-sample="fur-elise"]');
