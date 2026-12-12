@@ -1,0 +1,36 @@
+.score-scale-comparison { max-width: 65rem; }
+.score-scale-comparison > p { margin-block: 8px 16px; }
+.score-scale-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 12px;
+  margin-block: 16px;
+}
+.score-scale-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+.score-scale-tones {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.score-scale-tones li {
+  display: grid;
+  gap: 2px;
+  padding-block: 7px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.score-scale-tones li + li { border-inline-start: 0; }
+.score-scale-tones li.score-scale-flat { background: var(--selection); }
+.score-scale-tones span { color: var(--muted); font-size: clamp(.63rem, 1.75vw, .8rem); }
+.score-scale-intervals { color: var(--muted); }
+.score-scale-card audio { display: block; width: 100%; margin-top: 10px; }
