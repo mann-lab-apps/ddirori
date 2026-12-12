@@ -80,6 +80,31 @@
 .score-chord-status { margin: 0; }
 .score-chord-grid ~ .score-guide-step { margin-top: clamp(24px, 4vw, 48px); }
 
+.score-accompaniment-table {
+  width: 100%;
+  max-width: 38rem;
+  margin-block: 1rem;
+  border-collapse: collapse;
+}
+.score-accompaniment-table :is(th, td) {
+  border: 1px solid var(--border);
+  padding: .45rem;
+  text-align: left;
+}
+.score-accompaniment-table th {
+  background: var(--surface-muted);
+  white-space: nowrap;
+}
+.score-accompaniment-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem 1.25rem;
+  max-width: 38rem;
+}
+.score-accompaniment-samples h3 { font-size: 1rem; margin-block: .5rem; }
+.score-accompaniment-samples p { margin-top: 0; }
+.score-accompaniment-samples audio { display: block; width: 100%; margin-block: .5rem; }
+
 @media (max-width: 760px) {
   .score-chord-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

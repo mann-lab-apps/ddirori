@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- early download analytics -->
   <title>피아노 코드표 · 다장조 기본 코드와 C7·Cmaj7 차이 | 띠로리 스코어</title>
-  <meta name="description" content="다장조 기본 코드 7개의 계이름과 건반 위치를 보거나 A4 코드표 PDF를 받으세요. C·C7·Cmaj7은 어떤 건반이 추가되고 소리가 어떻게 다른지 비교할 수 있어요.">
+  <meta name="description" content="다장조 기본 코드 7개의 계이름과 건반 위치를 보고 A4 코드표 PDF를 받으세요. C와 F로 왼손 반주를 연습하고 C·C7·Cmaj7의 소리를 비교해 보세요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ddirori.com/score/guides/piano-chords/">
   <meta property="og:title" content="피아노 코드표 · 다장조 기본 코드와 C7·Cmaj7 차이 | 띠로리 스코어">
-  <meta property="og:description" content="다장조 기본 코드 7개의 계이름과 건반 위치를 보거나 A4 코드표 PDF를 받으세요. C·C7·Cmaj7은 어떤 건반이 추가되고 소리가 어떻게 다른지 비교할 수 있어요.">
+  <meta property="og:description" content="다장조 기본 코드 7개의 계이름과 건반 위치를 보고 A4 코드표 PDF를 받으세요. C와 F로 왼손 반주를 연습하고 C·C7·Cmaj7의 소리를 비교해 보세요.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ddirori.com/score/guides/piano-chords/">
   <meta property="og:locale" content="ko_KR">
@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="./score-piano-chords.css">
   <script type="module" src="./main.js"></script>
   <script type="module" src="./score-piano-chords.js"></script>
+  <script type="module" src="./score-guide-audio.js"></script>
 </head>
 
 <body id="top" data-page="score-piano-chords">
@@ -39,7 +40,9 @@
            data-track-content-type="score" data-track-content-slug="piano-chords"
            data-track-file="piano-chords-c-major-a4.pdf">다장조 A4 코드표 PDF 받기 <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="#seventh-chords">C7·Cmaj7 비교 보기 <span aria-hidden="true">↓</span></a>
-        <a class="text-link" href="#chord-practice">작은별 반주 예시 보기 <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#chord-accompaniment" data-track-event="score_chord_accompaniment_open"
+           data-track-location="chord_guide_intro" data-track-content-type="guide"
+           data-track-content-slug="piano-chords">왼손 반주 연습 듣기 <span aria-hidden="true">↓</span></a>
       </div>
     </header>
 
@@ -55,6 +58,39 @@
         <!-- piano seventh comparison -->
       </ul>
       <p class="score-chord-status caption" data-chord-status role="status"></p>
+    </section>
+
+    <section class="score-guide-step score-guide-sharing" aria-labelledby="chord-accompaniment"
+             data-sample-event="score_chord_accompaniment_play" data-sample-location="chord_guide_accompaniment"
+             data-sample-slug="piano-chords">
+      <h2 id="chord-accompaniment">피아노 왼손 반주 · C에서 F로</h2>
+      <p>60 BPM에서 코드 하나에 네 박씩 세어요. C는 가운데 도(C4)보다 한 옥타브 낮은 도(C3)에서, F는 그 위의 파(F3)에서 시작해요.</p>
+      <table class="score-accompaniment-table" aria-labelledby="chord-accompaniment">
+        <thead><tr><th scope="col">마디</th><th scope="col">함께 누를 건반</th><th scope="col">1~4박 순서</th></tr></thead>
+        <tbody>
+          <!-- piano accompaniment rows -->
+        </tbody>
+      </table>
+      <div class="score-accompaniment-samples">
+        <div>
+          <h3 id="chord-block">세 음을 한꺼번에</h3>
+          <p>첫 박에 세 음을 함께 누르고 넷째 박까지 유지해요.</p>
+          <audio controls preload="none" aria-labelledby="chord-block" data-guide-sample="block"
+                 src="./assets/piano-accompaniment-block-60.wav"></audio>
+        </div>
+        <div>
+          <h3 id="chord-broken">한 박에 한 음씩</h3>
+          <p>같은 세 음을 낮은 음부터 차례로 누르고, 넷째 박에 두 번째 음을 다시 눌러요.</p>
+          <audio controls preload="none" aria-labelledby="chord-broken" data-guide-sample="broken"
+                 src="./assets/piano-accompaniment-broken-60.wav"></audio>
+        </div>
+      </div>
+      <div class="score-guide-contents">
+        <a class="text-link" href="./score-metronome.html?bpm=60"
+           data-track-event="score_chord_accompaniment_metronome" data-track-location="chord_guide_accompaniment"
+           data-track-content-type="tool" data-track-content-slug="metronome">60 BPM 메트로놈으로 연습하기 <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#chord-practice">작은별에 반주 붙이기 <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
 
     <section class="score-guide-step score-guide-sharing" aria-labelledby="chord-practice">

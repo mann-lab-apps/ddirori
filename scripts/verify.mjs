@@ -100,6 +100,22 @@ assert.match(seventhComparison, /style="--key-position:6" data-selected/);
 assert(chords.includes(`href="${base}/assets/piano-chords-c-major-a4.pdf" download data-track-early-download`));
 assert(chords.includes('data-track-location="chord_guide_pdf"'));
 assert.equal(fs.readFileSync(path.join(dist,'assets/piano-chords-c-major-a4.pdf')).subarray(0,5).toString(),'%PDF-');
+assert.match(chords, /href="#chord-accompaniment" data-track-event="score_chord_accompaniment_open"/);
+assert(chords.includes(`href="${base}/${metronomePath}?bpm=60"`));
+const accompaniment = chords.match(/aria-labelledby="chord-accompaniment"\s+data-sample-event="score_chord_accompaniment_play"([\s\S]*?)<\/section>/)?.[1] ?? '';
+assert.deepEqual([...accompaniment.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)]
+  .map(([,bar,keys,beats])=>[bar,keys,beats]),[
+  ['1. C','도(C3) · 미(E3) · 솔(G3)','도 → 미 → 솔 → 미'],
+  ['2. F','파(F3) · 라(A3) · 도(C4)','파 → 라 → 도 → 라'],
+]);
+for (const sample of ['block','broken']) {
+  const audio = `piano-accompaniment-${sample}-60.wav`;
+  assert(accompaniment.includes(`data-guide-sample="${sample}"`));
+  assert(accompaniment.includes(`src="${base}/assets/${audio}"`));
+  const wave = fs.readFileSync(path.join(dist,'assets',audio));
+  assert.equal(wave.subarray(0,4).toString(),'RIFF');
+  assert.equal(wave.readUInt32LE(40) / wave.readUInt32LE(28),8);
+}
 
 assert(chords.includes(`href="${base}/${catalogPath}twinkle-twinkle/"`));
 assert(chords.includes('data-track-event="score_chord_sheet_click"'));

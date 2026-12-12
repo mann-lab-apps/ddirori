@@ -21,6 +21,7 @@ import { buildFrettedChordAudio, renderFrettedChordCharts } from './fretted-chor
 import { buildGuitarTabAudio, renderGuitarTabTable } from './guitar-tab.mjs';
 import { buildScaleComparisonAudio, renderScaleCards } from './scale-comparison.mjs';
 import { renderPianoScaleFingering } from './piano-scale-fingering.mjs';
+import { buildPianoAccompanimentAudio, renderAccompanimentRows } from './piano-accompaniment.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -98,7 +99,7 @@ const nestedRoutes={
 // Update a route's date when its main content changes, independently of deploys.
 const sitemapLastModified = {
   'score-ipad-pdf': '2026-12-07',
-  'score-piano-chords': '2026-12-12',
+  'score-piano-chords': '2026-12-13',
   'score-piano-notes': '2026-12-13',
   'score-key-signatures': '2026-12-13',
   'score-major-minor-scales': '2026-12-13',
@@ -192,6 +193,7 @@ function rewrite(html,name){
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
   html=html.replace('<!-- piano chord cards -->',()=>renderPianoChordCards('diatonic'));
   html=html.replace('<!-- piano seventh comparison -->',()=>renderPianoChordCards('comparison'));
+  html=html.replace('<!-- piano accompaniment rows -->',renderAccompanimentRows);
   html=html.replace('<!-- key signature rows -->',renderKeySignatureRows);
   html=html.replace('<!-- accidental examples -->',renderAccidentalExamples);
   html=html.replace('<!-- violin fingering scale tables -->',renderViolinFingeringTables);
@@ -298,6 +300,7 @@ buildAccidentalAudio(path.join(dist,'assets'));
 for (const instrument of ['guitar','ukulele']) buildFrettedChordAudio(instrument,path.join(dist,'assets'));
 buildGuitarTabAudio(path.join(dist,'assets'));
 buildScaleComparisonAudio(path.join(dist,'assets'));
+buildPianoAccompanimentAudio(path.join(dist,'assets'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));

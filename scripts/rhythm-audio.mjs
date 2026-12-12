@@ -2,13 +2,12 @@ import { writeFileSync } from 'node:fs';
 import { renderMonoPcmWave } from './pcm-wave.mjs';
 
 const sampleRate = 22050;
-const secondsPerBeat = 60 / 80;
-
-export function renderRhythmExercise(notes, destination, beatCount) {
+export function renderRhythmExercise(notes, destination, beatCount, bpm = 80) {
+  const secondsPerBeat = 60 / bpm;
   const tones = notes.map(([offset, length, midi]) => ({
     start: offset * secondsPerBeat,
     end: (offset + length) * secondsPerBeat,
-    frequency: 440 * 2 ** ((midi - 69) / 12),
+    frequencies: [].concat(midi).map(note => 440 * 2 ** ((note - 69) / 12)),
   }));
   const wave = renderMonoPcmWave(sampleRate, beatCount * secondsPerBeat * sampleRate, index => {
     const time = index / sampleRate;
@@ -19,10 +18,12 @@ export function renderRhythmExercise(notes, destination, beatCount) {
     const note = tones.find(({ start, end }) => time >= start && time < end);
     if (!note) return Math.round(click);
     const age = time - note.start;
-    const phase = Math.PI * 2 * note.frequency * age;
     const envelope = Math.min(age / .01, 1, (note.end - time) / .028);
-    return Math.round(click + 8500 * envelope * Math.exp(-.5 * age) *
-      (.8 * Math.sin(phase) + .14 * Math.sin(2 * phase)));
+    const sound = note.frequencies.reduce((sum, frequency) => {
+      const phase = Math.PI * 2 * frequency * age;
+      return sum + .8 * Math.sin(phase) + .14 * Math.sin(2 * phase);
+    }, 0) / note.frequencies.length;
+    return Math.round(click + 8500 * envelope * Math.exp(-.5 * age) * sound);
   });
   writeFileSync(destination, wave);
 }
