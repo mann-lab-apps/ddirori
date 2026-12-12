@@ -29,13 +29,14 @@ const jumpPath = 'score/guides/jump-signs/';
 const pedalPath = 'score/guides/piano-pedal/';
 const guitarPath = 'score/guides/guitar-tuning/';
 const violinPath = 'score/guides/violin-tuning/';
+const violinFingeringPath = 'score/guides/violin-fingering/';
 const bpmPath = 'score/guides/bpm/';
 const carolPath = 'score/sheet-music/christmas-carols/';
 const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),dottedNotesPath.slice(0,-1),pickupPath.slice(0,-1),tripletsPath.slice(0,-1),compoundMeterPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),articulationPath.slice(0,-1),trillPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),violinPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),noteLengthPath.slice(0,-1),dottedNotesPath.slice(0,-1),pickupPath.slice(0,-1),tripletsPath.slice(0,-1),compoundMeterPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),articulationPath.slice(0,-1),trillPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),violinPath.slice(0,-1),violinFingeringPath.slice(0,-1),bpmPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -338,6 +339,21 @@ const violin = fs.readFileSync(path.join(dist,violinPath,'index.html'),'utf8');
 assert.equal((violin.match(/<audio controls preload="none"/g) || []).length, 4);
 assert(violin.includes('data-track-location="violin_tuning_guide"'));
 assert(violin.includes(`href="${base}/score/#practice-tools"`));
+const violinFingering = fs.readFileSync(path.join(dist,violinFingeringPath,'index.html'),'utf8');
+for (const source of [violin,signatures]) {
+  assert(source.includes(`href="${base}/${violinFingeringPath}" data-track-event="score_violin_scale_open"`));
+}
+for (const destination of [violinPath,signaturesPath]) {
+  assert(violinFingering.includes(`href="${base}/${destination}"`));
+}
+assert.deepEqual([...violinFingering.matchAll(/data-finger="(\d)" data-scale-pitch="([^"]+)"/g)]
+  .map(([,finger,note])=>[Number(finger),note]),
+  [[0,'D4'],[1,'E4'],[2,'F#4'],[3,'G4'],[0,'A4'],[1,'B4'],[2,'C#5'],[3,'D5']]);
+const violinScaleFile='assets/violin-d-major-ascending-80.wav';
+assert(violinFingering.includes(`src="${base}/${violinScaleFile}"`));
+const violinScale=fs.readFileSync(path.join(dist,violinScaleFile));
+assert.equal(violinScale.subarray(8,12).toString(),'WAVE');
+assert.equal(violinScale.readUInt32LE(40),violinScale.readUInt32LE(24)*6*2);
 function verifyReferenceTones(page,instrument,expected){
   const pitches=Object.entries(expected);
   for (const [index, [note, hertz]] of pitches.entries()) {
@@ -631,7 +647,7 @@ const datedSitemapUrls = new Set(Array.from(
   sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
   ([, url]) => url,
 ));
-for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, dottedNotesPath, pickupPath, tripletsPath, compoundMeterPath, restsPath, dynamicsPath, articulationPath, trillPath, tiesAndSlursPath, repeatPath, jumpPath, pedalPath, guitarPath, violinPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
+for (const route of [guidePath, chordsPath, notesPath, bassPath, signaturesPath, noteLengthPath, dottedNotesPath, pickupPath, tripletsPath, compoundMeterPath, restsPath, dynamicsPath, articulationPath, trillPath, tiesAndSlursPath, repeatPath, jumpPath, pedalPath, guitarPath, violinPath, violinFingeringPath, bpmPath, metronomePath, catalogPath, staffPaperPath, carolPath, sheetPath, ...indexedPaths.map(page => page + '/')]) {
   assert(datedSitemapUrls.has(`https://ddirori.com/${route}`), `${route}: sitemap has a content modification date`);
 }
 const sitemapPreviews = {};

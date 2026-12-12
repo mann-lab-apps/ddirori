@@ -1,0 +1,36 @@
+.score-violin-fingering .score-guide-intro { margin-bottom: clamp(24px, 4vw, 42px); }
+.score-violin-scale { max-width: 50rem; }
+.score-violin-scale > p { margin-block: 8px 14px; }
+.score-violin-scale-tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 12px;
+  margin-block: 16px;
+}
+.score-violin-scale-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.score-violin-scale-table caption {
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  text-align: start;
+  font-weight: 700;
+}
+.score-violin-scale-table :is(th, td) {
+  padding: 8px 3px;
+  border: 1px solid var(--border);
+}
+.score-violin-scale-table th { color: var(--muted); }
+.score-violin-scale-table :is(strong, span) { display: block; }
+.score-violin-scale-table td:is([data-finger="2"], [data-finger="3"]) { background: var(--selection); }
+.score-violin-scale-table td span { color: var(--muted); font-size: .82rem; }
+.score-violin-scale-audio {
+  display: block;
+  width: min(100%, 26rem);
+  margin-block: 12px 5px;
+}

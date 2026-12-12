@@ -14,6 +14,7 @@ import { buildTiesAndSlursAudio } from './ties-and-slurs-audio.mjs';
 import { buildPickupMeasureAudio } from './pickup-measure-audio.mjs';
 import { buildCompoundMeterAudio } from './compound-meter-audio.mjs';
 import { buildTrillAudio } from './trill-audio.mjs';
+import { buildViolinFingeringAudio, renderViolinFingeringTables } from './violin-fingering.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -48,7 +49,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-violin-tuning','score-violin-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -72,6 +73,7 @@ const nestedRoutes={
   'score-piano-pedal':'score/guides/piano-pedal',
   'score-guitar-tuning':'score/guides/guitar-tuning',
   'score-violin-tuning':'score/guides/violin-tuning',
+  'score-violin-fingering':'score/guides/violin-fingering',
   'score-bpm':'score/guides/bpm',
   'score-metronome':'score/tools/metronome',
   'score-catalog':'score/sheet-music',
@@ -101,7 +103,8 @@ const sitemapLastModified = {
   'score-jump-signs': '2026-12-11',
   'score-piano-pedal': '2026-12-12',
   'score-guitar-tuning': '2026-12-12',
-  'score-violin-tuning': '2026-12-08',
+  'score-violin-tuning': '2026-12-12',
+  'score-violin-fingering': '2026-12-12',
   'score-bpm': '2026-12-12',
   'score-metronome': '2026-12-11',
   'score-catalog': '2026-12-12',
@@ -170,6 +173,7 @@ function rewrite(html,name){
   html=html.replace('<!-- piano chord cards -->',()=>renderPianoChordCards('diatonic'));
   html=html.replace('<!-- piano seventh comparison -->',()=>renderPianoChordCards('comparison'));
   html=html.replace('<!-- key signature rows -->',renderKeySignatureRows);
+  html=html.replace('<!-- violin fingering scale tables -->',renderViolinFingeringTables);
   const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
   html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(noteLayout));
   html=html.replace('<!-- twinkle opening notes -->',()=>{
@@ -261,6 +265,7 @@ buildPianoPedalAudio(path.join(dist,'assets'));
 buildDynamicsAudio(path.join(source,'assets/studio-scores/twinkle-twinkle.json'),path.join(dist,'assets'));
 buildArticulationAudio(path.join(source,'assets/studio-scores/canon-in-d.json'),path.join(dist,'assets'));
 buildTrillAudio(path.join(dist,'assets'));
+buildViolinFingeringAudio(path.join(dist,'assets'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));
