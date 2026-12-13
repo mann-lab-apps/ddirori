@@ -86,6 +86,19 @@ figure{margin:0}
 .score-catalog-starters strong { color: var(--action); }
 .score-catalog-starters span { color: var(--muted); font-size: .82rem; }
 .score-catalog-starters a:is(:hover, :focus-visible) strong { text-decoration: underline; }
+.score-two-hand-steps {
+  max-width: 43rem;
+  margin-block: 16px 0;
+  padding-inline-start: 1.5em;
+}
+.score-two-hand-steps li {
+  padding: 12px 0 4px;
+  border-bottom: 1px solid var(--border);
+}
+.score-two-hand-steps li::marker { font-weight: 700; }
+.score-two-hand-steps h3 { font-size: 1.125rem; }
+.score-two-hand-steps p { margin-top: 6px; }
+.score-two-hand-steps .score-guide-contents { margin-top: 4px; }
 .score-catalog-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

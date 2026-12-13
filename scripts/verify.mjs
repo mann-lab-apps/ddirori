@@ -67,12 +67,19 @@ const score=fs.readFileSync(path.join(dist,'score/index.html'),'utf8');
 const catalog=fs.readFileSync(path.join(dist,catalogPath,'index.html'),'utf8');
 assert(score.includes(`href="${base}/${catalogPath}"`), 'Score links to the free sheet catalog');
 assert(catalog.includes('<title>쉬운 피아노 악보 · 무료 PDF와 계이름 | 띠로리</title>'));
-const catalogPdfs=[...catalog.matchAll(/href="([^"]+\.pdf)" download data-track-early-download/g)].map(([,href])=>href);
+const twoHandPractice=catalog.match(/<section aria-labelledby="two-hand-practice">[\s\S]*?<\/section>/)?.[0]??'';
+const catalogPdfs=[...catalog.replace(twoHandPractice,'').matchAll(/href="([^"]+\.pdf)" download data-track-early-download/g)].map(([,href])=>href);
 assert.deepEqual(catalogPdfs.sort(), [
   ...sheetMusic.map(([,sheet])=>`${base}/assets/${sheet.slug}.pdf`),
   `${base}/assets/bach-bwv-846-prelude.pdf`,
   `${base}/assets/beginner-piano-three-songs-a4.pdf`,
-].sort(), 'The catalog links each published PDF exactly once');
+].sort(), 'The main list and its bundle link each published PDF exactly once');
+assert(catalog.includes('href="#two-hand-practice" data-track-event="score_two_hand_practice_open"'));
+assert.deepEqual([...twoHandPractice.matchAll(/href="([^"]+)" data-track-event="score_two_hand_practice_pick"/g)].map(([,href])=>href),
+  [`${base}/${notesPath}#grand-staff-practice`,`${base}/${catalogPath}chopsticks/#score-practice-audio`,`${base}/${sheetPath}#practice-tip`]);
+assert.deepEqual([...twoHandPractice.matchAll(/href="([^"]+)" download data-track-early-download/g)].map(([,href])=>href),
+  [`${base}/assets/chopsticks.pdf`,`${base}/assets/bach-bwv-846-prelude.pdf`]);
+assert(twoHandPractice.includes(`href="${base}/score/guides/ipad-pdf/#import-pdf" data-track-event="score_two_hand_ipad_guide_open"`));
 assert(catalog.includes('data-track-location="catalog_beginner_bundle"'));
 assert(catalog.includes('초보 연습곡 3곡 PDF 받기'));
 const beginnerBundle=fs.readFileSync(path.join(dist,'assets','beginner-piano-three-songs-a4.pdf'));
