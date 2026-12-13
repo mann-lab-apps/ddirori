@@ -1,0 +1,159 @@
+{
+  "search_console": [
+    {
+      "page_path": "/score/sheet-music/christmas-carols/",
+      "start_date": "2026-12-05",
+      "end_date": "2026-12-11"
+    },
+    {
+      "page_path": "/score/sheet-music/christmas-carols/",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-20"
+    },
+    {
+      "page_path": "/score/sheet-music/jingle-bells/",
+      "start_date": "2026-12-05",
+      "end_date": "2026-12-11"
+    },
+    {
+      "page_path": "/score/sheet-music/jingle-bells/",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-20"
+    }
+  ],
+  "ga4": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "name": "baseline",
+        "start_date": "2026-12-05",
+        "end_date": "2026-12-11"
+      },
+      {
+        "name": "first_full_week",
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-21"
+      }
+    ],
+    "dimensions": [
+      "pagePath",
+      "eventName",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/sheet-music/christmas-carols/",
+                  "/score/sheet-music/christmas-carols",
+                  "/score/sheet-music/christmas-carols/index",
+                  "/score/sheet-music/christmas-carols/index.html",
+                  "/score-christmas-carols.html",
+                  "/score/sheet-music/jingle-bells/",
+                  "/score/sheet-music/jingle-bells",
+                  "/score/sheet-music/jingle-bells/index",
+                  "/score/sheet-music/jingle-bells/index.html",
+                  "/score-jingle-bells.html",
+                  "/score/sheet-music/silent-night/",
+                  "/score/sheet-music/silent-night",
+                  "/score/sheet-music/silent-night/index",
+                  "/score/sheet-music/silent-night/index.html",
+                  "/score-silent-night.html",
+                  "/score/sheet-music/"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "page_view",
+                  "score_carol_hub_open",
+                  "score_carol_preview_play",
+                  "score_carol_preview_sheet_click",
+                  "score_pdf_download_click"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 500
+  }
+}
