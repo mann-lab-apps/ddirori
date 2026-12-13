@@ -269,6 +269,13 @@ figure{margin:0}
 .score-bpm-interval { color: var(--muted); }
 .score-bpm-panel [data-bpm-tap] { touch-action: manipulation; }
 .score-bpm-panel .score-bpm-practice { margin-top: 12px; }
+.score-bpm-reference {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.score-bpm-reference h2 { margin: 0 0 8px; font-size: 1.125rem; }
+.score-bpm-reference audio { display: block; width: 100%; margin-top: 10px; }
 .score-bpm-examples { margin-top: clamp(24px, 4vw, 48px); }
 
 .score-sheet-hero {

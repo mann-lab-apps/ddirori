@@ -23,6 +23,7 @@ import { buildScaleComparisonAudio, renderScaleCards } from './scale-comparison.
 import { renderPianoScaleFingering } from './piano-scale-fingering.mjs';
 import { buildPianoAccompanimentAudio, renderAccompanimentRows } from './piano-accompaniment.mjs';
 import { buildTempoExamples, renderTempoExamples } from './tempo-markings.mjs';
+import { renderRhythmExercise } from './rhythm-audio.mjs';
 import { renderChordTranspositionRows } from './chord-transposition.mjs';
 import { buildSheetPracticeAudio, leftHandPracticeRows, sheetPracticeAudioFile } from './sheet-practice-audio.mjs';
 
@@ -132,7 +133,7 @@ const sitemapLastModified = {
   'score-ukulele-chords': '2026-12-12',
   'score-violin-fingering': '2026-12-12',
   'score-recorder-fingering': '2026-12-13',
-  'score-bpm': '2026-12-12',
+  'score-bpm': '2026-12-13',
   'score-tempo-markings': '2026-12-13',
   'score-metronome': '2026-12-13',
   'score-catalog': '2026-12-13',
@@ -335,6 +336,7 @@ buildGuitarTabAudio(path.join(dist,'assets'));
 buildScaleComparisonAudio(path.join(dist,'assets'));
 buildPianoAccompanimentAudio(path.join(dist,'assets'));
 buildTempoExamples(path.join(dist,'assets'));
+renderRhythmExercise([], path.join(dist,'assets','bpm-reference-90.wav'), 8, 90, new Set([0, 4]));
 for (const sheet of Object.values(sheetMusic)) {
   if (!sheet.practiceAudio) continue;
   buildSheetPracticeAudio(sheetModelPath(sheet),path.join(dist,'assets'),sheet);

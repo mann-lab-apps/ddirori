@@ -628,6 +628,12 @@ for (const [slug,bpm] of [['andante',80],['moderato',112],['allegro',144]]) {
 }
 assert(bpmGuide.includes(`href="${base}/${noteLengthPath}"`));
 assert(bpmGuide.includes(`src="${base}/score-bpm.js"`));
+assert(bpmGuide.includes(`src="${base}/score-guide-audio.js"`));
+assert(bpmGuide.includes('data-sample-event="score_bpm_reference_play" data-sample-location="bpm_guide"'));
+assert(bpmGuide.includes(`data-guide-sample="90_bpm" src="${base}/assets/bpm-reference-90.wav"`));
+const bpmReference=fs.readFileSync(path.join(dist,'assets','bpm-reference-90.wav'));
+assert.equal(bpmReference.subarray(8,12).toString(),'WAVE');
+assert.equal(bpmReference.readUInt32LE(40),bpmReference.readUInt32LE(24)*8*60/90*2);
 assert(bpmGuide.includes(`href="${base}/${metronomePath}" data-bpm-practice`));
 assert(bpmGuide.includes(`href="${base}/${catalogPath}twinkle-twinkle/"`));
 assert(catalog.includes(`href="${base}/${sheetPath}"`));

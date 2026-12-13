@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BPM 측정기 · 탭으로 BPM 재기 | 띠로리 스코어</title>
-  <meta name="description" content="박에 맞춰 버튼을 누르면 40~220 BPM과 한 박이 몇 초인지 함께 보여줘요. 잰 속도를 메트로놈에 바로 적용해 보세요.">
+  <meta name="description" content="음악의 박에 맞춰 탭하면 40~220 BPM과 한 박의 길이를 보여줘요. 90 BPM 기준음으로 연습하고 잰 속도로 무료 메트로놈을 열어 보세요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ddirori.com/score/guides/bpm/">
   <meta property="og:title" content="BPM 측정기 · 탭으로 BPM 재기 | 띠로리 스코어">
-  <meta property="og:description" content="박에 맞춰 버튼을 누르면 40~220 BPM과 한 박이 몇 초인지 함께 보여줘요. 잰 속도를 메트로놈에 바로 적용해 보세요.">
+  <meta property="og:description" content="음악의 박에 맞춰 탭하면 40~220 BPM과 한 박의 길이를 보여줘요. 90 BPM 기준음으로 연습하고 잰 속도로 무료 메트로놈을 열어 보세요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ddirori.com/score/guides/bpm/">
   <meta property="og:locale" content="ko_KR">
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./score.css">
   <script type="module" src="./main.js"></script>
   <script type="module" src="./score-bpm.js"></script>
+  <script type="module" src="./score-guide-audio.js"></script>
 </head>
 
 <body id="top" data-page="score-bpm">
@@ -47,6 +48,14 @@
       <a class="text-link score-bpm-practice" href="./score-metronome.html" data-bpm-practice
          data-track-location="bpm_guide"
          data-track-content-type="score">메트로놈에서 연습하기 <span aria-hidden="true">→</span></a>
+      <section class="score-bpm-reference" aria-labelledby="bpm-reference-title"
+               data-sample-event="score_bpm_reference_play" data-sample-location="bpm_guide"
+               data-sample-content-type="tool" data-sample-slug="bpm">
+        <h2 id="bpm-reference-title">90 BPM 기준음으로 연습하기</h2>
+        <p>아래 소리를 재생한 뒤 위 버튼을 박마다 한 번씩 누르세요. 높고 낮은 소리 모두 한 박이에요. 네다섯 번 눌러 90 BPM에 가까운지 확인해 보세요.</p>
+        <audio controls preload="none" aria-labelledby="bpm-reference-title"
+               data-guide-sample="90_bpm" src="./assets/bpm-reference-90.wav"></audio>
+      </section>
     </section>
 
     <section class="score-guide-step score-guide-sharing score-bpm-examples" aria-labelledby="beat-length">
