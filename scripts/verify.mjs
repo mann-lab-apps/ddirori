@@ -777,6 +777,12 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
      '도 도 레 도 레','미 레 도 라 솔 라','도 도 레 도','도',
    ]);
    assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+   assert(page.includes('href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"'));
+   assert(page.includes('data-sample-content-type="score" data-sample-slug="arirang"'));
+   assert(page.includes(`data-guide-sample="refrain" src="${base}/assets/arirang-practice-60.wav"`));
+   const practiceAudio=fs.readFileSync(path.join(dist,'assets','arirang-practice-60.wav'));
+   assert.equal(practiceAudio.subarray(8,12).toString(),'WAVE');
+   assert.equal(practiceAudio.readUInt32LE(40),practiceAudio.readUInt32LE(24)*27*2);
  }
  if (slug === 'twinkle-twinkle') {
    const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
