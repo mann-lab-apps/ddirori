@@ -17,7 +17,7 @@ import { buildTrillAudio } from './trill-audio.mjs';
 import { buildViolinFingeringAudio, renderViolinFingeringTables } from './violin-fingering.mjs';
 import { buildRecorderFirstTuneAudio, buildRecorderScaleAudio, renderRecorderFingeringTable, renderRecorderFirstTune } from './recorder-fingering.mjs';
 import { buildAccidentalAudio, renderAccidentalExamples } from './accidentals.mjs';
-import { buildFrettedChordAudio, renderFrettedChordCharts } from './fretted-chords.mjs';
+import { buildFrettedChordAudio, renderFrettedChordCharts, renderGuitarFChord } from './fretted-chords.mjs';
 import { buildGuitarTabAudio, renderGuitarTabTable } from './guitar-tab.mjs';
 import { buildScaleComparisonAudio, renderScaleCards } from './scale-comparison.mjs';
 import { renderPianoScaleFingering } from './piano-scale-fingering.mjs';
@@ -223,6 +223,7 @@ function rewrite(html,name){
   html=html.replace('<!-- tempo comparison examples -->',renderTempoExamples);
   html=html.replace('<!-- chord transposition rows -->',renderChordTranspositionRows);
   html=html.replace(/<!-- (guitar|ukulele) chord charts -->/g,(_,instrument)=>renderFrettedChordCharts(instrument));
+  html=html.replace('<!-- guitar f chord -->',renderGuitarFChord);
   html=html.replace('<!-- guitar tab practice table -->',renderGuitarTabTable);
   html=html.replace('<!-- major and minor scale cards -->',renderScaleCards);
   html=html.replace('<!-- piano scale fingering table -->',renderPianoScaleFingering);

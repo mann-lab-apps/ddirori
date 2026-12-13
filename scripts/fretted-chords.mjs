@@ -18,12 +18,13 @@ const chordCharts = {
     { name: 'G7', placements: [[0],[2,2],[1,1],[2,3]] },
   ],
 };
+const guitarF = { name: 'F', placements: [null,null,[3,3],[2,2],[1,1],[1,1]], barreFret: 1 };
 const tuning = { guitar: guitarStrings, ukulele: ukuleleStrings };
 const fingers = ['','검지','중지','약지'];
 const fileName = (instrument, name) => `${instrument}-chord-${name.toLowerCase()}.wav`;
 
-export function renderFrettedChordCharts(instrument) {
-  return chordCharts[instrument].map(({ name, placements }) => {
+export function renderFrettedChordCharts(instrument, charts = chordCharts[instrument]) {
+  return charts.map(({ name, placements, barreFret }) => {
     const id = `chord-${name.toLowerCase()}`;
     const fingering = placements.map((position, index) => {
       const number = placements.length - index;
@@ -35,7 +36,7 @@ export function renderFrettedChordCharts(instrument) {
       if (!position) return '<span>×</span>';
       return position[0] ? '<span></span>' : '<span class="score-guitar-open-string"></span>';
     }).join('');
-    const rows = [1,2,3].map(fret => `<div class="score-guitar-fret">
+    const rows = [1,2,3].map(fret => `<div class="score-guitar-fret${barreFret === fret ? ' score-guitar-short-barre' : ''}">
               <span class="score-guitar-fret-number">${fret}</span>
               ${placements.map(position => `<span class="score-guitar-string-cell">${position?.[0] === fret
                 ? `<b class="score-guitar-fret-finger">${position[1]}</b>` : ''}</span>`).join('')}
@@ -54,6 +55,10 @@ export function renderFrettedChordCharts(instrument) {
           <audio controls preload="none" aria-labelledby="${id}" data-guide-sample="${name.toLowerCase()}" src="./assets/${fileName(instrument, name)}"></audio>
         </article>`;
   }).join('\n        ');
+}
+
+export function renderGuitarFChord() {
+  return renderFrettedChordCharts('guitar', [guitarF]);
 }
 
 function writeFrettedChordAudio(strings, placements, destination, capoFret = 0) {
@@ -80,6 +85,7 @@ export function buildFrettedChordAudio(instrument, outputDirectory) {
     writeFrettedChordAudio(strings, placements, path.join(outputDirectory, fileName(instrument, name)));
   }
   if (instrument === 'guitar') {
+    writeFrettedChordAudio(strings, guitarF.placements, path.join(outputDirectory, fileName(instrument, guitarF.name)));
     const { placements } = chordCharts.guitar.find(({ name }) => name === 'G');
     writeFrettedChordAudio(strings, placements, path.join(outputDirectory, 'guitar-chord-g-capo-2.wav'), 2);
   }

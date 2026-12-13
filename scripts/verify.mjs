@@ -460,6 +460,13 @@ assert(guitarChords.includes(`href="${base}/${guitarPath}"`));
 assert(guitarChords.includes(`href="${base}/${metronomePath}?bpm=60"`));
 assert(guitarChords.includes(`href="${base}/${guitarTabPath}" data-track-event="score_guitar_tab_open"`));
 assert(guitarChords.includes('href="#guitar-capo" data-track-event="score_guitar_capo_open"'));
+assert(guitarChords.includes('href="#guitar-f-chord" data-track-event="score_guitar_f_open"'));
+const easyF = guitarChords.match(/aria-labelledby="guitar-f-chord"\s+data-sample-event="score_guitar_f_play"([\s\S]*?)<\/section>/)?.[1] ?? '';
+assert(easyF.includes('data-chord-pattern="xx3211"'));
+assert(easyF.includes('4번 줄 3프렛 약지, 3번 줄 2프렛 중지, 2번 줄 1프렛 검지, 1번 줄 1프렛 검지'));
+assert(easyF.includes('href="#chord-c"'));
+assert(easyF.includes(`href="${base}/${metronomePath}?bpm=60"`));
+assert(easyF.includes('data-track-event="score_guitar_f_practice"'));
 const capo = guitarChords.match(/aria-labelledby="guitar-capo"\s+data-sample-event="score_guitar_capo_play"([\s\S]*?)<\/section>/)?.[1] ?? '';
 assert.deepEqual([...capo.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)]
   .map(([,shape,sounding])=>[shape,sounding]),[['G','A'],['Em','F♯m'],['C','D'],['D','E']]);
@@ -481,8 +488,8 @@ const tabWave=fs.readFileSync(path.join(dist,tabFile));
 assert.equal(tabWave.subarray(8,12).toString(),'WAVE');
 assert.equal(tabWave.readUInt32LE(40),tabWave.readUInt32LE(24)*4*2);
 assert.deepEqual([...guitarChords.matchAll(/data-chord-pattern="([^"]+)"/g)].map(([,pattern])=>pattern),
-  ['320003','022000','x32010','xx0232']);
-for (const [name,stringsPlayed] of [['g',6],['em',6],['c',5],['d',4]]) {
+  ['320003','022000','x32010','xx0232','xx3211']);
+for (const [name,stringsPlayed] of [['g',6],['em',6],['c',5],['d',4],['f',4]]) {
   const asset=`assets/guitar-chord-${name}.wav`;
   assert(guitarChords.includes(`data-guide-sample="${name}" src="${base}/${asset}"`));
   const wave=fs.readFileSync(path.join(dist,asset));
