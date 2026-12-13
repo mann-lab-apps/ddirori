@@ -601,6 +601,10 @@ assert(metronome.includes(`src="${base}/score-metronome.js"`));
 assert(metronome.includes(`href="${base}/${catalogPath}nabiya/"`));
 assert(metronome.includes(`href="${base}/${bpmPath}"`));
 assert.deepEqual([...metronome.matchAll(/data-metronome-preset="([^"]+)"/g)].map(match=>match[1]),['3','4','six-eight']);
+assert(metronome.includes('href="#metronome-piano-practice" data-track-event="score_metronome_piano_open"'));
+assert.deepEqual([...metronome.matchAll(/data-metronome-piano-tempo="([^"]+)"/g)].map(match=>match[1]),['60','80']);
+assert(metronome.includes(`href="${base}/${pianoFingeringPath}#scale-finger-numbers"`));
+assert(metronome.includes('data-track-event="score_piano_scale_fingering_open" data-track-location="metronome_piano_practice"'));
 assert(metronome.includes('<option value="6">6박</option>') && metronome.includes('<option value="six-eight">6/8 · 큰 두 박</option>'));
 for (const from of [compoundMeter,timeSignatures]) {
   assert(from.includes(`href="${base}/${metronomePath}?bpm=60&amp;meter=6%2F8" data-track-event="score_metronome_six_eight_open"`));

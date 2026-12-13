@@ -11,6 +11,9 @@ const tap = document.querySelector('[data-metronome-tap]');
 const status = document.querySelector('#metronome-status');
 const presets = document.querySelector('[data-metronome-presets]');
 const presetButtons = presets.querySelectorAll('[data-metronome-preset]');
+const pianoPresets = document.querySelector('[data-metronome-piano-presets]');
+const pianoButtons = pianoPresets.querySelectorAll('[data-metronome-piano-tempo]');
+const settingsButtons = [...presetButtons, ...pianoButtons];
 const compoundMeter = 'six-eight';
 
 const tones = new Set();
@@ -109,13 +112,24 @@ function stop() {
   status.textContent = '재생을 멈췄어요.';
 }
 
+function applyPreset(beats, bpm) {
+  if (timer !== null) stop();
+  setTempo(bpm);
+  meter.value = beats;
+  renderBeats();
+  const signature = beats === compoundMeter ? '6/8' : beats + '/4';
+  status.textContent = `${signature}박자 · ${bpm} BPM으로 맞췄어요. 시작을 눌러 첫 박을 들어보세요.`;
+  toggle.focus();
+  return signature;
+}
+
 toggle.addEventListener('click', async () => {
   if (timer !== null) {
     stop();
     return;
   }
   toggle.disabled = true;
-  for (const button of presetButtons) button.disabled = true;
+  for (const button of settingsButtons) button.disabled = true;
   try {
     const Audio = window.AudioContext ?? window.webkitAudioContext;
     context ??= new Audio();
@@ -132,7 +146,7 @@ toggle.addEventListener('click', async () => {
     return;
   } finally {
     toggle.disabled = false;
-    for (const button of presetButtons) button.disabled = false;
+    for (const button of settingsButtons) button.disabled = false;
   }
   trackEvent('score_metronome_start', { location: 'web_metronome' });
   if (meter.value === compoundMeter) {
@@ -157,18 +171,21 @@ tap.addEventListener('click', () => {
 });
 for (const button of presetButtons) {
   button.addEventListener('click', () => {
-    const beats = button.dataset.metronomePreset;
-    const signature = beats === compoundMeter ? '6/8' : beats + '/4';
-    if (timer !== null) stop();
-    setTempo(60);
-    meter.value = beats;
-    renderBeats();
-    status.textContent = `${signature}박자 · 60 BPM으로 맞췄어요. 시작을 눌러 첫 박을 들어보세요.`;
-    toggle.focus();
+    const signature = applyPreset(button.dataset.metronomePreset, 60);
     trackEvent('score_metronome_preset_select', { location: 'meter_practice', meter: signature });
   });
 }
+for (const button of pianoButtons) {
+  button.addEventListener('click', () => {
+    const { metronomePianoTempo } = button.dataset;
+    const signature = applyPreset('4', Number(metronomePianoTempo));
+    trackEvent('score_metronome_piano_preset_select', {
+      location: 'metronome_piano_practice', meter: signature, key: metronomePianoTempo,
+    });
+  });
+}
 presets.hidden = false;
+pianoPresets.hidden = false;
 window.addEventListener('pagehide', () => {
   if (timer !== null) stop();
 });
