@@ -192,6 +192,11 @@ assert(bass.includes(`src="${base}/assets/bass-clef.png"`));
 assert(bass.includes(`href="${base}/${sheetPath}"`));
 assert(bass.includes('data-note-location="bass_clef_guide"'));
 assert(bass.includes('data-note-event="score_bass_ledger_note_play"'));
+assert(bass.includes('href="#bass-note-quiz" data-track-event="score_bass_quiz_open"'));
+const quiz=bass.match(/<ol class="score-bass-quiz-cards"[^>]*>([\s\S]*?)<\/ol>/)?.[1]??'';
+assert.deepEqual([...quiz.matchAll(/--staff-step:(\d+)"[^]*?data-bass-quiz-note="([A-G][23])"/g)]
+  .map(([,step,pitch])=>[Number(step),pitch]),[[0,'G2'],[3,'C3'],[6,'F3']]);
+assert(!quiz.includes('<details open') && !quiz.includes('score-staff-label'));
 assert(pianoNotes.includes(`href="${base}/${signaturesPath}"`));
 const signatures = fs.readFileSync(path.join(dist,signaturesPath,'index.html'),'utf8');
 const scaleComparison=fs.readFileSync(path.join(dist,scaleComparisonPath,'index.html'),'utf8');

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { buildLessonAudio } from './build-lesson-audio.mjs';
-import { renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes, renderTwinkleOpeningNotes } from './piano-keys.mjs';
+import { renderBassQuizCards, renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes, renderTwinkleOpeningNotes } from './piano-keys.mjs';
 import { renderKeySignatureRows } from './key-signatures.mjs';
 import { buildReferenceAudio, renderGuitarFretComparison, renderGuitarSequence, renderGuitarStringLinks, renderReferenceTones, renderUkuleleLowG } from './guitar-reference-tones.mjs';
 import path from 'node:path';
@@ -110,7 +110,7 @@ const sitemapLastModified = {
   'score-key-signatures': '2026-12-13',
   'score-major-minor-scales': '2026-12-13',
   'score-piano-scale-fingering': '2026-12-13',
-  'score-bass-clef': '2026-12-13',
+  'score-bass-clef': '2026-12-14',
   'score-note-length': '2026-12-13',
   'score-dotted-notes': '2026-12-11',
   'score-pickup-measure': '2026-12-11',
@@ -236,6 +236,7 @@ function rewrite(html,name){
   html=html.replace('<!-- piano scale fingering table -->',renderPianoScaleFingering);
   const noteLayout = name === 'score-bass-clef' ? 'bass' : 'treble';
   html=html.replace('<!-- piano staff notes -->',()=>renderPianoStaffNotes(noteLayout));
+  html=html.replace('<!-- bass quiz cards -->',renderBassQuizCards);
   if (html.includes('<!-- twinkle opening notes -->')) {
     const { score }=JSON.parse(fs.readFileSync(path.join(source,'assets/studio-scores/twinkle-twinkle.json'),'utf8'));
     html=html.replaceAll('<!-- twinkle opening notes -->',renderTwinkleOpeningNotes(score.parts[0].staves[0].measures[0]));

@@ -62,6 +62,24 @@ export function renderPianoStaffNotes(layout) {
           </span>`).join('\n          ');
 }
 
+export function renderBassQuizCards() {
+  return [[0, '맨 아래 줄'], [3, '아래에서 둘째 칸'], [6, '아래에서 넷째 줄']].map(([step,position],index) => {
+    const [name, , pitch] = bassKeys[step];
+    return `<li>
+          <div class="score-note-board score-note-board-bass score-bass-quiz-staff">
+            <div class="score-note-staff" role="img" aria-label="낮은음자리표의 ${position}에 음이 있어요.">
+              <img class="score-staff-clef" src="./assets/bass-clef.png" width="44" height="76" alt="">
+              <span class="score-staff-note" style="--staff-step:${step}"><span class="score-staff-head"></span></span>
+            </div>
+          </div>
+          <details data-bass-quiz-note="${pitch}">
+            <summary aria-label="정답 보기, ${index + 1}번">정답 보기</summary>
+            <p><strong>${name}(${pitch})</strong></p>
+          </details>
+        </li>`;
+  }).join('\n        ');
+}
+
 export function renderTwinkleOpeningNotes(measure) {
   return measure.voices[0].events.map(({ pitch }, index) => {
     const name = pitch.step + pitch.octave;

@@ -162,6 +162,34 @@
   margin-top: clamp(20px, 4vw, 42px);
   scroll-margin-top: 80px;
 }
+.score-bass-quiz-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 12px;
+  max-width: 43rem;
+  margin-block: 16px;
+  padding: 0;
+  list-style: none;
+}
+.score-bass-quiz-cards li {
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.score-bass-quiz-staff {
+  --staff-key-count: 1;
+  margin-top: 0;
+}
+.score-bass-quiz-staff .score-note-staff { height: 88px; }
+.score-bass-quiz-cards summary {
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--action);
+  font-weight: 650;
+  cursor: pointer;
+}
+.score-bass-quiz-cards details p { margin: 0 0 8px; }
 .score-first-measure {
   --clef-width: 68px;
   --staff-key-count: 4;

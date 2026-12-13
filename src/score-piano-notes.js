@@ -34,6 +34,14 @@ for (const key of document.querySelectorAll('[data-piano-note]')) {
   }
 }
 
+for (const answer of document.querySelectorAll('[data-bass-quiz-note]')) {
+  answer.addEventListener('toggle', () => {
+    if (answer.open) {
+      trackEvent('score_bass_quiz_reveal', { location: 'bass_clef_quiz', key: answer.dataset.bassQuizNote });
+    }
+  });
+}
+
 shortcutBoard?.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
   const code = !event.code || event.code === 'Unidentified' ? `Key${event.key.toUpperCase()}` : event.code;
