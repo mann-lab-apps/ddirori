@@ -99,7 +99,7 @@ const nestedRoutes={
 };
 // Update a route's date when its main content changes, independently of deploys.
 const sitemapLastModified = {
-  'score-ipad-pdf': '2026-12-07',
+  'score-ipad-pdf': '2026-12-13',
   'score-piano-chords': '2026-12-13',
   'score-piano-notes': '2026-12-13',
   'score-key-signatures': '2026-12-13',
