@@ -11,6 +11,11 @@ const scale = [
   ['시', 'B5', 83, '01'],
   ['높은 도', 'C6', 84, '02'],
 ];
+const firstTune = [
+  [['G5', 1], ['A5', 1], ['B5', 1], [null, 1]],
+  [['B5', 1], ['A5', 1], ['G5', 2]],
+];
+const notesByPitch = new Map(scale.map(note => [note[1], note]));
 
 function renderFingeringRow(name, pitch, holes, system = '') {
   const markers = Array.from('01234567', hole => {
@@ -36,4 +41,29 @@ export function renderRecorderFingeringTable() {
 export function buildRecorderScaleAudio(outputDirectory) {
   const notes = scale.map(([, , midi], beat) => [beat, 1, midi]);
   renderRhythmExercise(notes, path.join(outputDirectory, 'recorder-c-major-ascending-80.wav'), notes.length);
+}
+
+export function renderRecorderFirstTune() {
+  const rows = firstTune.map((measure, index) => {
+    const cells = measure.map(([pitch, beats]) => {
+      const name = pitch ? notesByPitch.get(pitch)[0] : '쉼';
+      const sustain = beats > 1 ? ` colspan="${beats}"` : '';
+      return `<td${sustain} data-practice-pitch="${pitch ?? 'rest'}" data-practice-beats="${beats}">${name}${sustain ? ` · ${beats}박` : ''}</td>`;
+    });
+    return `<tr><th scope="row">${index + 1}마디</th>${cells.join('')}</tr>`;
+  });
+  return `<table class="score-recorder-table score-recorder-rhythm" aria-labelledby="recorder-first-tune">
+        <thead><tr><th scope="col">마디</th><th scope="col">1박</th><th scope="col">2박</th><th scope="col">3박</th><th scope="col">4박</th></tr></thead>
+        <tbody>${rows.join('\n        ')}</tbody>
+      </table>`;
+}
+
+export function buildRecorderFirstTuneAudio(outputDirectory) {
+  let beat = 0;
+  const notes = [];
+  for (const [pitch, beats] of firstTune.flat()) {
+    if (pitch) notes.push([beat, beats, notesByPitch.get(pitch)[2]]);
+    beat += beats;
+  }
+  renderRhythmExercise(notes, path.join(outputDirectory, 'recorder-sol-la-si-80.wav'), beat);
 }

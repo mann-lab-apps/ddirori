@@ -31,3 +31,8 @@
 .score-recorder-holes > :first-child { margin-inline-end: 4px; }
 .score-recorder-hole.is-closed { background: var(--ink); color: #fff; }
 .score-recorder-audio { display: block; width: min(100%, 26rem); margin-block: 12px; }
+.score-recorder-rhythm { table-layout: fixed; }
+.score-recorder-rhythm th,
+.score-recorder-rhythm td { padding-inline: 4px; text-align: center; }
+.score-recorder-rhythm [data-practice-pitch="rest"] { color: var(--muted); }
+.score-recorder-rhythm [data-practice-beats="2"] { background: var(--selection); }

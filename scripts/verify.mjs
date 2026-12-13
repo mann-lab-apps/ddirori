@@ -568,6 +568,17 @@ assert(recorder.includes(`src="${base}/${recorderScaleFile}"`));
 const recorderScale=fs.readFileSync(path.join(dist,recorderScaleFile));
 assert.equal(recorderScale.subarray(8,12).toString(),'WAVE');
 assert.equal(recorderScale.readUInt32LE(40),recorderScale.readUInt32LE(24)*6*2);
+const recorderTuneFile='assets/recorder-sol-la-si-80.wav';
+assert(recorder.includes(`src="${base}/${recorderTuneFile}"`));
+assert(recorder.includes('href="#recorder-first-tune" data-track-event="score_recorder_first_tune_open"'));
+assert(recorder.includes('data-sample-event="score_recorder_first_tune_play"'));
+assert.deepEqual([...recorder.matchAll(/data-practice-pitch="([^"]+)" data-practice-beats="(\d+)"/g)]
+  .map(([,pitch,beats])=>[pitch,Number(beats)]),
+  [['G5',1],['A5',1],['B5',1],['rest',1],['B5',1],['A5',1],['G5',2]]);
+assert(recorder.includes('colspan="2" data-practice-pitch="G5"'));
+const recorderTune=fs.readFileSync(path.join(dist,recorderTuneFile));
+assert.equal(recorderTune.subarray(8,12).toString(),'WAVE');
+assert.equal(recorderTune.readUInt32LE(40),recorderTune.readUInt32LE(24)*6*2);
 assert(metronome.includes(`src="${base}/score-metronome.js"`));
 assert(metronome.includes(`href="${base}/${catalogPath}nabiya/"`));
 assert(metronome.includes(`href="${base}/${bpmPath}"`));

@@ -15,7 +15,7 @@ import { buildPickupMeasureAudio } from './pickup-measure-audio.mjs';
 import { buildCompoundMeterAudio } from './compound-meter-audio.mjs';
 import { buildTrillAudio } from './trill-audio.mjs';
 import { buildViolinFingeringAudio, renderViolinFingeringTables } from './violin-fingering.mjs';
-import { buildRecorderScaleAudio, renderRecorderFingeringTable } from './recorder-fingering.mjs';
+import { buildRecorderFirstTuneAudio, buildRecorderScaleAudio, renderRecorderFingeringTable, renderRecorderFirstTune } from './recorder-fingering.mjs';
 import { buildAccidentalAudio, renderAccidentalExamples } from './accidentals.mjs';
 import { buildFrettedChordAudio, renderFrettedChordCharts } from './fretted-chords.mjs';
 import { buildGuitarTabAudio, renderGuitarTabTable } from './guitar-tab.mjs';
@@ -127,7 +127,7 @@ const sitemapLastModified = {
   'score-ukulele-tuning': '2026-12-12',
   'score-ukulele-chords': '2026-12-12',
   'score-violin-fingering': '2026-12-12',
-  'score-recorder-fingering': '2026-12-12',
+  'score-recorder-fingering': '2026-12-13',
   'score-bpm': '2026-12-12',
   'score-metronome': '2026-12-13',
   'score-catalog': '2026-12-13',
@@ -200,6 +200,7 @@ function rewrite(html,name){
   html=html.replace('<!-- accidental examples -->',renderAccidentalExamples);
   html=html.replace('<!-- violin fingering scale tables -->',renderViolinFingeringTables);
   html=html.replace('<!-- recorder fingering table -->',renderRecorderFingeringTable);
+  html=html.replace('<!-- recorder first tune -->',renderRecorderFirstTune);
   html=html.replace(/<!-- (guitar|ukulele) chord charts -->/g,(_,instrument)=>renderFrettedChordCharts(instrument));
   html=html.replace('<!-- guitar tab practice table -->',renderGuitarTabTable);
   html=html.replace('<!-- major and minor scale cards -->',renderScaleCards);
@@ -299,6 +300,7 @@ buildArticulationAudio(path.join(source,'assets/studio-scores/canon-in-d.json'),
 buildTrillAudio(path.join(dist,'assets'));
 buildViolinFingeringAudio(path.join(dist,'assets'));
 buildRecorderScaleAudio(path.join(dist,'assets'));
+buildRecorderFirstTuneAudio(path.join(dist,'assets'));
 buildAccidentalAudio(path.join(dist,'assets'));
 for (const instrument of ['guitar','ukulele']) buildFrettedChordAudio(instrument,path.join(dist,'assets'));
 buildGuitarTabAudio(path.join(dist,'assets'));
