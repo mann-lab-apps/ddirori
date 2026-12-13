@@ -2,6 +2,7 @@ import { trackEvent } from './analytics.js';
 import { createTapTempo } from './tap-tempo.js';
 
 const bpmInput = document.querySelector('#metronome-bpm');
+const bpmLabel = document.querySelector('label[for="metronome-bpm"]');
 const range = document.querySelector('#metronome-range');
 const meter = document.querySelector('#metronome-meter');
 const pulse = document.querySelector('[data-metronome-pulse]');
@@ -10,6 +11,7 @@ const tap = document.querySelector('[data-metronome-tap]');
 const status = document.querySelector('#metronome-status');
 const presets = document.querySelector('[data-metronome-presets]');
 const presetButtons = presets.querySelectorAll('[data-metronome-preset]');
+const compoundMeter = 'six-eight';
 
 const tones = new Set();
 const indicators = new Set();
@@ -20,7 +22,10 @@ let nextBeat = 0;
 const tapTempo = createTapTempo();
 
 function renderBeats() {
-  const beats = Array.from({ length: Number(meter.value) }, () => document.createElement('span'));
+  const compound = meter.value === compoundMeter;
+  const beats = Array.from({ length: compound ? 6 : Number(meter.value) }, () => document.createElement('span'));
+  bpmLabel.textContent = compound ? '점4분음표 BPM' : '빠르기 (BPM)';
+  pulse.toggleAttribute('data-compound', compound);
   pulse.replaceChildren(...beats);
 }
 
@@ -44,13 +49,14 @@ function resetBeatClock() {
   nextBeat = 0;
 }
 
-function playBeat(at, beat, beats) {
+function playBeat(at, beat, beats, compound) {
   const tone = context.createOscillator();
   const volume = context.createGain();
   const accent = beat === 0 && beats > 1;
+  const subdivision = compound && beat % 3 !== 0;
   tone.type = 'sine';
-  tone.frequency.value = accent ? 1320 : 880;
-  volume.gain.setValueAtTime(accent ? 0.19 : 0.12, at);
+  tone.frequency.value = accent ? 1320 : subdivision ? 660 : 880;
+  volume.gain.setValueAtTime(accent ? 0.19 : subdivision ? 0.07 : 0.12, at);
   volume.gain.exponentialRampToValueAtTime(0.001, at + 0.05);
   tone.connect(volume);
   volume.connect(context.destination);
@@ -76,11 +82,12 @@ function scheduleBeats() {
     nextTime = now + 0.02;
     nextBeat = 0;
   }
-  const secondsPerBeat = 60 / Number(range.value);
-  const beats = Number(meter.value);
+  const compound = meter.value === compoundMeter;
+  const secondsPerClick = 60 / Number(range.value) / (compound ? 3 : 1);
+  const beats = compound ? 6 : Number(meter.value);
   while (nextTime < now + 0.12) {
-    playBeat(nextTime, nextBeat, beats);
-    nextTime += secondsPerBeat;
+    playBeat(nextTime, nextBeat, beats, compound);
+    nextTime += secondsPerClick;
     nextBeat = (nextBeat + 1) % beats;
   }
 }
@@ -128,6 +135,9 @@ toggle.addEventListener('click', async () => {
     for (const button of presetButtons) button.disabled = false;
   }
   trackEvent('score_metronome_start', { location: 'web_metronome' });
+  if (meter.value === compoundMeter) {
+    trackEvent('score_metronome_six_eight_start', { location: 'web_metronome', meter: '6/8' });
+  }
 });
 
 bpmInput.addEventListener('change', () => {
@@ -148,21 +158,24 @@ tap.addEventListener('click', () => {
 for (const button of presetButtons) {
   button.addEventListener('click', () => {
     const beats = button.dataset.metronomePreset;
+    const signature = beats === compoundMeter ? '6/8' : beats + '/4';
     if (timer !== null) stop();
     setTempo(60);
     meter.value = beats;
     renderBeats();
-    status.textContent = `${beats}/4박자 · 60 BPM으로 맞췄어요. 시작을 눌러 첫 박을 들어보세요.`;
+    status.textContent = `${signature}박자 · 60 BPM으로 맞췄어요. 시작을 눌러 첫 박을 들어보세요.`;
     toggle.focus();
-    trackEvent('score_metronome_preset_select', { location: 'meter_practice', meter: beats + '/4' });
+    trackEvent('score_metronome_preset_select', { location: 'meter_practice', meter: signature });
   });
 }
 presets.hidden = false;
 window.addEventListener('pagehide', () => {
   if (timer !== null) stop();
 });
+const requestedSettings = new URLSearchParams(location.search);
+if (requestedSettings.get('meter') === '6/8') meter.value = compoundMeter;
 renderBeats();
-const requestedTempo = new URLSearchParams(location.search).get('bpm') ?? '';
+const requestedTempo = requestedSettings.get('bpm') ?? '';
 if (/^\d{2,3}$/.test(requestedTempo) &&
     Number(requestedTempo) >= Number(range.min) &&
     Number(requestedTempo) <= Number(range.max)) {

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>무료 온라인 메트로놈 · 3/4·4/4박자 연습 | 띠로리 스코어</title>
-  <meta name="description" content="무료 온라인 메트로놈으로 3/4박자와 4/4박자를 같은 60 BPM에서 비교하세요. 탭으로 BPM을 맞추고 젓가락 행진곡과 작은별 악보로 첫 박을 연습할 수 있어요.">
+  <title>무료 온라인 메트로놈 · 3/4·4/4·6/8박자 연습 | 띠로리 스코어</title>
+  <meta name="description" content="무료 온라인 메트로놈으로 3/4·4/4박자와 6/8박자를 연습하세요. 6/8에서는 8분음표를 셋씩 묶어 큰 두 박을 세고, 고요한 밤 악보로 이어갈 수 있어요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ddirori.com/score/tools/metronome/">
-  <meta property="og:title" content="무료 온라인 메트로놈 · 3/4·4/4박자 연습 | 띠로리 스코어">
-  <meta property="og:description" content="무료 온라인 메트로놈으로 3/4박자와 4/4박자를 같은 60 BPM에서 비교하세요. 탭으로 BPM을 맞추고 젓가락 행진곡과 작은별 악보로 첫 박을 연습할 수 있어요.">
+  <meta property="og:title" content="무료 온라인 메트로놈 · 3/4·4/4·6/8박자 연습 | 띠로리 스코어">
+  <meta property="og:description" content="무료 온라인 메트로놈으로 3/4·4/4박자와 6/8박자를 연습하세요. 6/8에서는 8분음표를 셋씩 묶어 큰 두 박을 세고, 고요한 밤 악보로 이어갈 수 있어요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ddirori.com/score/tools/metronome/">
   <meta property="og:locale" content="ko_KR">
@@ -47,6 +47,7 @@
             <option value="3">3박</option>
             <option value="4" selected>4박</option>
             <option value="6">6박</option>
+            <option value="six-eight">6/8 · 큰 두 박</option>
           </select>
         </div>
       </div>
@@ -57,10 +58,11 @@
         <button class="button secondary" type="button" data-metronome-tap>탭으로 BPM 맞추기</button>
       </div>
       <div class="score-metronome-presets" data-metronome-presets hidden>
-        <p id="metronome-compare-label">60 BPM으로 박자 비교</p>
+        <p id="metronome-compare-label">60 BPM 박자 설정</p>
         <div class="actions" role="group" aria-labelledby="metronome-compare-label">
-          <button class="button outline small" type="button" data-metronome-preset="3">3/4박자 설정</button>
-          <button class="button outline small" type="button" data-metronome-preset="4">4/4박자 설정</button>
+          <button class="button outline small" type="button" data-metronome-preset="3">3/4박자</button>
+          <button class="button outline small" type="button" data-metronome-preset="4">4/4박자</button>
+          <button class="button outline small" type="button" data-metronome-preset="six-eight">6/8박자</button>
         </div>
       </div>
       <p class="caption" id="metronome-status" role="status">탭 버튼을 원하는 박자로 두 번 이상 눌러 빠르기를 맞출 수 있어요.</p>
@@ -81,6 +83,11 @@
                data-track-event="score_metronome_sheet_click" data-track-location="meter_practice"
                data-track-content-type="score" data-track-content-slug="twinkle-twinkle">4/4 작은별 악보</a> · 첫 마디의 도·도·솔·솔을 한 박에 한 음씩 쳐 보세요.</li>
       </ul>
+      <h3>6/8박자에서 셋씩 묶어 세기</h3>
+      <p>6/8에서 BPM은 점4분음표로 세는 큰 박의 빠르기예요. 60 BPM일 때 1초마다 큰 박이 오고, 그 사이에 작은 클릭 두 번이 들려요. 아래 악보에서 첫 묶음의 솔·라·솔은 작은 클릭마다 하나씩 치고, 둘째 묶음의 미는 큰 한 박 동안 유지해 보세요.</p>
+      <p><a class="text-link" href="./score-silent-night.html"
+             data-track-event="score_metronome_sheet_click" data-track-location="meter_practice"
+             data-track-content-type="score" data-track-content-slug="silent-night">6/8 고요한 밤 거룩한 밤 악보</a></p>
       <div class="score-guide-contents">
         <a class="text-link" href="./score-bpm.html">탭으로 BPM 먼저 재기 <span aria-hidden="true">→</span></a>
         <a class="text-link" href="./score-recorder-fingering.html" data-track-event="score_recorder_guide_open"

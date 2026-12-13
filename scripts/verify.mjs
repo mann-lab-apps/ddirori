@@ -560,9 +560,13 @@ assert.equal(recorderScale.readUInt32LE(40),recorderScale.readUInt32LE(24)*6*2);
 assert(metronome.includes(`src="${base}/score-metronome.js"`));
 assert(metronome.includes(`href="${base}/${catalogPath}nabiya/"`));
 assert(metronome.includes(`href="${base}/${bpmPath}"`));
-assert.deepEqual([...metronome.matchAll(/data-metronome-preset="(\d)"/g)].map(match=>match[1]),['3','4']);
+assert.deepEqual([...metronome.matchAll(/data-metronome-preset="([^"]+)"/g)].map(match=>match[1]),['3','4','six-eight']);
+assert(metronome.includes('<option value="6">6박</option>') && metronome.includes('<option value="six-eight">6/8 · 큰 두 박</option>'));
+for (const from of [compoundMeter,timeSignatures]) {
+  assert(from.includes(`href="${base}/${metronomePath}?bpm=60&amp;meter=6%2F8" data-track-event="score_metronome_six_eight_open"`));
+}
 const metronomeExamples=[...metronome.matchAll(/href="([^"]+)"\s+data-track-event="score_metronome_sheet_click"/g)].map(([,href])=>href);
-assert.deepEqual(metronomeExamples,['chopsticks','twinkle-twinkle'].map(slug=>base+'/'+catalogPath+slug+'/'));
+assert.deepEqual(metronomeExamples,['chopsticks','twinkle-twinkle','silent-night'].map(slug=>base+'/'+catalogPath+slug+'/'));
 const bpmGuide = fs.readFileSync(path.join(dist,bpmPath,'index.html'),'utf8');
 assert(bpmGuide.includes(`href="${base}/${noteLengthPath}"`));
 assert(bpmGuide.includes(`src="${base}/score-bpm.js"`));

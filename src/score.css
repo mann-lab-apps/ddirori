@@ -235,6 +235,7 @@ figure{margin:0}
   background: #fff;
 }
 .score-metronome-pulse span[data-active] { background: var(--action); }
+.score-metronome-pulse[data-compound] span:nth-child(4) { margin-inline-start: 12px; }
 .score-metronome-panel .actions { gap: 10px; }
 .score-metronome-panel .caption { margin-top: 14px; }
 .score-metronome-presets {
