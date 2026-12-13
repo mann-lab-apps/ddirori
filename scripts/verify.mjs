@@ -109,6 +109,16 @@ assert(chords.includes(`href="${base}/assets/piano-chords-c-major-a4.pdf" downlo
 assert(chords.includes('data-track-location="chord_guide_pdf"'));
 assert.equal(fs.readFileSync(path.join(dist,'assets/piano-chords-c-major-a4.pdf')).subarray(0,5).toString(),'%PDF-');
 assert.match(chords, /href="#chord-accompaniment" data-track-event="score_chord_accompaniment_open"/);
+assert.match(chords, /href="#chord-transpose" data-track-event="score_chord_transpose_open"/);
+assert(chords.includes('href="#c-major-chords"'));
+const transposed = [...chords.matchAll(/data-transpose-key="([^"]+)"><th[^>]*>[^<]+<\/th>((?:<td>[^<]+<\/td>){4})<\/tr>/g)]
+  .map(([,key,cells])=>[key,...Array.from(cells.matchAll(/<td>([^<]+)<\/td>/g), ([,chord])=>chord)]);
+assert.deepEqual(transposed, [
+  ['C','C','G','Am','F'], ['D♭','D♭','A♭','B♭m','G♭'], ['D','D','A','Bm','G'],
+  ['E♭','E♭','B♭','Cm','A♭'], ['E','E','B','C♯m','A'], ['F','F','C','Dm','B♭'],
+  ['F♯','F♯','C♯','D♯m','B'], ['G','G','D','Em','C'], ['A♭','A♭','E♭','Fm','D♭'],
+  ['A','A','E','F♯m','D'], ['B♭','B♭','F','Gm','E♭'], ['B','B','F♯','G♯m','E'],
+]);
 assert(chords.includes(`href="${base}/${metronomePath}?bpm=60"`));
 const accompaniment = chords.match(/aria-labelledby="chord-accompaniment"\s+data-sample-event="score_chord_accompaniment_play"([\s\S]*?)<\/section>/)?.[1] ?? '';
 assert.deepEqual([...accompaniment.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)]

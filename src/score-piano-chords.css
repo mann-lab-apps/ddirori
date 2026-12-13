@@ -105,6 +105,33 @@
 .score-accompaniment-samples p { margin-top: 0; }
 .score-accompaniment-samples audio { display: block; width: 100%; margin-block: .5rem; }
 
+.score-transpose-picker {
+  width: min(100%, 26rem);
+  margin-block: 14px 6px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+.score-transpose-picker label,
+.score-transpose-picker output { display: block; font-weight: 650; }
+.score-transpose-picker select {
+  width: 100%;
+  min-height: 44px;
+  margin-block: 4px 8px;
+  padding: 6px 10px;
+  border: 1px solid #637081;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.score-transpose-picker select:focus-visible,
+.score-transpose-table summary:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+.score-transpose-picker output { font-size: 1.15rem; }
+.score-transpose-table summary { min-height: 44px; padding-block: 9px; cursor: pointer; }
+.score-transpose-table th { white-space: normal; }
+.score-transpose-table td { white-space: nowrap; }
+
 @media (max-width: 760px) {
   .score-chord-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

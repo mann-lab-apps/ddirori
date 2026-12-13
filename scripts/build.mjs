@@ -23,6 +23,7 @@ import { buildScaleComparisonAudio, renderScaleCards } from './scale-comparison.
 import { renderPianoScaleFingering } from './piano-scale-fingering.mjs';
 import { buildPianoAccompanimentAudio, renderAccompanimentRows } from './piano-accompaniment.mjs';
 import { buildTempoExamples, renderTempoExamples } from './tempo-markings.mjs';
+import { renderChordTranspositionRows } from './chord-transposition.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -205,6 +206,7 @@ function rewrite(html,name){
   html=html.replace('<!-- recorder fingering table -->',renderRecorderFingeringTable);
   html=html.replace('<!-- recorder first tune -->',renderRecorderFirstTune);
   html=html.replace('<!-- tempo comparison examples -->',renderTempoExamples);
+  html=html.replace('<!-- chord transposition rows -->',renderChordTranspositionRows);
   html=html.replace(/<!-- (guitar|ukulele) chord charts -->/g,(_,instrument)=>renderFrettedChordCharts(instrument));
   html=html.replace('<!-- guitar tab practice table -->',renderGuitarTabTable);
   html=html.replace('<!-- major and minor scale cards -->',renderScaleCards);
