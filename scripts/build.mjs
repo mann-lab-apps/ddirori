@@ -22,6 +22,7 @@ import { buildGuitarTabAudio, renderGuitarTabTable } from './guitar-tab.mjs';
 import { buildScaleComparisonAudio, renderScaleCards } from './scale-comparison.mjs';
 import { renderPianoScaleFingering } from './piano-scale-fingering.mjs';
 import { buildPianoAccompanimentAudio, renderAccompanimentRows } from './piano-accompaniment.mjs';
+import { buildTempoExamples, renderTempoExamples } from './tempo-markings.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -56,7 +57,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -90,6 +91,7 @@ const nestedRoutes={
   'score-violin-fingering':'score/guides/violin-fingering',
   'score-recorder-fingering':'score/guides/recorder-fingering',
   'score-bpm':'score/guides/bpm',
+  'score-tempo-markings':'score/guides/tempo-markings',
   'score-metronome':'score/tools/metronome',
   'score-catalog':'score/sheet-music',
   'score-staff-paper':'score/sheet-music/staff-paper',
@@ -129,6 +131,7 @@ const sitemapLastModified = {
   'score-violin-fingering': '2026-12-12',
   'score-recorder-fingering': '2026-12-13',
   'score-bpm': '2026-12-12',
+  'score-tempo-markings': '2026-12-13',
   'score-metronome': '2026-12-13',
   'score-catalog': '2026-12-13',
   'score-chopsticks': '2026-12-11',
@@ -201,6 +204,7 @@ function rewrite(html,name){
   html=html.replace('<!-- violin fingering scale tables -->',renderViolinFingeringTables);
   html=html.replace('<!-- recorder fingering table -->',renderRecorderFingeringTable);
   html=html.replace('<!-- recorder first tune -->',renderRecorderFirstTune);
+  html=html.replace('<!-- tempo comparison examples -->',renderTempoExamples);
   html=html.replace(/<!-- (guitar|ukulele) chord charts -->/g,(_,instrument)=>renderFrettedChordCharts(instrument));
   html=html.replace('<!-- guitar tab practice table -->',renderGuitarTabTable);
   html=html.replace('<!-- major and minor scale cards -->',renderScaleCards);
@@ -306,6 +310,7 @@ for (const instrument of ['guitar','ukulele']) buildFrettedChordAudio(instrument
 buildGuitarTabAudio(path.join(dist,'assets'));
 buildScaleComparisonAudio(path.join(dist,'assets'));
 buildPianoAccompanimentAudio(path.join(dist,'assets'));
+buildTempoExamples(path.join(dist,'assets'));
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));

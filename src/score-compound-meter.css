@@ -54,6 +54,10 @@
   min-width: 0;
 }
 
+@media (min-width: 900px) {
+  .score-tempo-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .score-time-signature-table {
   width: 100%;
   max-width: 38rem;
