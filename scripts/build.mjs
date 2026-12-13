@@ -24,6 +24,7 @@ import { renderPianoScaleFingering } from './piano-scale-fingering.mjs';
 import { buildPianoAccompanimentAudio, renderAccompanimentRows } from './piano-accompaniment.mjs';
 import { buildTempoExamples, renderTempoExamples } from './tempo-markings.mjs';
 import { renderChordTranspositionRows } from './chord-transposition.mjs';
+import { buildSheetPracticeAudio, sheetPracticeAudioFile } from './sheet-practice-audio.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const source=path.join(root,'src');
@@ -145,7 +146,7 @@ const sitemapLastModified = {
   'score-staff-paper': '2026-12-13',
   'score-christmas-carols': '2026-12-13',
   'score-bach-prelude': '2026-11-29',
-  'score-jingle-bells': '2026-12-11',
+  'score-jingle-bells': '2026-12-13',
   'score-nabiya': '2026-12-11',
   'score-twinkle-twinkle': '2026-12-11',
   'score-fur-elise': '2026-12-11',
@@ -167,6 +168,18 @@ function renderSheet(name){
       `
       <a class="text-link score-practice-jump" href="#score-practice" data-track-event="score_sheet_note_names_click" data-track-location="sheet_intro" data-track-content-type="score" data-track-content-slug="${escapeHtml(sheet.slug)}">${escapeHtml(sheet.practiceShortcut ?? `계이름 ${sheet.measures}마디 보기`)} <span aria-hidden="true">↓</span></a>` : '')
     .replace('{{practiceTarget}}',practiceNotes ? ' id="score-practice"' : '')
+    .replace('<!-- practice audio script -->',sheet.practiceAudio ? '<script type="module" src="./score-guide-audio.js"></script>' : '')
+    .replace('<!-- practice audio shortcut -->',sheet.practiceAudio ? `
+      <a class="text-link score-practice-jump" href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"
+         data-track-location="sheet_intro" data-track-content-type="score" data-track-content-slug="${escapeHtml(sheet.slug)}">${escapeHtml(sheet.practiceAudio.name)} <span aria-hidden="true">↓</span></a>` : '')
+    .replace('<!-- practice audio -->',sheet.practiceAudio ? `
+      <div class="score-sheet-audio" id="score-practice-audio" data-sample-event="score_sheet_practice_audio_play"
+           data-sample-location="sheet_practice" data-sample-content-type="score" data-sample-slug="${escapeHtml(sheet.slug)}">
+        <p class="caption" id="practice-audio-label">${escapeHtml(sheet.practiceAudio.name)} · ${sheet.practiceAudio.bpm} BPM 합성음</p>
+        <p>시작 전에 준비 소리가 ${sheet.practiceAudio.countIn}박 들려요. 한 박에 4분음표 하나씩 세며 계이름을 따라가 보세요.</p>
+        <audio controls preload="none" aria-labelledby="practice-audio-label"
+               data-guide-sample="refrain" src="./assets/${escapeHtml(sheetPracticeAudioFile(sheet))}"></audio>
+      </div>` : '')
     .replace('<!-- practice notes -->',practiceNotes)
     .replace(/\{\{(\w+)\}\}/g,(_,key)=>{
       if(!Object.hasOwn(sheet,key))throw Error(`Missing sheet music field: ${name}.${key}`);
@@ -313,6 +326,10 @@ buildGuitarTabAudio(path.join(dist,'assets'));
 buildScaleComparisonAudio(path.join(dist,'assets'));
 buildPianoAccompanimentAudio(path.join(dist,'assets'));
 buildTempoExamples(path.join(dist,'assets'));
+for (const sheet of Object.values(sheetMusic)) {
+  if (!sheet.practiceAudio) continue;
+  buildSheetPracticeAudio(path.join(source,'assets','studio-scores',sheet.slug+'.json'),path.join(dist,'assets'),sheet);
+}
 if (base) {
   const lesson = path.join(dist, 'lessons/index.html');
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));

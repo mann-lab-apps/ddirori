@@ -826,6 +826,13 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
    ]);
    assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
    assert(page.includes('>후렴 계이름 보기 <span'));
+   assert(page.includes('href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"'));
+   assert(page.includes('data-sample-event="score_sheet_practice_audio_play"'));
+   assert(page.includes('data-sample-content-type="score" data-sample-slug="jingle-bells"'));
+   assert(page.includes(`data-guide-sample="refrain" src="${base}/assets/jingle-bells-practice-72.wav"`));
+   const practiceAudio=fs.readFileSync(path.join(dist,'assets','jingle-bells-practice-72.wav'));
+   assert.equal(practiceAudio.subarray(8,12).toString(),'WAVE');
+   assert.equal(practiceAudio.readUInt32LE(40),practiceAudio.readUInt32LE(24)*34*60/72*2);
    assert(page.includes('<meta property="og:image" content="https://ddirori.com/assets/jingle-bells.png">'));
    assert(page.includes(`<img src="${base}/assets/jingle-bells.png"`), 'The preferred image is visible on the page');
  }
