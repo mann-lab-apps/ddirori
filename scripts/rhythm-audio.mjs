@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { renderMonoPcmWave } from './pcm-wave.mjs';
 
 const sampleRate = 22050;
-export function renderRhythmExercise(notes, destination, beatCount, bpm = 80) {
+export function renderRhythmExercise(notes, destination, beatCount, bpm = 80, accentedBeats) {
   const secondsPerBeat = 60 / bpm;
   const tones = notes.map(([offset, length, midi]) => ({
     start: offset * secondsPerBeat,
@@ -12,8 +12,10 @@ export function renderRhythmExercise(notes, destination, beatCount, bpm = 80) {
   const wave = renderMonoPcmWave(sampleRate, beatCount * secondsPerBeat * sampleRate, index => {
     const time = index / sampleRate;
     const beatAge = time % secondsPerBeat;
+    const accented = accentedBeats?.has(Math.floor(time / secondsPerBeat));
     const click = beatAge < .028
-      ? 2400 * Math.exp(-155 * beatAge) * Math.sin(Math.PI * 2 * 1170 * beatAge)
+      ? (accented ? 4200 : 2400) * Math.exp(-155 * beatAge) *
+        Math.sin(Math.PI * 2 * (accented ? 1450 : 1170) * beatAge)
       : 0;
     const note = tones.find(({ start, end }) => time >= start && time < end);
     if (!note) return Math.round(click);

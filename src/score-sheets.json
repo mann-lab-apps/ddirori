@@ -57,9 +57,17 @@
     "catalogDetails": "밀드레드 J. 힐 · 다장조 · 3/4박자",
     "meter": "3/4",
     "measures": 9,
-    "description": "생일 축하 노래를 솔·솔·라·솔부터 마지막 도′까지 9마디 한글 계이름으로 읽어 보세요. 다장조 한 손 피아노 악보와 무료 PDF를 제공합니다.",
+    "description": "생일 축하 노래 9마디를 한글 계이름으로 읽고 80 BPM으로 따라 쳐 보세요. 다장조 한 손 피아노 악보와 무료 PDF를 제공합니다.",
     "legend": "다장조로 옮긴 오른손 선율이에요. 계이름의 ′는 한 옥타브 높은 음이에요.",
     "showPracticeNotes": true,
+    "practiceAudio": {
+      "name": "생일 축하 노래 천천히 듣기",
+      "bpm": 80,
+      "countIn": 2,
+      "accentDownbeats": true,
+      "key": "pickup",
+      "help": "준비 소리 두 박을 듣고 셋에 솔·솔을 반 박씩 쳐요. 다음 라에서 높은 클릭이 들리면 새 마디의 첫 박을 세세요."
+    },
     "practiceTitle": "생일 축하합니다 계이름 9마디",
     "practice": "첫 마디의 솔·솔은 못갖춘마디에 있어요. 두 음을 반 박씩 치고 다음 마디의 라에서 ‘하나’를 세어요. 6마디에서는 한 옥타브 높은 솔′로 손을 옮겨 보세요. 마지막 도′는 두 박 동안 유지해요.",
     "sourceName": "The Everyday Song Book · 1922년판 20쪽",

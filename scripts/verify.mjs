@@ -735,6 +735,12 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
      '솔 솔','라 솔 도′','시 솔 솔','라 솔 레′','도′ 솔 솔','솔′ 미′ 도′','시 라 파′ 파′','미′ 도′ 레′','도′',
    ]);
    assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+   assert(page.includes('href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"'));
+   assert(page.includes('data-sample-content-type="score" data-sample-slug="happy-birthday"'));
+   assert(page.includes(`data-guide-sample="pickup" src="${base}/assets/happy-birthday-practice-80.wav"`));
+   const practiceAudio=fs.readFileSync(path.join(dist,'assets','happy-birthday-practice-80.wav'));
+   assert.equal(practiceAudio.subarray(8,12).toString(),'WAVE');
+   assert.equal(practiceAudio.readUInt32LE(40),practiceAudio.readUInt32LE(24)*26*60/80*2);
  }
  if (slug === 'silent-night') {
    const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';

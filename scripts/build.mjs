@@ -150,7 +150,7 @@ const sitemapLastModified = {
   'score-nabiya': '2026-12-11',
   'score-twinkle-twinkle': '2026-12-11',
   'score-fur-elise': '2026-12-11',
-  'score-happy-birthday': '2026-12-11',
+  'score-happy-birthday': '2026-12-13',
   'score-silent-night': '2026-12-11',
   'score-angels-we-have-heard-on-high': '2026-12-11',
   'score-joy-to-the-world': '2026-12-11',
@@ -163,6 +163,8 @@ const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&l
 function renderSheet(name){
   const sheet={musicalKey:'다장조', playingPart:'오른손 선율', previewPart:'한 손', ...sheetMusic[name]};
   const practiceNotes=sheet.showPracticeNotes ? renderPracticeNotes(sheet) : '';
+  const audioHelp=sheet.practiceAudio?.help ??
+    `시작 전에 준비 소리가 ${sheet.practiceAudio?.countIn}박 들려요. 한 박에 4분음표 하나씩 세며 계이름을 따라가 보세요.`;
   return sheetTemplate
     .replace('<!-- practice shortcut -->',practiceNotes ?
       `
@@ -176,9 +178,9 @@ function renderSheet(name){
       <div class="score-sheet-audio" id="score-practice-audio" data-sample-event="score_sheet_practice_audio_play"
            data-sample-location="sheet_practice" data-sample-content-type="score" data-sample-slug="${escapeHtml(sheet.slug)}">
         <p class="caption" id="practice-audio-label">${escapeHtml(sheet.practiceAudio.name)} · ${sheet.practiceAudio.bpm} BPM 합성음</p>
-        <p>시작 전에 준비 소리가 ${sheet.practiceAudio.countIn}박 들려요. 한 박에 4분음표 하나씩 세며 계이름을 따라가 보세요.</p>
+        <p>${escapeHtml(audioHelp)}</p>
         <audio controls preload="none" aria-labelledby="practice-audio-label"
-               data-guide-sample="refrain" src="./assets/${escapeHtml(sheetPracticeAudioFile(sheet))}"></audio>
+               data-guide-sample="${escapeHtml(sheet.practiceAudio.key ?? 'refrain')}" src="./assets/${escapeHtml(sheetPracticeAudioFile(sheet))}"></audio>
       </div>` : '')
     .replace('<!-- practice notes -->',practiceNotes)
     .replace(/\{\{(\w+)\}\}/g,(_,key)=>{
