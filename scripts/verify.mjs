@@ -808,6 +808,16 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
      '레·시 레·시 레·시','레·시 레·시 레·시','도·도′ 솔 미','도 쉼 도′·미′',
    ]);
    assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+   assert(page.includes('href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"'));
+   assert(page.includes('data-sample-content-type="score" data-sample-slug="chopsticks"'));
+   assert(page.includes(`data-guide-sample="left_hand" src="${base}/assets/chopsticks-practice-60.wav"`));
+   const leftHand=page.match(/<ol class="score-practice-audio-measures"[^>]*>([\s\S]+?)<\/ol>/)?.[1]??'';
+   assert.deepEqual([...leftHand.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[
+     '파 파 파','파 파 파','미 미 미','미 미 미','레 레 레','레 레 레','도 도 도','도 레 미',
+   ]);
+   const audio=fs.readFileSync(path.join(dist,'assets','chopsticks-practice-60.wav'));
+   assert.equal(audio.subarray(8,12).toString(),'WAVE');
+   assert.equal(audio.readUInt32LE(40),audio.readUInt32LE(24)*27*2);
  }
  if (slug === 'canon-in-d') {
    const {score,pages}=JSON.parse(fs.readFileSync(path.join(dist,'assets/studio-scores/canon-in-d.json'),'utf8'));
