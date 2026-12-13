@@ -145,9 +145,9 @@ const sitemapLastModified = {
   'score-salut-damour': '2026-12-12',
   'score-auld-lang-syne': '2026-12-12',
   'score-staff-paper': '2026-12-13',
-  'score-christmas-carols': '2026-12-13',
+  'score-christmas-carols': '2026-12-14',
   'score-bach-prelude': '2026-11-29',
-  'score-jingle-bells': '2026-12-13',
+  'score-jingle-bells': '2026-12-14',
   'score-nabiya': '2026-12-11',
   'score-twinkle-twinkle': '2026-12-11',
   'score-fur-elise': '2026-12-11',
@@ -181,6 +181,10 @@ function renderSheet(name){
     .replace('<!-- practice audio shortcut -->',sheet.practiceAudio ? `
       <a class="text-link score-practice-jump" href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"
          data-track-location="sheet_intro" data-track-content-type="score" data-track-content-slug="${escapeHtml(sheet.slug)}">${escapeHtml(sheet.practiceAudio.name)} <span aria-hidden="true">↓</span></a>` : '')
+    .replace('<!-- carol preview shortcut -->', sheet.slug === 'jingle-bells' ? `
+      <a class="text-link score-practice-jump" href="./score-christmas-carols.html#carol-previews"
+         data-track-event="score_carol_hub_open" data-track-location="sheet_intro"
+         data-track-content-type="score" data-track-content-slug="christmas-carols">다른 캐럴도 미리 듣기 <span aria-hidden="true">→</span></a>` : '')
     .replace('<!-- practice audio -->',sheet.practiceAudio ? `
       <div class="score-sheet-audio" id="score-practice-audio" data-sample-event="score_sheet_practice_audio_play"
            data-sample-location="sheet_practice" data-sample-content-type="score" data-sample-slug="${escapeHtml(sheet.slug)}">

@@ -687,6 +687,15 @@ assert(carols.includes(`href="${base}/assets/christmas-carols-piano-collection.p
 assert(carols.includes('data-track-event="score_pdf_download_click" data-track-location="carol_collection"'));
 assert(carols.includes('data-track-content-slug="christmas-carols"'));
 assert(carols.includes('캐럴 5곡 PDF 한 번에 받기') && carols.includes('A4 6쪽'));
+assert(carols.includes('data-sample-event="score_carol_preview_play" data-sample-location="carol_previews"'));
+assert(carols.includes(`data-guide-sample="jingle-bells" src="${base}/assets/jingle-bells-practice-72.wav"`));
+assert(carols.includes(`data-guide-sample="silent-night" src="${base}/assets/meter-silent-night-60.wav"`));
+for (const slug of ['jingle-bells','silent-night']) {
+  assert(carols.includes(`href="${base}/${catalogPath}${slug}/#score-practice" data-track-event="score_carol_preview_sheet_click"`));
+}
+const jingleForCarols=fs.readFileSync(path.join(dist,catalogPath,'jingle-bells','index.html'),'utf8');
+assert(jingleForCarols.includes(`href="${base}/${carolPath}#carol-previews"`));
+assert(jingleForCarols.includes('data-track-event="score_carol_hub_open"'));
 const carolBundle = fs.readFileSync(path.join(dist,'assets','christmas-carols-piano-collection.pdf'));
 assert.equal(carolBundle.subarray(0,5).toString(),'%PDF-');
 assert.equal((carolBundle.toString('latin1').match(/\/Type \/Page\b/g) || []).length,6);
