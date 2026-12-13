@@ -122,7 +122,7 @@ const sitemapLastModified = {
   'score-piano-pedal': '2026-12-12',
   'score-guitar-tuning': '2026-12-13',
   'score-guitar-chords': '2026-12-13',
-  'score-guitar-tab': '2026-12-12',
+  'score-guitar-tab': '2026-12-13',
   'score-violin-tuning': '2026-12-12',
   'score-ukulele-tuning': '2026-12-12',
   'score-ukulele-chords': '2026-12-12',
@@ -138,7 +138,7 @@ const sitemapLastModified = {
   'score-amazing-grace': '2026-12-12',
   'score-salut-damour': '2026-12-12',
   'score-auld-lang-syne': '2026-12-12',
-  'score-staff-paper': '2026-12-12',
+  'score-staff-paper': '2026-12-13',
   'score-christmas-carols': '2026-12-13',
   'score-bach-prelude': '2026-11-29',
   'score-jingle-bells': '2026-12-11',
@@ -336,7 +336,7 @@ fs.writeFileSync(privacy,privacyHtml);fs.writeFileSync(path.join(dist,'privacy.h
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');
 fs.writeFileSync(path.join(dist,'robots.txt'),`User-agent: *\n${base?'Disallow: /':'Allow: /'}\nSitemap: https://ddirori.com/sitemap.xml\n`);
 const scorePreviewImages = {
-  'score-staff-paper': ['staff-paper-a4.png', 'grand-staff-paper-a4.png'],
+  'score-staff-paper': ['staff-paper-a4.png', 'grand-staff-paper-a4.png', 'guitar-tab-paper-a4.png'],
   'score-bach-prelude': ['bach-bwv-846-preview.png'],
   ...Object.fromEntries(Object.entries(sheetMusic).map(([name, {slug}]) => [name, [`${slug}.png`]])),
 };

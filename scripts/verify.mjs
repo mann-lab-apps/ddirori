@@ -596,6 +596,14 @@ assert(staffPaper.includes('href="'+base+'/assets/grand-staff-paper-a4.pdf" down
 assert(staffPaper.includes('data-track-location="grand_staff_paper"'));
 assert(staffPaper.includes('src="'+base+'/assets/grand-staff-paper-a4.png"'));
 assert.equal(fs.readFileSync(path.join(dist,'assets/grand-staff-paper-a4.pdf')).subarray(0,5).toString(),'%PDF-');
+const guitarTabPaper = 'guitar-tab-paper-a4.pdf';
+for (const [page, location] of [[staffPaper, 'staff_paper_guitar_tab'], [guitarTab, 'guitar_tab_guide']]) {
+  assert(page.includes(`href="${base}/assets/${guitarTabPaper}" download data-track-early-download`));
+  assert(page.includes(`data-track-event="score_pdf_download_click" data-track-location="${location}"`));
+  assert(page.includes(`data-track-file="${guitarTabPaper}"`));
+}
+assert(guitarTab.includes(`href="${base}/${staffPaperPath}#guitar-tab-paper"`));
+assert.equal(fs.readFileSync(path.join(dist,'assets',guitarTabPaper)).subarray(0,5).toString(),'%PDF-');
 const carols = fs.readFileSync(path.join(dist,carolPath,'index.html'),'utf8');
 assert(carols.includes(`href="${base}/${catalogPath}"`));
 assert(carols.includes(`href="${base}/assets/christmas-carols-piano-collection.pdf" download data-track-early-download`));
@@ -852,7 +860,7 @@ for (const [,route,entry] of sitemap.matchAll(/<url><loc>https:\/\/ddirori\.com\
 }
 assert.deepEqual(sitemapPreviews, {
   [sheetPath]: ['bach-bwv-846-preview.png'],
-  [staffPaperPath]: ['staff-paper-a4.png', 'grand-staff-paper-a4.png'],
+  [staffPaperPath]: ['staff-paper-a4.png', 'grand-staff-paper-a4.png', 'guitar-tab-paper-a4.png'],
   ...Object.fromEntries(sheetMusic.map(([, {slug}]) => [`score/sheet-music/${slug}/`, [`${slug}.png`]])),
 });
 for (const [route, images] of Object.entries(sitemapPreviews)) {
