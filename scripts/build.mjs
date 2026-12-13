@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { buildLessonAudio } from './build-lesson-audio.mjs';
 import { renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes, renderTwinkleOpeningNotes } from './piano-keys.mjs';
 import { renderKeySignatureRows } from './key-signatures.mjs';
-import { buildReferenceAudio, renderGuitarSequence, renderGuitarStringLinks, renderReferenceTones, renderUkuleleLowG } from './guitar-reference-tones.mjs';
+import { buildReferenceAudio, renderGuitarFretComparison, renderGuitarSequence, renderGuitarStringLinks, renderReferenceTones, renderUkuleleLowG } from './guitar-reference-tones.mjs';
 import path from 'node:path';
 import { buildHometownRhythmAudio, buildNoteDurationAudio } from './note-length-audio.mjs';
 import { buildPianoPedalAudio } from './piano-pedal-audio.mjs';
@@ -125,7 +125,7 @@ const sitemapLastModified = {
   'score-repeat-signs': '2026-12-10',
   'score-jump-signs': '2026-12-11',
   'score-piano-pedal': '2026-12-12',
-  'score-guitar-tuning': '2026-12-13',
+  'score-guitar-tuning': '2026-12-14',
   'score-guitar-chords': '2026-12-13',
   'score-guitar-tab': '2026-12-13',
   'score-violin-tuning': '2026-12-12',
@@ -244,6 +244,7 @@ function rewrite(html,name){
   html=html.replace('<!-- bass ledger notes -->',()=>renderPianoStaffNotes('ledger'));
   html=html.replace('<!-- bass ledger keys -->',()=>renderPianoNoteKeys('ledger'));
   html=html.replace('<!-- guitar string links -->',renderGuitarStringLinks);
+  html=html.replace('<!-- guitar fret comparison -->',renderGuitarFretComparison);
   html=html.replace('<!-- guitar reference sequence -->',renderGuitarSequence);
   html=html.replace(/<!-- (guitar|violin|ukulele) reference tones -->/g,(_,instrument)=>renderReferenceTones(instrument));
   html=html.replace('<!-- ukulele low G reference tone -->', renderUkuleleLowG);

@@ -45,6 +45,21 @@ export function renderGuitarStringLinks() {
         </li>`).join('\n        ');
 }
 
+export function renderGuitarFretComparison() {
+  return guitarStrings.slice(1).map(([pitch, name, midi], index) => {
+    const referenceString = guitarStrings.length - index;
+    const targetString = referenceString - 1;
+    const fret = midi - guitarStrings[index][2];
+    return `<tr>
+              <th scope="row">${targetString}번 줄</th>
+              <td>${referenceString}번 줄 ${fret}프렛</td>
+              <td><a class="text-link" href="#string-${targetString}" data-track-event="score_guitar_relative_reference"
+                     data-track-location="guitar_fret_comparison" data-track-content-type="score"
+                     data-track-content-slug="guitar-string-${targetString}">${name} ${pitch}</a></td>
+            </tr>`;
+  }).join('\n            ');
+}
+
 export function renderGuitarSequence() {
   return `<audio class="score-guitar-sequence" controls preload="none"
              src="./assets/guitar-tuning/${sequenceFile}" data-guitar-sequence="${stringSeconds}"

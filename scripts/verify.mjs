@@ -455,6 +455,13 @@ assert.equal((guitar.match(/<audio controls preload="none"/g) || []).length, 6);
 assert(guitar.includes('data-track-location="guitar_tuning_guide"'));
 assert(guitar.includes(`href="${base}/${violinPath}"`));
 assert(guitar.includes(`href="${base}/${guitarChordsPath}" data-track-event="score_guitar_chord_open"`));
+assert(guitar.includes('href="#guitar-fret-comparison" data-track-event="score_guitar_relative_open"'));
+const relativeTable=guitar.match(/<table class="score-guitar-relative-table"[^>]*>([\s\S]*?)<\/table>/)?.[1]??'';
+assert.deepEqual([...relativeTable.matchAll(/scope="row">(\d)번 줄<\/th>\s+<td>(\d)번 줄 (\d)프렛<\/td>\s+<td><a[^>]+href="#string-(\d)"[^>]*>([^<]+)<\/a>/g)]
+  .map(([,target,reference,fret,destination,name])=>[target,reference,fret,destination,name]),[
+  ['5','6','5','5','라 A2'],['4','5','5','4','레 D3'],['3','4','5','3','솔 G3'],
+  ['2','3','4','2','시 B3'],['1','2','5','1','높은 미 E4'],
+]);
 const guitarChords=fs.readFileSync(path.join(dist,guitarChordsPath,'index.html'),'utf8');
 assert(guitarChords.includes(`href="${base}/${guitarPath}"`));
 assert(guitarChords.includes(`href="${base}/${metronomePath}?bpm=60"`));

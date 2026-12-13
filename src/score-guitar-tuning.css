@@ -88,6 +88,18 @@
   line-height: 1.8;
 }
 .score-guitar-steps li + li { margin-top: 8px; }
+.score-guitar-relative-table {
+  width: 100%;
+  max-width: 34rem;
+  margin-block: 16px;
+  border-collapse: collapse;
+}
+.score-guitar-relative-table :is(th, td) {
+  padding: 8px clamp(6px, 2vw, 12px);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.score-guitar-relative-table thead { background: var(--surface-muted); }
 
 @media (max-width: 950px) {
   .score-guitar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
