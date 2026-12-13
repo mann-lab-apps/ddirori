@@ -644,8 +644,8 @@ try{
    await noJs.locator('#pedal-types').evaluate(heading=>heading===document.activeElement) &&
    (await noJs.locator('[aria-labelledby="pedal-types"] dt').allTextContents()).length===3);
  await noJs.goto(new URL(guitarPath,base).href);
- check('The six guitar pitches have native, non-autoplay audio controls without JavaScript',
-   await noJs.locator('audio[controls][preload="none"]:not([autoplay])').count()===6);
+ check('The guitar sequence and six individual pitches have native, non-autoplay controls without JavaScript',
+   await noJs.locator('audio[controls][preload="none"]:not([autoplay])').count()===7);
  await noJs.getByRole('link',{name:'1번 줄 높은 미 E4',exact:true}).press('Enter');
  await noJs.waitForURL(new URL(guitarPath+'#string-1',base).href);
  check('The high E shortcut focuses its own audio heading without JavaScript',

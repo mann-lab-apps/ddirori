@@ -7,6 +7,12 @@
 .score-guitar-summary {
   margin-bottom: clamp(24px, 4vw, 40px);
 }
+.score-guitar-summary .caption { margin-top: 8px; }
+.score-guitar-sequence {
+  display: block;
+  width: min(100%, 26rem);
+  margin-top: 4px;
+}
 .score-guitar-string-links {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -29,6 +35,10 @@
   line-height: 1.35;
 }
 .score-guitar-string-links a:hover { border-color: var(--action); }
+.score-guitar-string-links a[data-reference-active] {
+  border-color: var(--action);
+  background: var(--selection);
+}
 .score-guitar-string-links span { font-size: 13px; }
 .score-guitar-string-links strong { color: var(--action); font-size: 15px; }
 .score-guitar-tone:has(h3:target) { border-color: var(--action); }

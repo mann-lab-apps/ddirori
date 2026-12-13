@@ -429,6 +429,11 @@ assert(pedalOff.subarray(gapBeforeSecondChord,gapBeforeSecondChord+segmentBytes)
 assert(pedalOn.subarray(gapBeforeSecondChord,gapBeforeSecondChord+segmentBytes).some(sample=>sample!==0));
 assert(score.includes(`href="${base}/${guitarPath}"`));
 const guitar = fs.readFileSync(path.join(dist,guitarPath,'index.html'),'utf8');
+assert(guitar.includes(`src="${base}/assets/guitar-tuning/six-strings.wav" data-guitar-sequence="3"`));
+assert(guitar.includes('data-guitar-sequence-status>여섯 줄 이어 듣기 · 한 줄당 3초</p>'));
+const guitarSequence=fs.readFileSync(path.join(dist,'assets/guitar-tuning/six-strings.wav'));
+assert.equal(guitarSequence.subarray(8,12).toString(),'WAVE');
+assert.equal(guitarSequence.readUInt32LE(40),guitarSequence.readUInt32LE(28)*18);
 assert.equal((guitar.match(/<audio controls preload="none"/g) || []).length, 6);
 assert(guitar.includes('data-track-location="guitar_tuning_guide"'));
 assert(guitar.includes(`href="${base}/${violinPath}"`));
