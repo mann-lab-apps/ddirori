@@ -371,7 +371,7 @@ fs.writeFileSync(privacy,privacyHtml);fs.writeFileSync(path.join(dist,'privacy.h
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');
 fs.writeFileSync(path.join(dist,'robots.txt'),`User-agent: *\n${base?'Disallow: /':'Allow: /'}\nSitemap: https://ddirori.com/sitemap.xml\n`);
 const scorePreviewImages = {
-  'score-staff-paper': ['staff-paper-a4.png', 'grand-staff-paper-a4.png', 'guitar-tab-paper-a4.png'],
+  'score-staff-paper': ['staff-paper-a4.png', 'wide-staff-paper-a4.png', 'grand-staff-paper-a4.png', 'guitar-tab-paper-a4.png'],
   'score-bach-prelude': ['bach-bwv-846-preview.png'],
   ...Object.fromEntries(Object.entries(sheetMusic).map(([name, {slug}]) => [name, [`${slug}.png`]])),
 };

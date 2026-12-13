@@ -641,6 +641,12 @@ assert(staffPaper.includes(`<link rel="canonical" href="https://ddirori.com/${st
 assert(staffPaper.includes(`href="${base}/assets/staff-paper-a4.pdf" download data-track-early-download`));
 assert(staffPaper.includes('data-track-location="staff_paper"')&&staffPaper.includes('data-track-content-slug="staff-paper"'));
 assert.equal(fs.readFileSync(path.join(dist,'assets/staff-paper-a4.pdf')).subarray(0,5).toString(),'%PDF-');
+assert(staffPaper.includes(`href="${base}/assets/wide-staff-paper-a4.pdf" download data-track-early-download`));
+assert(staffPaper.includes('data-track-event="score_pdf_download_click" data-track-location="wide_staff_paper"'));
+assert(staffPaper.includes('data-track-content-slug="wide-staff-paper"'));
+assert(staffPaper.includes('data-track-file="wide-staff-paper-a4.pdf"'));
+assert(staffPaper.includes(`src="${base}/assets/wide-staff-paper-a4.png" width="1075" height="1521"`));
+assert.equal(fs.readFileSync(path.join(dist,'assets/wide-staff-paper-a4.pdf')).subarray(0,5).toString(),'%PDF-');
 assert(staffPaper.includes('href="'+base+'/assets/grand-staff-paper-a4.pdf" download data-track-early-download'));
 assert(staffPaper.includes('data-track-location="grand_staff_paper"'));
 assert(staffPaper.includes('src="'+base+'/assets/grand-staff-paper-a4.png"'));
@@ -932,7 +938,7 @@ for (const [,route,entry] of sitemap.matchAll(/<url><loc>https:\/\/ddirori\.com\
 }
 assert.deepEqual(sitemapPreviews, {
   [sheetPath]: ['bach-bwv-846-preview.png'],
-  [staffPaperPath]: ['staff-paper-a4.png', 'grand-staff-paper-a4.png', 'guitar-tab-paper-a4.png'],
+  [staffPaperPath]: ['staff-paper-a4.png', 'wide-staff-paper-a4.png', 'grand-staff-paper-a4.png', 'guitar-tab-paper-a4.png'],
   ...Object.fromEntries(sheetMusic.map(([, {slug}]) => [`score/sheet-music/${slug}/`, [`${slug}.png`]])),
 });
 for (const [route, images] of Object.entries(sitemapPreviews)) {
