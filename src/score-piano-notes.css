@@ -134,7 +134,18 @@
   outline-offset: -4px;
 }
 .score-note-keys button:disabled { cursor: default; }
-.score-note-keys button span:last-child { color: var(--muted); font-size: .68em; }
+.score-note-keys button span:last-of-type { color: var(--muted); font-size: .68em; }
+.score-note-keys[data-piano-shortcuts]:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 4px;
+}
+.score-note-keys kbd {
+  margin-top: 4px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font: 600 .7rem/1.35 system-ui, sans-serif;
+}
 .score-note-keys i {
   position: absolute;
   top: -1px;

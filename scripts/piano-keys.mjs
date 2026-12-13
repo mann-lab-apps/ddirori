@@ -77,11 +77,15 @@ export function renderTwinkleOpeningNotes(measure) {
 
 export function renderPianoNoteKeys(layout) {
   const { keys, blackPositions } = noteLayouts[layout];
-  const whites = keys.map(([name, midi, pitch]) =>
-    `<button type="button" disabled aria-label="${name} ${pitch} 소리 듣기"
-                data-name="${name}" data-midi="${midi}" data-piano-note="${pitch}">
-          <span>${name.replace('높은 ', '')}</span><span>${pitch}</span>
-        </button>`);
+  const shortcuts = layout === 'treble' ? 'ASDFGHJK' : '';
+  const whites = keys.map(([name, midi, pitch], index) => {
+    const shortcut = shortcuts[index];
+    const shortcutAttributes = shortcut ? ` aria-keyshortcuts="${shortcut}" data-piano-shortcut="Key${shortcut}"` : '';
+    return `<button type="button" disabled aria-label="${name} ${pitch} 소리 듣기"
+                data-name="${name}" data-midi="${midi}" data-piano-note="${pitch}"${shortcutAttributes}>
+          <span>${name.replace('높은 ', '')}</span><span>${pitch}</span>${shortcut ? `<kbd aria-hidden="true">${shortcut}</kbd>` : ''}
+        </button>`;
+  });
   const blacks = blackPositions.map(index =>
     `<i aria-hidden="true" style="--key-position:${index}"></i>`);
   return [...whites, ...blacks].join('\n        ');

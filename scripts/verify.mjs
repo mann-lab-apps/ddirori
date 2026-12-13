@@ -135,6 +135,11 @@ assert.equal(fs.readFileSync(path.join(dist,'assets/piano-keyboard-notes-a4.pdf'
 const noteButtons = [...pianoNotes.matchAll(/data-midi="(\d+)" data-piano-note="([A-G][45])"/g)]
   .map(([,midi,pitch]) => [Number(midi),pitch]);
 assert.deepEqual(noteButtons,[[60,'C4'],[62,'D4'],[64,'E4'],[65,'F4'],[67,'G4'],[69,'A4'],[71,'B4'],[72,'C5']]);
+assert(pianoNotes.includes('href="#piano-key-guide"'));
+assert(pianoNotes.includes('tabindex="0" data-piano-shortcuts'));
+const pianoShortcuts = [...pianoNotes.matchAll(/data-piano-note="([A-G][45])" aria-keyshortcuts="([A-Z])" data-piano-shortcut="Key\2"/g)]
+  .map(([,pitch,key]) => [pitch,key]);
+assert.deepEqual(pianoShortcuts,noteButtons.map(([,pitch],index) => [pitch,'ASDFGHJK'[index]]));
 const staffNotes = [...pianoNotes.matchAll(/data-staff-note="([A-G][45])" style="--staff-step:(\d+)"/g)]
   .map(([,pitch,step])=>[pitch,Number(step)]);
 assert.deepEqual(staffNotes,noteButtons.map(([,pitch],index)=>[pitch,index]));
@@ -161,6 +166,7 @@ for (const slug of ['twinkle-twinkle','nabiya']) {
 }
 assert(pianoNotes.includes(`href="${base}/${bassPath}"`));
 const bass = fs.readFileSync(path.join(dist,bassPath,'index.html'),'utf8');
+assert(!bass.includes('data-piano-shortcut'));
 assert(bass.includes(`href="${base}/${notesPath}#grand-staff-practice"`));
 assert(bass.includes(`<link rel="canonical" href="https://ddirori.com/${bassPath}">`));
 const bassButtons = [...bass.matchAll(/data-midi="(\d+)" data-piano-note="([A-G][234])"/g)]
