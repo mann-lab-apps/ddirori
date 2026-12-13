@@ -1,0 +1,149 @@
+{
+  "search_console": [
+    {
+      "page_path": "/score/guides/tempo-markings/",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-09"
+    },
+    {
+      "page_path": "/score/guides/tempo-markings/",
+      "start_date": "2026-12-13",
+      "end_date": "2026-12-19"
+    }
+  ],
+  "ga4": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "name": "baseline",
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-09"
+      },
+      {
+        "name": "first_full_week",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-20"
+      }
+    ],
+    "dimensions": [
+      "pagePath",
+      "eventName",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/guides/tempo-markings/",
+                  "/score/guides/tempo-markings",
+                  "/score/guides/tempo-markings/index",
+                  "/score/guides/tempo-markings/index.html",
+                  "/score/guides/bpm/",
+                  "/score/guides/bpm",
+                  "/score/guides/bpm/index",
+                  "/score/guides/bpm/index.html",
+                  "/score/tools/metronome/",
+                  "/score/tools/metronome",
+                  "/score/tools/metronome/index",
+                  "/score/tools/metronome/index.html",
+                  "/score-tempo-markings.html",
+                  "/score-bpm.html",
+                  "/score-metronome.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "page_view",
+                  "score_tempo_guide_open",
+                  "score_tempo_sample_play",
+                  "score_tempo_metronome_open",
+                  "score_bpm_measure",
+                  "score_metronome_start"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 500
+  }
+}
