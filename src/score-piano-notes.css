@@ -89,6 +89,17 @@
   color: var(--action);
   font-weight: 700;
 }
+.score-staff-note[data-staff-sharp] .score-staff-head::after {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 5px);
+  color: var(--ink);
+  font: 1.2rem/1 system-ui, sans-serif;
+  translate: 0 -50%;
+  rotate: 14deg;
+  content: "♯";
+}
+.score-staff-note[data-staff-sharp] .score-staff-label::after { content: "♯"; }
 .score-note-keys {
   position: relative;
   isolation: isolate;
@@ -146,7 +157,8 @@
   border-radius: 3px;
   font: 600 .7rem/1.35 system-ui, sans-serif;
 }
-.score-note-keys i {
+.score-note-keys i,
+.score-note-keys button.score-note-black-key {
   position: absolute;
   top: -1px;
   left: calc(var(--key-position) * 100% / var(--staff-key-count));
@@ -156,6 +168,24 @@
   translate: -50% 0;
   border-radius: 0 0 4px 4px;
   background: #182439;
+}
+.score-note-keys button.score-note-black-key {
+  width: max(24px, 7.5%);
+  padding-block: 4px;
+  border: 0;
+  color: #fff;
+}
+.score-note-keys button.score-note-black-key:hover:not(:disabled),
+.score-note-keys button.score-note-black-key:active:not(:disabled) { background: #304766; }
+.score-note-keys button.score-note-black-key:focus-visible { outline-color: #a9dcff; }
+.score-note-black-key kbd { padding: 0 2px; border-color: #a9bad1; }
+.score-piano-black-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 0;
+  margin-block: 8px 16px;
+  list-style: none;
 }
 .score-note-status { min-height: 1.65em; margin-top: 8px; }
 .score-note-practice {

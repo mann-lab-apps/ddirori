@@ -177,7 +177,11 @@ assert(grandStaff.includes(`src="${base}/assets/twinkle-grand-staff-80.wav"`));
 const grandStaffWave=fs.readFileSync(path.join(dist,'assets','twinkle-grand-staff-80.wav'));
 assert.equal(grandStaffWave.subarray(8,12).toString(),'WAVE');
 assert.equal(grandStaffWave.readUInt32LE(40) / grandStaffWave.readUInt32LE(28),3);
-assert.equal((pianoNotes.match(/<i aria-hidden="true" style="--key-position:/g) || []).length, 5);
+assert.deepEqual([...pianoNotes.matchAll(/data-midi="(\d+)" data-piano-note="([A-G]♯4)" data-piano-alias="([A-G]♭4)"\s+data-piano-staff-base="([A-G]4)" aria-keyshortcuts="([A-Z])"/g)]
+  .map(([,midi,sharp,flat,staff,key]) => [Number(midi),sharp,flat,staff,key]),
+  [[61,'C♯4','D♭4','C4','W'],[63,'D♯4','E♭4','D4','E'],[66,'F♯4','G♭4','F4','T'],[68,'G♯4','A♭4','G4','Y'],[70,'A♯4','B♭4','A4','U']]);
+assert.deepEqual([...pianoNotes.matchAll(/class="score-note-black-key" type="button" style="--key-position:(\d+)"/g)]
+  .map(([,position]) => Number(position)),[1,2,4,5,6]);
 for (const slug of ['twinkle-twinkle','nabiya']) {
   assert(pianoNotes.includes(`href="${base}/${catalogPath}${slug}/"`));
   assert(pianoNotes.includes(`data-track-content-slug="${slug}"`));

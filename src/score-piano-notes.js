@@ -17,13 +17,16 @@ for (const key of document.querySelectorAll('[data-piano-note]')) {
   key.disabled = false;
   const playKey = async (playedEvent) => {
     const pitch = key.dataset.pianoNote;
+    const alias = key.dataset.pianoAlias;
     selectedNote?.removeAttribute('data-staff-selected');
-    selectedNote = staffNotes.get(pitch);
+    selectedNote?.removeAttribute('data-staff-sharp');
+    selectedNote = staffNotes.get(key.dataset.pianoStaffBase ?? pitch);
     selectedNote?.setAttribute('data-staff-selected', '');
+    selectedNote?.toggleAttribute('data-staff-sharp', Boolean(alias));
     try {
       if (!await playNotes([Number(key.dataset.midi)])) return;
-      status.textContent = `${key.dataset.name} (${pitch})`;
-      trackEvent(playedEvent, { location, key: pitch });
+      status.textContent = `${key.dataset.name} (${alias ? pitch + ' / ' + alias : pitch})`;
+      trackEvent(alias ? 'score_piano_black_key_play' : playedEvent, { location, key: pitch });
     } catch {
       status.textContent = '이 브라우저에서 소리를 재생하지 못했어요.';
     }

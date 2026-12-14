@@ -14,6 +14,19 @@ const noteLayouts = {
   bass: { keys: bassKeys, blackPositions: bassBlackKeys },
   ledger: { keys: [['시', 59, 'B3'], ...whiteKeys.slice(0, 3)], blackPositions: [2, 3] },
 };
+const trebleBlackNotes = noteLayouts.treble.blackPositions.map((position, index) => {
+  const [lowerName, lowerMidi, lowerPitch] = whiteKeys[position - 1];
+  const [upperName, , upperPitch] = whiteKeys[position];
+  return {
+    position,
+    staff: lowerPitch,
+    name: `${lowerName}♯ · ${upperName}♭`,
+    midi: lowerMidi + 1,
+    pitch: lowerPitch.replace('4', '♯4'),
+    alias: upperPitch.replace('4', '♭4'),
+    shortcut: 'WETYU'[index],
+  };
+});
 const chords = [
   ['C', '장3화음'], ['Dm', '단3화음'], ['Em', '단3화음'], ['F', '장3화음'],
   ['G', '장3화음'], ['Am', '단3화음'], ['Bdim', '감3화음'],
@@ -104,7 +117,24 @@ export function renderPianoNoteKeys(layout) {
           <span>${name.replace('높은 ', '')}</span><span>${pitch}</span>${shortcut ? `<kbd aria-hidden="true">${shortcut}</kbd>` : ''}
         </button>`;
   });
+  if (layout === 'treble') {
+    for (const { position, staff, name, midi, pitch, alias, shortcut } of trebleBlackNotes) {
+      whites[position - 1] += `
+        <button class="score-note-black-key" type="button" style="--key-position:${position}" disabled
+                aria-label="${name}, ${pitch} 또는 ${alias} 소리 듣기"
+                data-name="${name}" data-midi="${midi}" data-piano-note="${pitch}" data-piano-alias="${alias}"
+                data-piano-staff-base="${staff}" aria-keyshortcuts="${shortcut}" data-piano-shortcut="Key${shortcut}">
+          <kbd aria-hidden="true">${shortcut}</kbd>
+        </button>`;
+    }
+    return whites.join('\n        ');
+  }
   const blacks = blackPositions.map(index =>
     `<i aria-hidden="true" style="--key-position:${index}"></i>`);
   return [...whites, ...blacks].join('\n        ');
+}
+
+export function renderPianoBlackNames() {
+  return trebleBlackNotes.map(({ name, pitch, alias }) =>
+    `<li><strong>${name}</strong> <span>(${pitch} / ${alias})</span></li>`).join('\n          ');
 }
