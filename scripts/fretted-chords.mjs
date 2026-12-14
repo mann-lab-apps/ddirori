@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { guitarStrings, ukuleleStrings } from './guitar-reference-tones.mjs';
 import { renderMonoPcmWave } from './pcm-wave.mjs';
@@ -11,12 +11,7 @@ const chordCharts = {
     { name: 'C', placements: [null,[3,3],[2,2],[0],[1,1],[0]] },
     { name: 'D', placements: [null,null,[0],[2,1],[3,3],[2,2]] },
   ],
-  ukulele: [
-    { name: 'C', placements: [[0],[0],[0],[3,3]] },
-    { name: 'Am', placements: [[2,2],[0],[0],[0]] },
-    { name: 'F', placements: [[2,2],[0],[1,1],[0]] },
-    { name: 'G7', placements: [[0],[2,2],[1,1],[2,3]] },
-  ],
+  ukulele: JSON.parse(readFileSync(new URL('./ukulele-chords.json', import.meta.url), 'utf8')),
 };
 const guitarF = { name: 'F', placements: [null,null,[3,3],[2,2],[1,1],[1,1]], barreFret: 1 };
 const tuning = { guitar: guitarStrings, ukulele: ukuleleStrings };

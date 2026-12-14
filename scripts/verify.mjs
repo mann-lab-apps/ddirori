@@ -593,6 +593,9 @@ assert(ukulele.includes(`href="${base}/${guitarPath}"`));
 assert(ukulele.includes(`href="${base}/score/#practice-tools"`));
 assert(ukulele.includes(`href="${base}/${ukuleleChordsPath}" data-track-event="score_ukulele_chord_open"`));
 const ukuleleChords=fs.readFileSync(path.join(dist,ukuleleChordsPath,'index.html'),'utf8');
+assert(ukuleleChords.includes(`href="${base}/assets/ukulele-chords-a4.pdf" download data-track-early-download`));
+assert(ukuleleChords.includes('data-track-event="score_pdf_download_click" data-track-location="ukulele_chord_guide_pdf"'));
+assert.equal(fs.readFileSync(path.join(dist,'assets/ukulele-chords-a4.pdf')).subarray(0,5).toString(),'%PDF-');
 assert(ukuleleChords.includes(`href="${base}/${ukulelePath}"`));
 assert(ukuleleChords.includes(`href="${base}/${metronomePath}?bpm=60"`));
 assert.deepEqual([...ukuleleChords.matchAll(/data-chord-pattern="([^"]+)"/g)].map(([,pattern])=>pattern),

@@ -130,7 +130,7 @@ const sitemapLastModified = {
   'score-guitar-tab': '2026-12-13',
   'score-violin-tuning': '2026-12-12',
   'score-ukulele-tuning': '2026-12-12',
-  'score-ukulele-chords': '2026-12-12',
+  'score-ukulele-chords': '2026-12-14',
   'score-violin-fingering': '2026-12-12',
   'score-recorder-fingering': '2026-12-13',
   'score-bpm': '2026-12-13',
