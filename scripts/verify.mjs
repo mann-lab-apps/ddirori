@@ -265,6 +265,18 @@ for (const kind of ['sharp','flat']) {
 }
 const noteLength = fs.readFileSync(path.join(dist,noteLengthPath,'index.html'),'utf8');
 assert(noteLength.includes(`<link rel="canonical" href="https://ddirori.com/${noteLengthPath}">`));
+assert(noteLength.includes('href="#quarter-pattern" data-track-event="score_quarter_pattern_open"'));
+const quarterPattern=noteLength.match(/aria-labelledby="quarter-pattern"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
+assert(quarterPattern.includes('data-quarter-pattern-choices hidden'));
+assert.deepEqual([...quarterPattern.matchAll(/<input type="checkbox"[^>]*( checked)?>/g)]
+  .map(([input])=>input.endsWith(' checked>')),[true,false,true,false]);
+assert(quarterPattern.includes(`data-quarter-pattern-audio src="${base}/assets/quarter-pattern-1010-80.wav"`));
+for (let index=0;index<16;index+=1) {
+  const pattern=index.toString(2).padStart(4,'0');
+  const wave=fs.readFileSync(path.join(dist,'assets',`quarter-pattern-${pattern}-80.wav`));
+  assert.equal(wave.subarray(8,12).toString(),'WAVE');
+  assert.equal(wave.readUInt32LE(40),wave.readUInt32LE(24)*3*2);
+}
 assert(noteLength.includes(`data-rhythm-example src="${base}/assets/hometown-spring-rhythm.wav"`));
 assert(noteLength.includes(`href="${base}/${catalogPath}gohyangui-bom/" data-track-event="score_rhythm_sheet_click"`));
 assert(noteLength.includes(`href="${base}/${metronomePath}?bpm=80"`));

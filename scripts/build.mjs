@@ -4,7 +4,7 @@ import { renderBassQuizCards, renderPianoChordCards, renderPianoNoteKeys, render
 import { renderKeySignaturePractice, renderKeySignatureRows } from './key-signatures.mjs';
 import { buildReferenceAudio, renderGuitarFretComparison, renderGuitarSequence, renderGuitarStringLinks, renderReferenceTones, renderUkuleleLowG } from './guitar-reference-tones.mjs';
 import path from 'node:path';
-import { buildHometownRhythmAudio, buildNoteDurationAudio } from './note-length-audio.mjs';
+import { buildHometownRhythmAudio, buildNoteDurationAudio, buildQuarterPatternAudio } from './note-length-audio.mjs';
 import { buildPianoPedalAudio } from './piano-pedal-audio.mjs';
 import { buildDynamicsAudio } from './dynamics-audio.mjs';
 import { buildArticulationAudio } from './articulation-audio.mjs';
@@ -111,7 +111,7 @@ const sitemapLastModified = {
   'score-major-minor-scales': '2026-12-13',
   'score-piano-scale-fingering': '2026-12-13',
   'score-bass-clef': '2026-12-14',
-  'score-note-length': '2026-12-13',
+  'score-note-length': '2026-12-14',
   'score-dotted-notes': '2026-12-11',
   'score-pickup-measure': '2026-12-11',
   'score-triplets': '2026-12-11',
@@ -229,6 +229,15 @@ ${rows.join('\n')}
 }
 function rewrite(html,name){
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
+  html=html.replace('<!-- quarter pattern beats -->', () => ['첫째','둘째','셋째','넷째'].map((beat, index) => `
+          <label class="score-quarter-beat">
+            <input type="checkbox" aria-label="${beat} 박에 4분음표 넣기"${index % 2 === 0 ? ' checked' : ''}>
+            <span class="score-quarter-beat-card" aria-hidden="true">
+              <strong>${beat} 박</strong>
+              <span class="score-quarter-symbol" data-quarter-note><img src="./assets/quarter-note.png" alt="">4분음표</span>
+              <span class="score-quarter-symbol" data-quarter-rest><img src="./assets/quarter-rest.png" alt="">4분쉼표</span>
+            </span>
+          </label>`).join('\n'));
   html=html.replace('<!-- piano chord cards -->',()=>renderPianoChordCards('diatonic'));
   html=html.replace('<!-- piano seventh comparison -->',()=>renderPianoChordCards('comparison'));
   html=html.replace('<!-- piano accompaniment rows -->',renderAccompanimentRows);
@@ -332,6 +341,7 @@ for(const instrument of ['guitar','violin','ukulele']) {
 buildHometownRhythmAudio(path.join(source,'assets/studio-scores/gohyangui-bom.json'),
   path.join(dist,'assets/hometown-spring-rhythm.wav'));
 buildNoteDurationAudio(path.join(dist,'assets/note-duration-comparison-80.wav'));
+buildQuarterPatternAudio(path.join(dist,'assets'));
 buildRestPracticeAudio(path.join(source,'assets/studio-scores/gohyangui-bom.json'),path.join(dist,'assets'));
 buildTripletAudio(path.join(dist,'assets'));
 buildCompoundMeterAudio(path.join(source,'assets','studio-scores','silent-night.json'), path.join(dist,'assets'));

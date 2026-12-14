@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { renderMonoPcmWave } from './pcm-wave.mjs';
 import { renderRhythmExercise } from './rhythm-audio.mjs';
 
@@ -10,6 +11,14 @@ export function buildNoteDurationAudio(outputPath) {
   const noteLengths = [4, 2, 1, 0.5, 0.25];
   const notes = noteLengths.map((length, measure) => [measure * beatsPerMeasure, length, 67]);
   renderRhythmExercise(notes, outputPath, noteLengths.length * beatsPerMeasure);
+}
+
+export function buildQuarterPatternAudio(outputDirectory) {
+  for (let index = 0; index < 16; index += 1) {
+    const pattern = index.toString(2).padStart(4, '0');
+    const notes = Array.from(pattern).flatMap((symbol, beat) => symbol === '1' ? [[beat, 1, 67]] : []);
+    renderRhythmExercise(notes, path.join(outputDirectory, `quarter-pattern-${pattern}-80.wav`), 4, 80);
+  }
 }
 
 export function buildHometownRhythmAudio(studioScorePath, outputPath) {
