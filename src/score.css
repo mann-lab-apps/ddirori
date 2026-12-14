@@ -249,6 +249,16 @@ figure{margin:0}
   margin: 18px 0;
   accent-color: var(--action);
 }
+.score-metronome-gap {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.score-metronome-gap[hidden] { display: none; }
+.score-metronome-gap input { accent-color: var(--action); }
 .score-metronome-pulse {
   display: flex;
   flex-wrap: wrap;

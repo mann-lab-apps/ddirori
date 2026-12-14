@@ -13,7 +13,11 @@ const presets = document.querySelector('[data-metronome-presets]');
 const presetButtons = presets.querySelectorAll('[data-metronome-preset]');
 const pianoPresets = document.querySelector('[data-metronome-piano-presets]');
 const pianoButtons = pianoPresets.querySelectorAll('[data-metronome-piano-tempo]');
-const settingsButtons = [...presetButtons, ...pianoButtons];
+const gapControls = document.querySelector('[data-metronome-gap-controls]');
+const gap = document.querySelector('#metronome-gap');
+const gapPresets = document.querySelector('[data-metronome-gap-presets]');
+const gapPreset = gapPresets.querySelector('[data-metronome-gap-preset]');
+const settingsControls = [...presetButtons, ...pianoButtons, gap, gapPreset];
 const compoundMeter = 'six-eight';
 
 const tones = new Set();
@@ -22,6 +26,7 @@ let context;
 let timer = null;
 let nextTime;
 let nextBeat = 0;
+let silentMeasure = false;
 const tapTempo = createTapTempo();
 
 function renderBeats() {
@@ -50,6 +55,15 @@ function resetBeatClock() {
   cancelPendingBeats();
   nextTime = context.currentTime + 0.04;
   nextBeat = 0;
+  silentMeasure = false;
+}
+
+function scheduleIndicator(at, beat) {
+  const indicator = setTimeout(() => {
+    indicators.delete(indicator);
+    showBeat(beat);
+  }, Math.max(0, (at - context.currentTime) * 1000));
+  indicators.add(indicator);
 }
 
 function playBeat(at, beat, beats, compound) {
@@ -72,11 +86,7 @@ function playBeat(at, beat, beats, compound) {
   tone.start(at);
   tone.stop(at + 0.05);
 
-  const indicator = setTimeout(() => {
-    indicators.delete(indicator);
-    showBeat(beat);
-  }, Math.max(0, (at - context.currentTime) * 1000));
-  indicators.add(indicator);
+  scheduleIndicator(at, beat);
 }
 
 function scheduleBeats() {
@@ -84,14 +94,17 @@ function scheduleBeats() {
   if (nextTime < now) {
     nextTime = now + 0.02;
     nextBeat = 0;
+    silentMeasure = false;
   }
   const compound = meter.value === compoundMeter;
   const secondsPerClick = 60 / Number(range.value) / (compound ? 3 : 1);
   const beats = compound ? 6 : Number(meter.value);
   while (nextTime < now + 0.12) {
-    playBeat(nextTime, nextBeat, beats, compound);
+    if (!silentMeasure) playBeat(nextTime, nextBeat, beats, compound);
+    else if (nextBeat === 0) scheduleIndicator(nextTime, -1);
     nextTime += secondsPerClick;
     nextBeat = (nextBeat + 1) % beats;
+    if (nextBeat === 0) silentMeasure = gap.checked && !silentMeasure;
   }
 }
 
@@ -112,13 +125,20 @@ function stop() {
   status.textContent = '재생을 멈췄어요.';
 }
 
-function applyPreset(beats, bpm) {
+function meterSignature() {
+  return meter.value === compoundMeter ? '6/8' : meter.value + '/4';
+}
+
+function applyPreset(beats, bpm, useGap = false) {
   if (timer !== null) stop();
   setTempo(bpm);
   meter.value = beats;
+  gap.checked = useGap;
   renderBeats();
-  const signature = beats === compoundMeter ? '6/8' : beats + '/4';
-  status.textContent = `${signature}박자 · ${bpm} BPM으로 맞췄어요. 시작을 눌러 첫 박을 들어보세요.`;
+  const signature = meterSignature();
+  status.textContent = useGap
+    ? `${signature}박자 · ${bpm} BPM. 시작을 누르면 소리와 무음이 한 마디씩 반복돼요.`
+    : `${signature}박자 · ${bpm} BPM으로 맞췄어요. 시작을 눌러 첫 박을 들어보세요.`;
   toggle.focus();
   return signature;
 }
@@ -129,7 +149,7 @@ toggle.addEventListener('click', async () => {
     return;
   }
   toggle.disabled = true;
-  for (const button of settingsButtons) button.disabled = true;
+  for (const control of settingsControls) control.disabled = true;
   try {
     const Audio = window.AudioContext ?? window.webkitAudioContext;
     context ??= new Audio();
@@ -139,16 +159,19 @@ toggle.addEventListener('click', async () => {
     scheduleBeats();
     timer = setInterval(scheduleBeats, 25);
     toggle.textContent = '정지';
-    status.textContent = '메트로놈 재생 중';
+    status.textContent = gap.checked ? '메트로놈 재생 중 · 소리 한 마디, 무음 한 마디' : '메트로놈 재생 중';
   } catch {
     stop();
     status.textContent = '소리를 재생할 수 없어요. 브라우저의 소리 설정을 확인해 주세요.';
     return;
   } finally {
     toggle.disabled = false;
-    for (const button of settingsButtons) button.disabled = false;
+    for (const control of settingsControls) control.disabled = false;
   }
   trackEvent('score_metronome_start', { location: 'web_metronome' });
+  if (gap.checked) {
+    trackEvent('score_metronome_gap_start', { location: 'web_metronome', meter: meterSignature(), key: range.value });
+  }
   if (meter.value === compoundMeter) {
     trackEvent('score_metronome_six_eight_start', { location: 'web_metronome', meter: '6/8' });
   }
@@ -184,8 +207,19 @@ for (const button of pianoButtons) {
     });
   });
 }
+gap.addEventListener('change', () => {
+  if (timer !== null) stop();
+  status.textContent = gap.checked
+    ? '시작을 누르면 소리와 무음이 한 마디씩 반복돼요.'
+    : '시작을 누르면 모든 마디의 클릭이 들려요.';
+});
+gapPreset.addEventListener('click', () => {
+  applyPreset('4', 60, true);
+});
 presets.hidden = false;
 pianoPresets.hidden = false;
+gapControls.hidden = false;
+gapPresets.hidden = false;
 window.addEventListener('pagehide', () => {
   if (timer !== null) stop();
 });

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>무료 온라인 메트로놈 · 피아노 60·80 BPM과 박자 연습 | 띠로리 스코어</title>
-  <meta name="description" content="무료 피아노 메트로놈을 4/4박자 60·80 BPM으로 맞추고 다장조 음계를 연습하세요. 3/4와 6/8박자도 설정할 수 있어요.">
+  <meta name="description" content="무료 온라인 메트로놈으로 박자를 맞춰 보세요. 3/4·4/4·6/8박자와 BPM을 정하고, 한 마디씩 무음으로 두어 같은 빠르기로 세는 연습을 할 수 있어요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ddirori.com/score/tools/metronome/">
   <meta property="og:title" content="무료 온라인 메트로놈 · 피아노 60·80 BPM과 박자 연습 | 띠로리 스코어">
-  <meta property="og:description" content="무료 피아노 메트로놈을 4/4박자 60·80 BPM으로 맞추고 다장조 음계를 연습하세요. 3/4와 6/8박자도 설정할 수 있어요.">
+  <meta property="og:description" content="무료 온라인 메트로놈으로 박자를 맞춰 보세요. 3/4·4/4·6/8박자와 BPM을 정하고, 한 마디씩 무음으로 두어 같은 빠르기로 세는 연습을 할 수 있어요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ddirori.com/score/tools/metronome/">
   <meta property="og:locale" content="ko_KR">
@@ -31,9 +31,14 @@
     <header class="score-guide-intro">
       <h1>무료 온라인 메트로놈</h1>
       <p class="lead">빠르기와 한 마디의 박 수를 정하고 시작을 누르세요. 첫 박은 높은 소리로 들려요.</p>
-      <a class="text-link" href="#metronome-piano-practice" data-track-event="score_metronome_piano_open"
-         data-track-location="metronome_intro" data-track-content-type="tool"
-         data-track-content-slug="metronome">피아노 음계 연습 <span aria-hidden="true">↓</span></a>
+      <div class="score-guide-contents">
+        <a class="text-link" href="#metronome-gap-practice" data-track-event="score_metronome_gap_open"
+           data-track-location="metronome_intro" data-track-content-type="tool"
+           data-track-content-slug="metronome">한 마디씩 박자 맞추기 <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#metronome-piano-practice" data-track-event="score_metronome_piano_open"
+           data-track-location="metronome_intro" data-track-content-type="tool"
+           data-track-content-slug="metronome">피아노 음계 연습 <span aria-hidden="true">↓</span></a>
+      </div>
     </header>
 
     <section class="score-metronome-panel" data-metronome aria-label="메트로놈 조작">
@@ -55,6 +60,9 @@
         </div>
       </div>
       <input id="metronome-range" type="range" min="40" max="220" step="1" value="80" aria-label="빠르기 슬라이더 (BPM)">
+      <label class="score-metronome-gap" data-metronome-gap-controls hidden>
+        <input type="checkbox" id="metronome-gap"> 소리 한 마디, 무음 한 마디
+      </label>
       <div class="score-metronome-pulse" data-metronome-pulse aria-hidden="true"></div>
       <div class="actions">
         <button class="button primary" type="button" data-metronome-toggle aria-describedby="metronome-status">시작</button>
@@ -70,6 +78,16 @@
       </div>
       <p class="caption" id="metronome-status" role="status">탭 버튼을 원하는 박자로 두 번 이상 눌러 빠르기를 맞출 수 있어요.</p>
       <noscript><p class="caption">메트로놈을 재생하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    </section>
+
+    <section class="score-guide-step score-guide-sharing" aria-labelledby="metronome-gap-practice">
+      <h2 id="metronome-gap-practice" tabindex="-1">소리 없이 박자 맞추기</h2>
+      <p>4/4박자 60 BPM에서 먼저 클릭 네 번을 들어요. 다음 마디에 소리와 박 표시가 멈추면 같은 간격으로 하나, 둘, 셋, 넷을 세세요. 클릭이 돌아오는 첫 박에 내가 센 ‘하나’가 맞는지 확인해요.</p>
+      <div class="score-metronome-presets" data-metronome-gap-presets hidden>
+        <div class="actions">
+          <button class="button outline small" type="button" data-metronome-gap-preset>60 BPM 무음 연습 설정</button>
+        </div>
+      </div>
     </section>
 
     <section class="score-guide-step score-guide-sharing" aria-labelledby="metronome-piano-practice">

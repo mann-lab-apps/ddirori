@@ -135,7 +135,7 @@ const sitemapLastModified = {
   'score-recorder-fingering': '2026-12-13',
   'score-bpm': '2026-12-13',
   'score-tempo-markings': '2026-12-13',
-  'score-metronome': '2026-12-13',
+  'score-metronome': '2026-12-14',
   'score-catalog': '2026-12-14',
   'score-chopsticks': '2026-12-14',
   'score-canon-in-d': '2026-12-08',
