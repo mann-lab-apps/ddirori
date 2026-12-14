@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>기타 코드표 · G·Em·C·D와 쉬운 F코드 잡는 법 | 띠로리 스코어</title>
-  <meta name="description" content="기타 G·Em·C·D와 네 줄로 잡는 쉬운 F코드(xx3211)의 손가락 위치를 확인하세요. F코드의 줄별 기준음을 듣고 60 BPM으로 C에서 F로 바꾸는 연습을 해 보세요.">
+  <meta name="description" content="기타 G·Em·C·D와 쉬운 F코드(xx3211)의 손가락 위치를 확인하세요. 카포 0~5프렛에서 들리는 코드를 보고, 2프렛 기준음을 비교해 보세요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ddirori.com/score/guides/guitar-chords/">
   <meta property="og:title" content="기타 코드표 · G·Em·C·D와 쉬운 F코드 잡는 법 | 띠로리 스코어">
-  <meta property="og:description" content="기타 G·Em·C·D와 네 줄로 잡는 쉬운 F코드(xx3211)의 손가락 위치를 확인하세요. F코드의 줄별 기준음을 듣고 60 BPM으로 C에서 F로 바꾸는 연습을 해 보세요.">
+  <meta property="og:description" content="기타 G·Em·C·D와 쉬운 F코드(xx3211)의 손가락 위치를 확인하세요. 카포 0~5프렛에서 들리는 코드를 보고, 2프렛 기준음을 비교해 보세요.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ddirori.com/score/guides/guitar-chords/">
   <meta property="og:locale" content="ko_KR">
@@ -23,6 +23,7 @@
   <script type="module" src="./main.js"></script>
   <link rel="stylesheet" href="./score-guitar-chords.css">
   <script type="module" src="./score-guide-audio.js"></script>
+  <script type="module" src="./score-guitar-capo.js"></script>
 </head>
 
 <body id="top" data-page="score-guitar-chords">
@@ -39,7 +40,7 @@
         <a class="text-link" href="#guitar-chord-charts">코드표 보기 <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="#guitar-capo" data-track-event="score_guitar_capo_open"
            data-track-location="guitar_chord_intro" data-track-content-type="guide"
-           data-track-content-slug="guitar-chords">카포 2프렛 비교 듣기 <span aria-hidden="true">↓</span></a>
+           data-track-content-slug="guitar-chords">카포 프렛별 코드 보기 <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="#guitar-chord-practice">코드 바꾸기 연습 <span aria-hidden="true">↓</span></a>
       </div>
     </header>
@@ -76,30 +77,39 @@
     <section class="score-guide-step score-guide-sharing" aria-labelledby="guitar-capo"
              data-sample-event="score_guitar_capo_play" data-sample-location="guitar_capo"
              data-sample-slug="guitar-chords">
-      <h2 id="guitar-capo">기타 카포 2프렛 · G 모양으로 A 소리 내기</h2>
+      <h2 id="guitar-capo" tabindex="-1">기타 카포 0~5프렛에서 들리는 코드</h2>
+      <p>같은 손 모양을 잡아도 카포를 한 프렛 올릴 때마다 들리는 코드가 반음씩 높아져요.</p>
+      <div class="score-capo-picker" data-capo-picker hidden>
+        <label for="guitar-capo-fret">카포 위치</label>
+        <select id="guitar-capo-fret">
+          <option value="0">0프렛 (카포 없음)</option>
+          <option value="1">1프렛</option>
+          <option value="2" selected>2프렛</option>
+          <option value="3">3프렛</option>
+          <option value="4">4프렛</option>
+          <option value="5">5프렛</option>
+        </select>
+      </div>
+      <table class="score-capo-table" aria-labelledby="guitar-capo">
+        <thead><tr><th scope="col">손 모양</th><th scope="col" data-capo-heading>카포 2프렛에서 들리는 코드</th></tr></thead>
+        <!-- guitar capo rows -->
+      </table>
+      <p data-capo-status class="score-capo-status" role="status"></p>
+      <h3>카포 2프렛 비교 듣기</h3>
       <p>두 번째 프렛 쇠막대 바로 뒤(줄감개 쪽)에 카포를 끼워 여섯 줄을 고르게 눌러요. 카포를 새 출발점으로 삼아 같은 모양을 잡으면 각 줄의 음이 반음 두 칸씩 올라가요.</p>
       <p>G 모양에서 손가락으로 누르는 줄은 카포를 기준으로 두 칸과 세 칸 떨어져요. 가장 굵은 줄부터 튕기면 카포 없이 솔(G2), 카포를 끼우면 라(A2)로 시작해요.</p>
       <div class="score-guitar-chord-grid score-capo-samples">
         <article class="score-guitar-chord-card">
-          <h3 id="guitar-capo-none">카포 없이 · G</h3>
+          <h4 id="guitar-capo-none">카포 없이 · G</h4>
           <audio controls preload="none" aria-labelledby="guitar-capo-none"
                  data-guide-sample="without_capo" src="./assets/guitar-chord-g.wav"></audio>
         </article>
         <article class="score-guitar-chord-card">
-          <h3 id="guitar-capo-two">카포 2프렛 · A</h3>
+          <h4 id="guitar-capo-two">카포 2프렛 · A</h4>
           <audio controls preload="none" aria-labelledby="guitar-capo-two"
                  data-guide-sample="capo_2" src="./assets/guitar-chord-g-capo-2.wav"></audio>
         </article>
       </div>
-      <table class="score-capo-table" aria-labelledby="guitar-capo">
-        <thead><tr><th scope="col">손 모양</th><th scope="col">카포 2프렛에서 들리는 코드</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">G</th><td>A</td></tr>
-          <tr><th scope="row">Em</th><td>F♯m</td></tr>
-          <tr><th scope="row">C</th><td>D</td></tr>
-          <tr><th scope="row">D</th><td>E</td></tr>
-        </tbody>
-      </table>
       <p><a class="text-link" href="#guitar-chord-practice" data-track-event="score_guitar_capo_practice"
             data-track-location="guitar_capo" data-track-content-type="guide"
             data-track-content-slug="guitar-chords">네 코드 모양 바꾸기 연습 <span aria-hidden="true">↓</span></a></p>

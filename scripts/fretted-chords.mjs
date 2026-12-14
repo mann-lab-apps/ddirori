@@ -61,6 +61,26 @@ export function renderGuitarFChord() {
   return renderFrettedChordCharts('guitar', [guitarF]);
 }
 
+export function renderGuitarCapoRows() {
+  const pitchNames = ['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+  const shapes = [
+    { name: 'G', root: 7, suffix: '' },
+    { name: 'Em', root: 4, suffix: 'm' },
+    { name: 'C', root: 0, suffix: '' },
+    { name: 'D', root: 2, suffix: '' },
+    { name: 'F', root: 5, suffix: '' },
+  ];
+  return Array.from({ length: 6 }, (_, fret) => {
+    const rows = shapes.map(({ name, root, suffix }) => {
+      const sounding = pitchNames[(root + fret) % pitchNames.length] + suffix;
+      return `<tr><th scope="row">${name}</th><td>${sounding}</td></tr>`;
+    });
+    return `<tbody data-capo-fret="${fret}"${fret === 2 ? '' : ' hidden'}>
+          ${rows.join('\n          ')}
+        </tbody>`;
+  }).join('\n        ');
+}
+
 function writeFrettedChordAudio(strings, placements, destination, capoFret = 0) {
   const rate = 22050;
   const framesPerString = rate * .4;

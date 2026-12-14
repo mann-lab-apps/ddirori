@@ -487,8 +487,23 @@ assert(easyF.includes('href="#chord-c"'));
 assert(easyF.includes(`href="${base}/${metronomePath}?bpm=60"`));
 assert(easyF.includes('data-track-event="score_guitar_f_practice"'));
 const capo = guitarChords.match(/aria-labelledby="guitar-capo"\s+data-sample-event="score_guitar_capo_play"([\s\S]*?)<\/section>/)?.[1] ?? '';
-assert.deepEqual([...capo.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)]
-  .map(([,shape,sounding])=>[shape,sounding]),[['G','A'],['Em','F♯m'],['C','D'],['D','E']]);
+assert(guitarChords.includes(`src="${base}/score-guitar-capo.js"`));
+assert(capo.includes('data-capo-picker hidden'));
+assert.deepEqual([...capo.matchAll(/<option value="(\d)"( selected)?>/g)].map(([,fret,selected])=>[fret,Boolean(selected)]),
+  ['0','1','2','3','4','5'].map(fret=>[fret,fret==='2']));
+const capoRows = [...capo.matchAll(/<tbody data-capo-fret="(\d)"( hidden)?>([\s\S]*?)<\/tbody>/g)]
+  .map(([,fret,hidden,body])=>({
+    fret, hidden:Boolean(hidden),
+    rows:[...body.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)],
+  }));
+assert.deepEqual(capoRows.map(({fret,hidden})=>[fret,hidden]),
+  ['0','1','2','3','4','5'].map(fret=>[fret,fret!=='2']));
+assert.deepEqual(capoRows.map(({rows})=>rows.map(([,shape])=>shape)),
+  Array.from({length:6},()=>['G','Em','C','D','F']));
+assert.deepEqual(capoRows.map(({rows})=>rows.map(([, ,sounding])=>sounding)),[
+  ['G','Em','C','D','F'], ['A♭','Fm','D♭','E♭','F♯'], ['A','F♯m','D','E','G'],
+  ['B♭','Gm','E♭','F','A♭'], ['B','A♭m','E','F♯','A'], ['C','Am','F','G','B♭'],
+]);
 assert(capo.includes(`data-guide-sample="without_capo" src="${base}/assets/guitar-chord-g.wav"`));
 assert(capo.includes(`data-guide-sample="capo_2" src="${base}/assets/guitar-chord-g-capo-2.wav"`));
 const capoWave=fs.readFileSync(path.join(dist,'assets','guitar-chord-g-capo-2.wav'));

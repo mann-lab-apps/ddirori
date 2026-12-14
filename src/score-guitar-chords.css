@@ -91,7 +91,27 @@
 }
 .score-guitar-short-barre .score-guitar-fret-finger { z-index: 1; }
 .score-capo-samples { max-width: 38rem; }
-.score-capo-samples h3 { margin: 0; }
+.score-capo-samples h4 { margin: 0; }
+.score-capo-picker { margin-block: 1rem; }
+.score-capo-picker label { margin-inline-end: .5rem; font-weight: 700; }
+.score-capo-picker select {
+  height: 44px;
+  max-width: 100%;
+  padding: .4rem .65rem;
+  border: 1px solid var(--control-border);
+  border-radius: .5rem;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font: inherit;
+}
+.score-capo-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .score-capo-table { width: 100%; max-width: 26rem; border-collapse: collapse; margin-block: 1rem; }
 .score-capo-table :is(th, td) {
   text-align: left;
