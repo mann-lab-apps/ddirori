@@ -169,3 +169,21 @@
   font: 700 1.35rem/24px Georgia, serif;
   text-align: center;
 }
+.score-signature-practice-board .score-note-staff { height: 92px; }
+.score-signature-practice-board .score-signature-mark {
+  position: absolute;
+  top: calc(var(--staff-lowest-note) - var(--staff-step) * 6px);
+  left: calc(49px + var(--signature-index) * 16px);
+  font-size: 1.45rem;
+  line-height: 1;
+  translate: -50% -50%;
+}
+.score-signature-practice-board[data-signature-example="two-flats"] .score-signature-mark {
+  translate: -50% -66%;
+}
+.score-signature-practice summary {
+  min-height: 44px;
+  padding-block: 9px;
+  cursor: pointer;
+  font-weight: 650;
+}

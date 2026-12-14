@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { buildLessonAudio } from './build-lesson-audio.mjs';
 import { renderBassQuizCards, renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes, renderTwinkleOpeningNotes } from './piano-keys.mjs';
-import { renderKeySignatureRows } from './key-signatures.mjs';
+import { renderKeySignaturePractice, renderKeySignatureRows } from './key-signatures.mjs';
 import { buildReferenceAudio, renderGuitarFretComparison, renderGuitarSequence, renderGuitarStringLinks, renderReferenceTones, renderUkuleleLowG } from './guitar-reference-tones.mjs';
 import path from 'node:path';
 import { buildHometownRhythmAudio, buildNoteDurationAudio } from './note-length-audio.mjs';
@@ -107,7 +107,7 @@ const sitemapLastModified = {
   'score-ipad-pdf': '2026-12-13',
   'score-piano-chords': '2026-12-13',
   'score-piano-notes': '2026-12-13',
-  'score-key-signatures': '2026-12-13',
+  'score-key-signatures': '2026-12-14',
   'score-major-minor-scales': '2026-12-13',
   'score-piano-scale-fingering': '2026-12-13',
   'score-bass-clef': '2026-12-14',
@@ -233,6 +233,7 @@ function rewrite(html,name){
   html=html.replace('<!-- piano seventh comparison -->',()=>renderPianoChordCards('comparison'));
   html=html.replace('<!-- piano accompaniment rows -->',renderAccompanimentRows);
   html=html.replace('<!-- key signature rows -->',renderKeySignatureRows);
+  html=html.replace('<!-- key signature practice -->',renderKeySignaturePractice);
   html=html.replace('<!-- accidental examples -->',renderAccidentalExamples);
   html=html.replace('<!-- violin fingering scale tables -->',renderViolinFingeringTables);
   html=html.replace('<!-- recorder fingering table -->',renderRecorderFingeringTable);

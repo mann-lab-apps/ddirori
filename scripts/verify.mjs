@@ -240,7 +240,15 @@ assert(signatures.includes('data-note-location="key_signature_guide"'));
 assert(signatures.includes(`src="${base}/score-key-signatures.js"`));
 assert.deepEqual([...signatures.matchAll(/data-key-signature="(-?\d+)"/g)].map(([,count])=>Number(count)),
   [0,1,2,3,4,5,6,7,-1,-2,-3,-4,-5,-6,-7]);
-assert.deepEqual([...signatures.matchAll(/data-midi="(\d+)"/g)].map(([,midi])=>Number(midi)),[65,66,71,70,75,74]);
+assert.deepEqual([...signatures.matchAll(/data-midi="(\d+)"/g)].map(([,midi])=>Number(midi)),[65,66,71,70,75,74,66,67,73,70,75,69]);
+assert(signatures.includes('href="#signature-note-practice" data-track-event="score_key_signature_practice_open"'));
+const signaturePractice=signatures.match(/aria-labelledby="signature-note-practice"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
+assert.deepEqual([...signaturePractice.matchAll(/<details data-signature-answer="([^"]+)">/g)].map(([,id])=>id),
+  ['two-sharps','two-flats']);
+assert.deepEqual([...signaturePractice.matchAll(/--staff-step:(\d+);--signature-index:\d">([♯♭])<\/span>/g)]
+  .map(([,step,glyph])=>[Number(step),glyph]),[[10,'♯'],[7,'♯'],[6,'♭'],[9,'♭']]);
+assert.deepEqual([...signaturePractice.matchAll(/class="score-staff-note" style="--staff-step:(\d+)"/g)]
+  .map(([,step])=>Number(step)),[3,4,7,6,9,5]);
 assert(signatures.includes('href="#accidental-practice" data-track-event="score_accidental_jump"'));
 assert(signatures.includes('data-sample-event="score_accidental_sample_play"'));
 assert.deepEqual([...signatures.matchAll(/data-example-midi="(\d+)"/g)].map(([,midi])=>Number(midi)),

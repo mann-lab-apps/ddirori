@@ -37,3 +37,50 @@ export function renderKeySignatureRows() {
     return `<tr data-key-signature="${id}"><th scope="row">${label}</th><td>${affected}</td><td>${major}</td><td>${minor}</td></tr>`;
   }).join('\n            ');
 }
+
+const practiceExamples = [
+  {
+    id: 'two-sharps',
+    title: '샵 두 개',
+    symbol: '♯',
+    keySteps: [10, 7],
+    label: '높은음자리표의 조표에 샵 두 개. 음표는 아래에서 첫째 칸, 둘째 줄, 셋째 칸 순서.',
+    rule: '조표의 파♯과 도♯은 다른 옥타브에도 적용돼요. 가운데의 솔은 그대로예요.',
+    notes: [['파♯', 'F♯4', 3, 66], ['솔', 'G4', 4, 67], ['도♯′', 'C♯5', 7, 73]],
+  },
+  {
+    id: 'two-flats',
+    title: '플랫 두 개',
+    symbol: '♭',
+    keySteps: [6, 9],
+    label: '높은음자리표의 조표에 플랫 두 개. 음표는 아래에서 셋째 줄, 넷째 칸, 둘째 칸 순서.',
+    rule: '조표의 시♭과 미♭을 적용해요. 마지막 라는 그대로예요.',
+    notes: [['시♭', 'B♭4', 6, 70], ['미♭′', 'E♭5', 9, 75], ['라', 'A4', 5, 69]],
+  },
+];
+
+export function renderKeySignaturePractice() {
+  return practiceExamples.map(({ id, title, symbol, keySteps, label, rule, notes }) => {
+    const marks = keySteps.map((step, index) =>
+      `<span class="score-signature-mark" style="--staff-step:${step};--signature-index:${index}">${symbol}</span>`);
+    const heads = notes.map(([, , step]) =>
+      `<span class="score-staff-note" style="--staff-step:${step}"><span class="score-staff-head"></span></span>`);
+    const tones = notes.map(([name, pitch, , midi]) =>
+      `<button class="button outline small" type="button" data-piano-note="${pitch}" data-name="${name}" data-midi="${midi}" disabled>${name} 듣기</button>`);
+    return `<article class="score-accidental-card">
+          <h3>${title}</h3>
+          <div class="score-note-board score-accidental-board score-signature-practice-board" data-signature-example="${id}">
+            <div class="score-note-staff" role="img" aria-label="${label}">
+              <img class="score-staff-clef" src="./assets/treble-clef.png" width="44" height="102" alt="">
+              ${[...marks, ...heads].join('\n              ')}
+            </div>
+          </div>
+          <details data-signature-answer="${id}">
+            <summary aria-label="${title} 계이름 확인">계이름 확인</summary>
+            <p><strong>${notes.map(([name]) => name).join(' · ')}</strong></p>
+            <p>${rule}</p>
+            <div class="score-signature-keys" role="group" aria-label="${title} 정답 듣기">${tones.join('\n              ')}</div>
+          </details>
+        </article>`;
+  }).join('\n        ');
+}

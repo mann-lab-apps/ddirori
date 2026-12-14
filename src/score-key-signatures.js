@@ -28,3 +28,16 @@ select.addEventListener('change', () => {
     trackEvent('score_key_signature_select', { location: 'key_signature_guide', key: select.value });
   }
 });
+
+for (const answer of document.querySelectorAll('[data-signature-answer]')) {
+  answer.addEventListener('toggle', () => {
+    if (answer.open) {
+      trackEvent('score_key_signature_answer_open', {
+        location: 'key_signature_practice',
+        content_type: 'guide',
+        content_slug: 'key-signatures',
+        key: answer.dataset.signatureAnswer,
+      });
+    }
+  });
+}
