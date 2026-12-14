@@ -1,0 +1,250 @@
+{
+  "search_console": [
+    {
+      "page_path": "/score/guides/key-signatures/",
+      "start_date": "2026-12-06",
+      "end_date": "2026-12-12"
+    },
+    {
+      "page_path": "/score/guides/key-signatures/",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-20"
+    }
+  ],
+  "ga4": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "name": "baseline",
+        "start_date": "2026-12-06",
+        "end_date": "2026-12-12"
+      },
+      {
+        "name": "first_full_week",
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-21"
+      }
+    ],
+    "dimensions": [
+      "pagePath",
+      "eventName",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/guides/key-signatures/",
+                  "/score/guides/key-signatures",
+                  "/score/guides/key-signatures/index",
+                  "/score/guides/key-signatures/index.html",
+                  "/score-key-signatures.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "page_view",
+                  "score_key_signature_select",
+                  "score_piano_note_play",
+                  "score_key_signature_answer_open",
+                  "score_key_signature_practice_open",
+                  "score_key_signature_practice_note_play"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 500
+  },
+  "ga4_answer_sessions": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "name": "first_full_week",
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-21"
+      }
+    ],
+    "dimensions": [],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/guides/key-signatures/",
+                  "/score/guides/key-signatures",
+                  "/score/guides/key-signatures/index",
+                  "/score/guides/key-signatures/index.html",
+                  "/score-key-signatures.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "score_key_signature_answer_open"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 1
+  }
+}
