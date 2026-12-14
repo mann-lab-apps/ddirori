@@ -883,6 +883,10 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
    assert.deepEqual([...leftHand.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),[
      '파 파 파','파 파 파','미 미 미','미 미 미','레 레 레','레 레 레','도 도 도','도 레 미',
    ]);
+   const leftHandPdf='chopsticks-left-hand.pdf';
+   assert(page.includes(`href="${base}/assets/${leftHandPdf}" download data-track-early-download`));
+   assert(page.includes('data-track-event="score_pdf_download_click" data-track-location="sheet_left_hand_download"'));
+   assert.equal(fs.readFileSync(path.join(dist,'assets',leftHandPdf)).subarray(0,5).toString(),'%PDF-');
    const audio=fs.readFileSync(path.join(dist,'assets','chopsticks-practice-60.wav'));
    assert.equal(audio.subarray(8,12).toString(),'WAVE');
    assert.equal(audio.readUInt32LE(40),audio.readUInt32LE(24)*27*2);

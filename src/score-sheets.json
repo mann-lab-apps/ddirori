@@ -96,7 +96,7 @@
     "title": "젓가락 행진곡",
     "credits": "작곡 유페미아 앨런",
     "meter": "3/4",
-    "description": "젓가락 행진곡 왼손 8마디를 한글 계이름과 60 BPM 기준음으로 연습해 보세요. 두 손 16마디 계이름과 무료 A4 피아노 악보 PDF도 제공해요.",
+    "description": "젓가락 행진곡 왼손 악보 첫 8마디를 A4 PDF로 받으세요. 한글 계이름과 60 BPM 기준음으로 연습하고 두 손 16마디 악보도 볼 수 있어요.",
     "measures": 16,
     "width": 868,
     "height": 1228,
@@ -107,6 +107,8 @@
     "practiceTitle": "젓가락 행진곡 첫 16마디 계이름",
     "practiceAudio": {
       "name": "왼손 8마디 천천히 듣기",
+      "shortcut": "왼손 8마디 악보와 음원",
+      "leftHandPdf": "chopsticks-left-hand.pdf",
       "bpm": 60,
       "countIn": 3,
       "measureCount": 8,

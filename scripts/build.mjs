@@ -137,7 +137,7 @@ const sitemapLastModified = {
   'score-tempo-markings': '2026-12-13',
   'score-metronome': '2026-12-13',
   'score-catalog': '2026-12-14',
-  'score-chopsticks': '2026-12-13',
+  'score-chopsticks': '2026-12-14',
   'score-canon-in-d': '2026-12-08',
   'score-ode-to-joy': '2026-12-11',
   'score-o-holy-night': '2026-12-12',
@@ -167,6 +167,12 @@ function renderSheet(name){
   const practiceNotes=sheet.showPracticeNotes ? renderPracticeNotes(sheet) : '';
   const audioHelp=sheet.practiceAudio?.help ??
     `시작 전에 준비 소리가 ${sheet.practiceAudio?.countIn}박 들려요. 한 박에 4분음표 하나씩 세며 계이름을 따라가 보세요.`;
+  const leftHandPdf=sheet.practiceAudio?.leftHandPdf;
+  const leftHandPdfLink=leftHandPdf ? `
+        <p><a class="text-link" href="./assets/${escapeHtml(leftHandPdf)}" download data-track-early-download
+            data-track-event="score_pdf_download_click" data-track-location="sheet_left_hand_download"
+            data-track-content-type="score" data-track-content-slug="${escapeHtml(sheet.slug)}"
+            data-track-file="${escapeHtml(leftHandPdf)}">왼손 ${sheet.practiceAudio.measureCount}마디 A4 PDF 받기 <span aria-hidden="true">↓</span></a></p>` : '';
   const leftHandNotes=sheet.practiceAudio?.leftHand ? `
         <h3 id="left-hand-notes">왼손 계이름 · 첫 ${sheet.practiceAudio.measureCount}마디</h3>
         <ol class="score-practice-audio-measures" aria-labelledby="left-hand-notes">
@@ -180,18 +186,18 @@ function renderSheet(name){
     .replace('<!-- practice audio script -->',sheet.practiceAudio ? '<script type="module" src="./score-guide-audio.js"></script>' : '')
     .replace('<!-- practice audio shortcut -->',sheet.practiceAudio ? `
       <a class="text-link score-practice-jump" href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"
-         data-track-location="sheet_intro" data-track-content-type="score" data-track-content-slug="${escapeHtml(sheet.slug)}">${escapeHtml(sheet.practiceAudio.name)} <span aria-hidden="true">↓</span></a>` : '')
+         data-track-location="sheet_intro" data-track-content-type="score" data-track-content-slug="${escapeHtml(sheet.slug)}">${escapeHtml(sheet.practiceAudio.shortcut ?? sheet.practiceAudio.name)} <span aria-hidden="true">↓</span></a>` : '')
     .replace('<!-- carol preview shortcut -->', sheet.slug === 'jingle-bells' ? `
       <a class="text-link score-practice-jump" href="./score-christmas-carols.html#carol-previews"
          data-track-event="score_carol_hub_open" data-track-location="sheet_intro"
          data-track-content-type="score" data-track-content-slug="christmas-carols">다른 캐럴도 미리 듣기 <span aria-hidden="true">→</span></a>` : '')
     .replace('<!-- practice audio -->',sheet.practiceAudio ? `
-      <div class="score-sheet-audio" id="score-practice-audio" data-sample-event="score_sheet_practice_audio_play"
+      <div class="score-sheet-audio" id="score-practice-audio"${leftHandPdf ? ' tabindex="-1"' : ''} data-sample-event="score_sheet_practice_audio_play"
            data-sample-location="sheet_practice" data-sample-content-type="score" data-sample-slug="${escapeHtml(sheet.slug)}">
         <p class="caption" id="practice-audio-label">${escapeHtml(sheet.practiceAudio.name)} · ${sheet.practiceAudio.bpm} BPM 합성음</p>
         <p>${escapeHtml(audioHelp)}</p>
         <audio controls preload="none" aria-labelledby="practice-audio-label"
-               data-guide-sample="${escapeHtml(sheet.practiceAudio.key ?? 'refrain')}" src="./assets/${escapeHtml(sheetPracticeAudioFile(sheet))}"></audio>${leftHandNotes}
+               data-guide-sample="${escapeHtml(sheet.practiceAudio.key ?? 'refrain')}" src="./assets/${escapeHtml(sheetPracticeAudioFile(sheet))}"></audio>${leftHandPdfLink}${leftHandNotes}
       </div>` : '')
     .replace('<!-- practice notes -->',practiceNotes)
     .replace(/\{\{(\w+)\}\}/g,(_,key)=>{
