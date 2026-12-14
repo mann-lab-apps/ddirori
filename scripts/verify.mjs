@@ -860,6 +860,12 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
    assert(notes.includes('<li>솔 솔 미 파 솔</li>') && notes.trimEnd().endsWith('<li>도 쉼</li>'));
    assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
    assert(page.includes('id="score-practice"'));
+   assert(page.includes('href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"'));
+   assert(page.includes(`data-guide-sample="opening" src="${base}/assets/gohyangui-bom-practice-60.wav"`));
+   assert(page.includes('준비 클릭 네 박 뒤'));
+   const audio=fs.readFileSync(path.join(dist,'assets','gohyangui-bom-practice-60.wav'));
+   assert.equal(audio.subarray(8,12).toString(),'WAVE');
+   assert.equal(audio.readUInt32LE(40),audio.readUInt32LE(24)*36*2);
  }
  if (slug === 'chopsticks') {
    const {score,pages}=JSON.parse(fs.readFileSync(path.join(dist,'assets/studio-scores/chopsticks.json'),'utf8'));

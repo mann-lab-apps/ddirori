@@ -155,7 +155,7 @@ const sitemapLastModified = {
   'score-silent-night': '2026-12-11',
   'score-angels-we-have-heard-on-high': '2026-12-11',
   'score-joy-to-the-world': '2026-12-11',
-  'score-hometown-spring': '2026-12-08',
+  'score-hometown-spring': '2026-12-14',
   'score-arirang': '2026-12-13',
 };
 const routePath=name=>nestedRoutes[name]??name;
