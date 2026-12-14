@@ -1,0 +1,250 @@
+{
+  "search_console": [
+    {
+      "page_path": "/score/sheet-music/gohyangui-bom/",
+      "start_date": "2026-12-06",
+      "end_date": "2026-12-12"
+    },
+    {
+      "page_path": "/score/sheet-music/gohyangui-bom/",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-20"
+    }
+  ],
+  "ga4": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "name": "baseline",
+        "start_date": "2026-12-06",
+        "end_date": "2026-12-12"
+      },
+      {
+        "name": "first_full_week",
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-21"
+      }
+    ],
+    "dimensions": [
+      "pagePath",
+      "eventName",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/sheet-music/gohyangui-bom/",
+                  "/score/sheet-music/gohyangui-bom",
+                  "/score/sheet-music/gohyangui-bom/index",
+                  "/score/sheet-music/gohyangui-bom/index.html",
+                  "/score-hometown-spring.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "page_view",
+                  "score_sheet_practice_audio_open",
+                  "score_sheet_practice_audio_play",
+                  "score_sheet_note_names_click",
+                  "score_pdf_download_click",
+                  "score_store_click"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 500
+  },
+  "ga4_audio_play_sessions": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "name": "first_full_week",
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-21"
+      }
+    ],
+    "dimensions": [],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "pagePath",
+              "in_list_filter": {
+                "values": [
+                  "/score/sheet-music/gohyangui-bom/",
+                  "/score/sheet-music/gohyangui-bom",
+                  "/score/sheet-music/gohyangui-bom/index",
+                  "/score/sheet-music/gohyangui-bom/index.html",
+                  "/score-hometown-spring.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "eventName",
+              "in_list_filter": {
+                "values": [
+                  "score_sheet_practice_audio_play"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limit": 1
+  }
+}
