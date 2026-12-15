@@ -60,7 +60,7 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-expression-marks','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
 const nestedRoutes={
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
@@ -79,6 +79,7 @@ const nestedRoutes={
   'score-time-signatures':'score/guides/time-signatures',
   'score-rests':'score/guides/rests',
   'score-dynamics':'score/guides/dynamics',
+  'score-expression-marks':'score/guides/expression-marks',
   'score-articulation':'score/guides/articulation',
   'score-trill':'score/guides/trill',
   'score-ties-and-slurs':'score/guides/ties-and-slurs',
@@ -119,6 +120,7 @@ const sitemapLastModified = {
   'score-time-signatures': '2026-12-13',
   'score-rests': '2026-12-11',
   'score-dynamics': '2026-12-08',
+  'score-expression-marks': '2026-12-15',
   'score-articulation': '2026-12-12',
   'score-trill': '2026-12-12',
   'score-ties-and-slurs': '2026-12-11',

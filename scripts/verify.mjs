@@ -24,6 +24,7 @@ const compoundMeterPath = 'score/guides/compound-meter/';
 const timeSignaturesPath = 'score/guides/time-signatures/';
 const restsPath = 'score/guides/rests/';
 const dynamicsPath = 'score/guides/dynamics/';
+const expressionPath = 'score/guides/expression-marks/';
 const articulationPath = 'score/guides/articulation/';
 const trillPath = 'score/guides/trill/';
 const tiesAndSlursPath = 'score/guides/ties-and-slurs/';
@@ -45,7 +46,7 @@ const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),scaleComparisonPath.slice(0,-1),pianoFingeringPath.slice(0,-1),noteLengthPath.slice(0,-1),dottedNotesPath.slice(0,-1),pickupPath.slice(0,-1),tripletsPath.slice(0,-1),compoundMeterPath.slice(0,-1),timeSignaturesPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),articulationPath.slice(0,-1),trillPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),guitarChordsPath.slice(0,-1),guitarTabPath.slice(0,-1),violinPath.slice(0,-1),ukulelePath.slice(0,-1),ukuleleChordsPath.slice(0,-1),violinFingeringPath.slice(0,-1),recorderFingeringPath.slice(0,-1),bpmPath.slice(0,-1),tempoPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','score','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),scaleComparisonPath.slice(0,-1),pianoFingeringPath.slice(0,-1),noteLengthPath.slice(0,-1),dottedNotesPath.slice(0,-1),pickupPath.slice(0,-1),tripletsPath.slice(0,-1),compoundMeterPath.slice(0,-1),timeSignaturesPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),expressionPath.slice(0,-1),articulationPath.slice(0,-1),trillPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),guitarChordsPath.slice(0,-1),guitarTabPath.slice(0,-1),violinPath.slice(0,-1),ukulelePath.slice(0,-1),ukuleleChordsPath.slice(0,-1),violinFingeringPath.slice(0,-1),recorderFingeringPath.slice(0,-1),bpmPath.slice(0,-1),tempoPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -66,6 +67,14 @@ for(const name of checkedPages){
 const score=fs.readFileSync(path.join(dist,'score/index.html'),'utf8');
 const catalog=fs.readFileSync(path.join(dist,catalogPath,'index.html'),'utf8');
 assert(score.includes(`href="${base}/${catalogPath}"`), 'Score links to the free sheet catalog');
+const expression = fs.readFileSync(path.join(dist,expressionPath,'index.html'),'utf8');
+assert(score.includes(`href="${base}/${expressionPath}" data-track-event="score_expression_marks_open"`));
+assert.equal([...expression.matchAll(/<th scope="row">/g)].length, 10);
+assert.deepEqual(
+  [...expression.matchAll(/href="([^"]+)" data-track-event="score_expression_detail_click"/g)].map(([,url])=>url),
+  [`${base}/${dynamicsPath}#dynamics-listen`,`${base}/${tempoPath}#tempo-compare`,`${base}/${articulationPath}#articulation-listen`],
+);
+assert(expression.includes(`href="${base}/${catalogPath}twinkle-twinkle/#score-practice" data-track-event="score_expression_sheet_click"`));
 assert(catalog.includes('<title>쉬운 피아노 악보 · 무료 PDF와 계이름 | 띠로리</title>'));
 const twoHandPractice=catalog.match(/<section aria-labelledby="two-hand-practice">[\s\S]*?<\/section>/)?.[0]??'';
 const catalogPdfs=[...catalog.replace(twoHandPractice,'').matchAll(/href="([^"]+\.pdf)" download data-track-early-download/g)].map(([,href])=>href);
@@ -1058,6 +1067,8 @@ for (const [route, images] of Object.entries(sitemapPreviews)) {
     assert(page.includes(`<img src="${base}/assets/${image}"`), `${route}: sitemap image is shown on its page`);
   }
 }
+assert(sitemap.includes(`<loc>https://ddirori.com/${expressionPath}</loc><lastmod>2026-12-15</lastmod>`));
+assert(!sitemap.includes('/score-expression-marks.html'));
 assert(!sitemap.includes('/score-catalog.html'));
 assert(sitemap.includes('<loc>https://ddirori.com/studio/</loc>'));
 assert(!sitemap.includes('/score-ipad-pdf.html'));
