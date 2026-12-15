@@ -941,6 +941,12 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
    const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
    assert.deepEqual([...notes.matchAll(/<li>(.*?)<\/li>/g)].map(match=>match[1]),
      ['파♯′ 미′ 레′ 도♯′', '시 라 시 도♯′', '레′ 도♯′ 시 라', '솔 파♯ 솔 미']);
+   assert(page.includes('레·라·시·파♯, 솔·레·솔·라'));
+   assert(page.includes('첫 네 마디 천천히 듣기 · 72 BPM 합성음'));
+   assert(page.includes('href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"'));
+   assert(page.includes(`data-guide-sample="opening" src="${base}/assets/canon-in-d-practice-72.wav"`));
+   const wave = fs.readFileSync(path.join(dist,'assets/canon-in-d-practice-72.wav'));
+   assert.equal(wave.readUInt32LE(40), Math.round(22050 * 20 * 60 / 72) * 2);
  }
  if (slug === 'angels-we-have-heard-on-high') {
    const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';
