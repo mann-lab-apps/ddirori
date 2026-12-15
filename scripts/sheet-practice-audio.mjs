@@ -43,7 +43,10 @@ export function leftHandPracticeRows(scorePath, sheet) {
 }
 
 export function buildSheetPracticeAudio(scorePath, outputDirectory, sheet) {
-  const { bpm, countIn, accentDownbeats, leftHand } = sheet.practiceAudio;
+  const { bpm, countIn, accentDownbeats, leftHand, beatUnit = 4 } = sheet.practiceAudio;
+  if (![4, 8].includes(beatUnit)) throw Error(`Unsupported practice beat unit in ${sheet.slug}`);
+  const beatsPerQuarter = beatUnit / 4;
+  const ticksPerBeat = ticksPerQuarter / beatsPerQuarter;
 
   let start = countIn;
   const notes = [];
@@ -51,16 +54,16 @@ export function buildSheetPracticeAudio(scorePath, outputDirectory, sheet) {
   for (const [index, measure] of practiceMeasures(scorePath, sheet).entries()) {
     const { number, timeSignature, timing, voices } = measure;
     const shortened = timing.type === 'pickup';
-    if ((!shortened && timing.type !== 'regular') || timeSignature.beatType !== 4 || voices.length !== 1) {
-      throw Error(`Expected a quarter-note measure in ${sheet.slug} bar ${number}`);
+    if ((!shortened && timing.type !== 'regular') || timeSignature.beatType !== beatUnit || voices.length !== 1) {
+      throw Error(`Expected a 1/${beatUnit} beat unit in ${sheet.slug} bar ${number}`);
     }
-    const length = shortened ? timing.durationTicks / ticksPerQuarter : timeSignature.beats;
+    const length = shortened ? timing.durationTicks / ticksPerBeat : timeSignature.beats;
     if (!shortened || index > 0) accentedBeats?.add(start);
     let beat = 0;
     for (const event of voices[0].events) {
       const { type, duration, position, pitch, ties } = event;
-      const beats = beatsByValue[duration.value] * (duration.dots === 1 ? 1.5 : 1);
-      if (!beats || duration.dots > 1 || position.tick !== beat * ticksPerQuarter ||
+      const beats = beatsByValue[duration.value] * beatsPerQuarter * (duration.dots === 1 ? 1.5 : 1);
+      if (!beats || duration.dots > 1 || position.tick !== beat * ticksPerBeat ||
           !['note', 'rest'].includes(type) || ties?.start || ties?.stop) {
         throw Error(`Unsupported rhythm in ${sheet.slug} bar ${number}`);
       }

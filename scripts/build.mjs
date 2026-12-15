@@ -150,7 +150,7 @@ const sitemapLastModified = {
   'score-jingle-bells': '2026-12-14',
   'score-nabiya': '2026-12-11',
   'score-twinkle-twinkle': '2026-12-11',
-  'score-fur-elise': '2026-12-11',
+  'score-fur-elise': '2026-12-15',
   'score-happy-birthday': '2026-12-13',
   'score-silent-night': '2026-12-11',
   'score-angels-we-have-heard-on-high': '2026-12-11',
@@ -194,7 +194,7 @@ function renderSheet(name){
     .replace('<!-- practice audio -->',sheet.practiceAudio ? `
       <div class="score-sheet-audio" id="score-practice-audio"${leftHandPdf ? ' tabindex="-1"' : ''} data-sample-event="score_sheet_practice_audio_play"
            data-sample-location="sheet_practice" data-sample-content-type="score" data-sample-slug="${escapeHtml(sheet.slug)}">
-        <p class="caption" id="practice-audio-label">${escapeHtml(sheet.practiceAudio.name)} · ${sheet.practiceAudio.bpm} BPM 합성음</p>
+        <p class="caption" id="practice-audio-label">${escapeHtml(sheet.practiceAudio.name)} · ${sheet.practiceAudio.beatUnit === 8 ? '8분음표 ' : ''}${sheet.practiceAudio.bpm} BPM 합성음</p>
         <p>${escapeHtml(audioHelp)}</p>
         <audio controls preload="none" aria-labelledby="practice-audio-label"
                data-guide-sample="${escapeHtml(sheet.practiceAudio.key ?? 'refrain')}" src="./assets/${escapeHtml(sheetPracticeAudioFile(sheet))}"></audio>${leftHandPdfLink}${leftHandNotes}

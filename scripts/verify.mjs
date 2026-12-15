@@ -808,6 +808,11 @@ for(const [, {slug,width,height,measures}] of sheetMusic){
      '도′ 쉼 미 미′ 레♯′','미′ 레♯′ 미′ 시 레′ 도′','라 쉼 도 미 라','시 쉼 미 도′ 시','라',
    ]);
    assert(page.includes('href="#score-practice" data-track-event="score_sheet_note_names_click"'));
+   assert(page.includes('첫 구절 천천히 듣기 · 8분음표 80 BPM 합성음'));
+   assert(page.includes('href="#score-practice-audio" data-track-event="score_sheet_practice_audio_open"'));
+   assert(page.includes(`data-guide-sample="opening" src="${base}/assets/fur-elise-practice-80.wav"`));
+   const wave = fs.readFileSync(path.join(dist,'assets/fur-elise-practice-80.wav'));
+   assert.equal(wave.readUInt32LE(40), Math.round(22050 * 20.25) * 2);
  }
  if (slug === 'ode-to-joy') {
    const notes=page.match(/<ol class="score-practice-measures">([\s\S]+?)<\/ol>/)?.[1]??'';

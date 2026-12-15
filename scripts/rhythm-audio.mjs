@@ -9,7 +9,8 @@ export function renderRhythmExercise(notes, destination, beatCount, bpm = 80, ac
     end: (offset + length) * secondsPerBeat,
     frequencies: [].concat(midi).map(note => 440 * 2 ** ((note - 69) / 12)),
   }));
-  const wave = renderMonoPcmWave(sampleRate, beatCount * secondsPerBeat * sampleRate, index => {
+  const sampleCount = Math.round(beatCount * secondsPerBeat * sampleRate);
+  const wave = renderMonoPcmWave(sampleRate, sampleCount, index => {
     const time = index / sampleRate;
     const beatAge = time % secondsPerBeat;
     const accented = accentedBeats?.has(Math.floor(time / secondsPerBeat));
