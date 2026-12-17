@@ -68,7 +68,14 @@ async function exercise(title, options, test) {
     const context = page.context();
     try {
       // Keep new requests isolated while the page's fixture handlers finish.
-      await context.route('**/*', route => route.abort());
+      await context.route('**/*', async route => {
+        try {
+          await route.abort();
+        } catch (error) {
+          // An in-flight page route can settle the request as the context takes over.
+          if (!error.message.includes('Route is already handled!')) throw error;
+        }
+      });
       for (const gate of gates.values()) gate.resolve();
       await page.unrouteAll({ behavior: 'wait' });
     } finally {

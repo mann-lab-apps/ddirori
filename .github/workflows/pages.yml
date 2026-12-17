@@ -31,7 +31,9 @@ jobs:
           PLAY_BETA_FORM_URL: ${{ vars.PLAY_BETA_FORM_URL }}
           SCORE_INDEXNOW_KEY: ${{ github.event_name != 'pull_request' && secrets.SCORE_INDEXNOW_KEY || '' }}
       - name: Verify website
-        run: node scripts/verify.mjs
+        run: |
+          node scripts/verify.mjs
+          node --test scripts/notify-studio-indexnow.test.mjs
         env:
           SCORE_INDEXNOW_KEY: ${{ github.event_name != 'pull_request' && secrets.SCORE_INDEXNOW_KEY || '' }}
       - uses: actions/upload-pages-artifact@v5
@@ -57,21 +59,43 @@ jobs:
     needs: deploy
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    env:
+      STUDIO_INDEXNOW_RECEIPT: out/indexnow/receipt.json
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Find the revision of the published Studio release files
+        id: release
+        run: |
+          revision=$(git log -1 --first-parent --format=%H -- src/studio-releases.json src/download-manifest.json)
+          test -n "$revision"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - name: Restore IndexNow receipt
+        id: receipt
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ env.STUDIO_INDEXNOW_RECEIPT }}
+          key: studio-indexnow-receipt-v1-${{ steps.release.outputs.revision }}
+          restore-keys: studio-indexnow-receipt-v1-
       - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: Submit published Studio URLs
+        id: submit
         env:
-          PREVIOUS_SHA: ${{ github.event.before }}
           SCORE_INDEXNOW_KEY: ${{ secrets.SCORE_INDEXNOW_KEY }}
         run: |
-          if [[ "${GITHUB_EVENT_NAME}" == push && "${PREVIOUS_SHA}" != 0000000000000000000000000000000000000000 ]]; then
-            git fetch --no-tags --depth=1 origin "${PREVIOUS_SHA}"
-            if git diff --quiet FETCH_HEAD HEAD -- src/studio-releases.json src/download-manifest.json; then
-              echo "Studio release dates and notes have not changed."
-              exit 0
-            fi
+          if [[ -z "${SCORE_INDEXNOW_KEY//[[:space:]]/}" ]]; then
+            echo "IndexNow skipped because the site key is unavailable."
+            exit 0
           fi
           node scripts/notify-studio-indexnow.mjs
+          test -s "$STUDIO_INDEXNOW_RECEIPT"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Save IndexNow receipt after a successful request
+        if: steps.submit.outputs.ready == 'true' && steps.receipt.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ env.STUDIO_INDEXNOW_RECEIPT }}
+          key: studio-indexnow-receipt-v1-${{ steps.release.outputs.revision }}
