@@ -67,16 +67,15 @@ async function exercise(title, options, test) {
     }
     return route.abort();
   };
+  const inFlight = new Set();
   try {
     // A single interceptor also covers tabs opened by modifier-click downloads.
-    await context.route('**/*', async route => {
-      try {
-        await intercept(route);
-      } catch (error) {
-        // Closing the context can settle an outstanding request before its handler returns.
-        if (!closing || !(error.name === 'TargetClosedError' ||
-          error.message.includes('Route is already handled!'))) throw error;
-      }
+    await context.route('**/*', route => {
+      const handled = intercept(route).catch(error => {
+        if (!closing || !/Route is already handled!|Request context disposed|Target page, context or browser has been closed/.test(error.message)) throw error;
+      });
+      inFlight.add(handled);
+      return handled.finally(() => inFlight.delete(handled));
     });
     await test({ page, requests, failed: failed.promise, release: file => gates.get(file).resolve(),
       googleTags: () => googleTagRequests });
@@ -84,7 +83,11 @@ async function exercise(title, options, test) {
   } finally {
     closing = true;
     for (const gate of gates.values()) gate.resolve();
-    await context.close();
+    try {
+      await Promise.all(inFlight);
+    } finally {
+      await context.close();
+    }
   }
 }
 
