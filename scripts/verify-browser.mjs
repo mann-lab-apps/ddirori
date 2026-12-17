@@ -578,7 +578,8 @@ try{
  await noJs.waitForURL(new URL(twinklePath,base).href);
  await noJs.goto(new URL(notesPath,base).href);
  check('The piano and treble staff diagrams and score links are readable without JavaScript',
-   await noJs.locator('button[data-piano-note]:disabled').count()===8 &&
+   await noJs.locator('button[data-piano-note]:disabled:not([data-piano-staff-base])').count()===8 &&
+   await noJs.locator('button[data-piano-staff-base]:disabled').count()===5 &&
    await noJs.locator('[data-staff-note] .score-staff-head').count()===8 &&
    await noJs.getByRole('img',{name:/높은음자리표에서 가운데 도/}).isVisible() &&
    await noJs.getByRole('link',{name:'나비야 악보와 무료 PDF'}).isVisible());
@@ -831,10 +832,10 @@ try{
    await measured.locator(`[data-piano-note="${note}"]`).click();
    highlighted.push(await staffSelection.getAttribute('data-staff-note'));
  }
- check('Every key highlights only its corresponding staff position',highlighted.join(',')==='C4,D4,E4,F4,G4,A4,B4,C5');
+ check('Every white key highlights only its corresponding staff position',highlighted.join(',')==='C4,D4,E4,F4,G4,A4,B4,C5');
  check('The staff rises by half a staff space per note and aligns with the keys',await measured.evaluate(()=>{
    const marks=[...document.querySelectorAll('[data-staff-note] .score-staff-head')];
-   const keys=[...document.querySelectorAll('[data-piano-note]')];
+   const keys=[...document.querySelectorAll('[data-piano-note]:not([data-piano-staff-base])')];
    const centers=marks.map(mark=>mark.getBoundingClientRect());
    return centers.length===8 && centers.every((rect,index)=>{
      const key=keys[index].getBoundingClientRect();
