@@ -248,7 +248,7 @@ try{
    holyNightNotes.length===96 && holyNightNotes.slice(0,3).join(' ')==='미 미 솔' &&
    holyNightBars.length===26 && holyNightBars[7].includes('파♯') && holyNightBars[25]==='도′ 쉼');
  await page.goto(new URL(carolPath,base).href);
- await page.getByRole('link',{name:/징글벨/}).click();
+ await page.locator('.score-carol-list').getByRole('link',{name:/징글벨/}).click();
  await page.waitForURL(new URL(catalogPath+'jingle-bells/',base).href);
  check('Carols open the Jingle Bells PDF and Studio viewer',await page.getByRole('link',{name:'무료 PDF 받기'}).getAttribute('href')==='/assets/jingle-bells.pdf' &&
    await page.locator('.studio-sheet-frame').getAttribute('src')==='/studio-viewer/index.html?score=jingle-bells');

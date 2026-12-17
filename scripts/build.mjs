@@ -208,8 +208,8 @@ function renderStudioReleases(name) {
       <p><time datetime="${entry.date}">${entry.date}</time> · ${escapeHtml(entry.summary)}</p>
     </article>`).join('')}
     <p><a href="https://github.com/mann-lab-apps/in-c/releases">이전 배포 기록</a></p>`;
-  const fields = { title: escapeHtml(title), description: escapeHtml(description), content };
-  return studioReleaseTemplate.replace(/{{(title|description|content)}}/g, (_, field) => fields[field]);
+  const fields = { title: escapeHtml(title), description: escapeHtml(description), content, analyticsUrl: base + '/analytics.js' };
+  return studioReleaseTemplate.replace(/{{(title|description|content|analyticsUrl)}}/g, (_, field) => fields[field]);
 }
 const sheetModelPath=sheet=>path.join(source,'assets','studio-scores',sheet.slug+'.json');
 function renderSheet(name){
