@@ -60,8 +60,25 @@ if(rawBetaForm){
   if(url.username||url.password||!(isRespondentForm||isFormsShortLink))throw Error('Use a public Google Forms responder link for Play beta');
   betaForm=url.origin+url.pathname;
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-expression-marks','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','support','privacy','play-privacy'];
+const studioReleases = JSON.parse(fs.readFileSync(path.join(source, 'studio-releases.json'), 'utf8'));
+const studioManifest = JSON.parse(fs.readFileSync(path.join(source, 'download-manifest.json'), 'utf8'));
+const [latestStudioRelease] = studioReleases;
+if (latestStudioRelease?.version !== studioManifest.version || latestStudioRelease.date !== studioManifest.releaseDate) {
+  throw Error('The latest Studio release notes must match the download manifest');
+}
+const studioReleasePages = new Map();
+for (const release of studioReleases) {
+  const { version, date, title, summary, changes } = release;
+  if (!/^\d+\.\d+\.\d+(?:-alpha\.\d+)?$/.test(version) || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      studioReleasePages.has(`studio-release-${version}`) || !title || !summary || !changes.length) {
+    throw Error(`Invalid or duplicate Studio release notes for ${version}`);
+  }
+  studioReleasePages.set(`studio-release-${version}`, release);
+}
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-expression-marks','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','studio-releases',...studioReleasePages.keys(),'support','privacy','play-privacy'];
 const nestedRoutes={
+  'studio-releases': 'studio/releases',
+  ...Object.fromEntries([...studioReleasePages].map(([name, { version }]) => [name, `studio/releases/${version}`])),
   'play-privacy':'play/privacy',
   'play-beta':'play/beta',
   'score-ipad-pdf':'score/guides/ipad-pdf',
@@ -105,6 +122,9 @@ const nestedRoutes={
 };
 // Update a route's date when its main content changes, independently of deploys.
 const sitemapLastModified = {
+  'studio': latestStudioRelease.date,
+  'studio-releases': latestStudioRelease.date,
+  ...Object.fromEntries([...studioReleasePages].map(([name, { date }]) => [name, date])),
   'score-ipad-pdf': '2026-12-13',
   'score-piano-chords': '2026-12-13',
   'score-piano-notes': '2026-12-14',
@@ -163,6 +183,34 @@ const sitemapLastModified = {
 const routePath=name=>nestedRoutes[name]??name;
 const destination=name=>name==='index'?`${base}/`:`${base}/${routePath(name)}/`;
 const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const studioReleaseTemplate = fs.readFileSync(path.join(source, 'studio-release.template.html'), 'utf8');
+function renderStudioReleases(name) {
+  const release = studioReleasePages.get(name);
+  const title = release ? `${release.title} | 띠로리 Studio ${release.version}` : '띠로리 Studio 업데이트 내역';
+  const description = release?.summary ?? '띠로리 Studio 버전별 변경 내역과 최신 설치 파일을 확인하세요.';
+  const content = release ? `
+    <article>
+      <h1>${escapeHtml(release.title)}</h1>
+      <p>띠로리 Studio ${release.version} · <time datetime="${release.date}">${release.date}</time></p>
+      <p class="lead">${escapeHtml(release.summary)}</p>
+      <h2>이번 버전에서 달라진 점</h2>
+      <ul>${release.changes.map(change => `<li>${escapeHtml(change)}</li>`).join('')}</ul>
+      <div class="download-links">
+        <a href="${destination('studio')}#download">최신 버전 다운로드</a>
+        <a href="https://github.com/mann-lab-apps/in-c/releases/tag/v${release.version}">이 버전의 설치 파일과 체크섬</a>
+        <a href="${destination('studio-releases')}">모든 업데이트 내역</a>
+      </div>
+    </article>` : `
+    <h1>띠로리 Studio 업데이트 내역</h1>
+    <p><a href="${destination('studio')}#download">최신 버전 다운로드</a></p>
+    ${[...studioReleasePages].map(([route, entry]) => `<article>
+      <h2><a href="${destination(route)}">${entry.version} · ${escapeHtml(entry.title)}</a></h2>
+      <p><time datetime="${entry.date}">${entry.date}</time> · ${escapeHtml(entry.summary)}</p>
+    </article>`).join('')}
+    <p><a href="https://github.com/mann-lab-apps/in-c/releases">이전 배포 기록</a></p>`;
+  const fields = { title: escapeHtml(title), description: escapeHtml(description), content };
+  return studioReleaseTemplate.replace(/{{(title|description|content)}}/g, (_, field) => fields[field]);
+}
 const sheetModelPath=sheet=>path.join(source,'assets','studio-scores',sheet.slug+'.json');
 function renderSheet(name){
   const sheet={musicalKey:'다장조', playingPart:'오른손 선율', previewPart:'한 손', ...sheetMusic[name]};
@@ -312,6 +360,10 @@ function rewrite(html,name){
   html=html.replaceAll('https://in-c.mannlab.app/clef-and-staff/support.html',destination('support'))
     .replaceAll('https://in-c.mannlab.app/support.html',destination('support'))
     .replaceAll('https://in-c.mannlab.app/privacy.html',destination('privacy'));
+  if (name === 'studio') {
+    const latestNotes = destination(`studio-release-${latestStudioRelease.version}`);
+    html = html.replace(/(data-studio-release-notes href=")[^"]+/, (_, prefix) => prefix + latestNotes);
+  }
   const canonical=`https://ddirori.com${name==='index'?'/':'/'+routePath(name)+'/'}`;
   const previewImage = ['score-jingle-bells', 'score-twinkle-twinkle', 'score-chopsticks', 'score-canon-in-d', 'score-ode-to-joy', 'score-fur-elise', 'score-happy-birthday', 'score-angels-we-have-heard-on-high', 'score-joy-to-the-world'].includes(name)
     ? sheetMusic[name].slug + '.png'
@@ -336,7 +388,7 @@ function rewrite(html,name){
 }
 fs.rmSync(dist,{recursive:true,force:true});
 fs.cpSync(source,dist,{recursive:true});
-for(const file of ['score-sheets.json','score-sheet.template.html'])fs.rmSync(path.join(dist,file));
+for(const file of ['score-sheets.json','score-sheet.template.html','studio-release.template.html'])fs.rmSync(path.join(dist,file));
 buildLessonAudio(path.join(dist,'lessons'));
 for(const instrument of ['guitar','violin','ukulele']) {
   buildReferenceAudio(instrument, path.join(dist,'assets',instrument+'-tuning'));
@@ -373,19 +425,24 @@ if (base) {
   fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">'));
 }
 for(const name of routes){
-  const sourceHtml=sheetMusic[name]?renderSheet(name):fs.readFileSync(path.join(source,name+'.html'),'utf8');
+  const sourceHtml = name === 'studio-releases' || studioReleasePages.has(name)
+    ? renderStudioReleases(name)
+    : sheetMusic[name] ? renderSheet(name) : fs.readFileSync(path.join(source, name + '.html'), 'utf8');
   const html=rewrite(sourceHtml,name);
   const directory=name==='index'?dist:path.join(dist,routePath(name));
   fs.mkdirSync(directory,{recursive:true});
   fs.writeFileSync(path.join(directory,'index.html'),html);
   // Existing shared links and bookmarks remain usable too.
-  fs.writeFileSync(path.join(dist,name+'.html'),html);
+  if (!studioReleasePages.has(name) && name !== 'studio-releases') {
+    fs.writeFileSync(path.join(dist, name + '.html'), html);
+  }
 }
 if (!base && indexNowKey) {
   for (const directory of [
     path.dirname(routePath('score-catalog')),
     routePath('score-catalog'),
     path.dirname(routePath('score-piano-chords')),
+    routePath('studio'),
   ]) {
     fs.writeFileSync(path.join(dist, directory, indexNowKey + '.txt'), indexNowKey);
   }

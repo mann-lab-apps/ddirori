@@ -32,6 +32,8 @@ jobs:
           SCORE_INDEXNOW_KEY: ${{ github.event_name != 'pull_request' && secrets.SCORE_INDEXNOW_KEY || '' }}
       - name: Verify website
         run: node scripts/verify.mjs
+        env:
+          SCORE_INDEXNOW_KEY: ${{ github.event_name != 'pull_request' && secrets.SCORE_INDEXNOW_KEY || '' }}
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
@@ -50,3 +52,26 @@ jobs:
       - name: Deploy
         id: deploy
         uses: actions/deploy-pages@v5
+  notify-studio-indexnow:
+    name: Notify IndexNow of the Studio release
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Submit published Studio URLs
+        env:
+          PREVIOUS_SHA: ${{ github.event.before }}
+          SCORE_INDEXNOW_KEY: ${{ secrets.SCORE_INDEXNOW_KEY }}
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == push && "${PREVIOUS_SHA}" != 0000000000000000000000000000000000000000 ]]; then
+            git fetch --no-tags --depth=1 origin "${PREVIOUS_SHA}"
+            if git diff --quiet FETCH_HEAD HEAD -- src/studio-releases.json src/download-manifest.json; then
+              echo "Studio release dates and notes have not changed."
+              exit 0
+            fi
+          fi
+          node scripts/notify-studio-indexnow.mjs
