@@ -33,7 +33,7 @@ jobs:
       - name: Verify website
         run: |
           node scripts/verify.mjs
-          node --test scripts/notify-studio-indexnow.test.mjs scripts/verify-studio-release.test.mjs
+          node --test scripts/notify-studio-indexnow.test.mjs scripts/verify-studio-release.test.mjs scripts/prepare-studio-release.test.mjs
         env:
           SCORE_INDEXNOW_KEY: ${{ github.event_name != 'pull_request' && secrets.SCORE_INDEXNOW_KEY || '' }}
       - name: Verify public Studio release assets

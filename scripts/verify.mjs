@@ -1087,6 +1087,10 @@ for (const { version, date } of studioReleases) {
  assert(release.includes(`name="robots" content="${base ? 'noindex,nofollow' : 'index,follow'}"`));
  assert(release.includes(`href="${base}/studio/#download"`));
  assert(release.includes(`href="https://github.com/mann-lab-apps/in-c/releases/tag/v${version}"`));
+ assert.equal(release.match(/<meta property="og:title" content="([^"]+)"/)?.[1],
+   release.match(/<title>([^<]+)<\/title>/)?.[1], `${version}: social title matches the page`);
+ assert.equal(release.match(/<meta property="og:description" content="([^"]+)"/)?.[1],
+   release.match(/<meta name="description" content="([^"]+)"/)?.[1], `${version}: social description matches the page`);
  assert(release.includes(`<time datetime="${date}">${date}</time>`));
  assert(sitemap.includes(`<loc>https://ddirori.com${route}</loc><lastmod>${date}</lastmod>`));
 }
