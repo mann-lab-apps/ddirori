@@ -388,7 +388,7 @@ try{
  check('manifest failure offers the static installer list',await broken.locator('[data-download-link]').getAttribute('href')==='#studio-platform-downloads');
  check('manifest failure retains the checked installer URLs',await broken.locator('#studio-platform-downloads a').evaluateAll(links=>links.map(link=>link.href)).then(urls=>studioManifest.downloads.every(item=>urls.includes(item.url))));
  const unsafe=await browser.newPage();
- await unsafe.route('**/download-manifest.json',route=>route.fulfill({json:{version:'test',releasePublished:true,downloads:[{id:'macos',platform:'macOS',available:true,url:'javascript:alert(1)'}]}}));
+ await unsafe.route('**/download-manifest.json',route=>route.fulfill({json:{version:studioManifest.version,releasePublished:true,downloads:[{id:'macos',platform:'macOS',available:true,url:'javascript:alert(1)'}]}}));
  await unsafe.goto(new URL('studio.html',base).href);
  await unsafe.getByRole('button',{name:'macOS',exact:true}).click();
  check('unsafe installer URL blocked',await unsafe.locator('[data-download-link]').isDisabled());
