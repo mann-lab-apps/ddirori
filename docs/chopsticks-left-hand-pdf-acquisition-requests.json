@@ -258,5 +258,199 @@
       }
     },
     "limit": 1
+  },
+  "ga4_score_follow_through": {
+    "property_id": 563700721,
+    "date_ranges": [
+      {
+        "name": "baseline",
+        "start_date": "2026-12-06",
+        "end_date": "2026-12-12"
+      },
+      {
+        "name": "first_full_week",
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-21"
+      }
+    ],
+    "dimensions": [
+      "pagePath",
+      "eventName"
+    ],
+    "metrics": [
+      "sessions",
+      "eventCount"
+    ],
+    "dimension_filter": {
+      "and_group": {
+        "expressions": [
+          {
+            "filter": {
+              "field_name": "hostName",
+              "in_list_filter": {
+                "values": [
+                  "ddirori.com",
+                  "www.ddirori.com"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "countryId",
+              "in_list_filter": {
+                "values": [
+                  "KR"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionMedium",
+                "in_list_filter": {
+                  "values": [
+                    "qa",
+                    "internal_validation"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionSource",
+                "in_list_filter": {
+                  "values": [
+                    "codex_setup",
+                    "release_check"
+                  ],
+                  "case_sensitive": true
+                }
+              }
+            }
+          },
+          {
+            "not_expression": {
+              "filter": {
+                "field_name": "sessionCampaignName",
+                "string_filter": {
+                  "match_type": 2,
+                  "value": "studio_release_validation_",
+                  "case_sensitive": false
+                }
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "landingPage",
+              "in_list_filter": {
+                "values": [
+                  "/score/sheet-music/chopsticks/",
+                  "/score/sheet-music/chopsticks",
+                  "/score/sheet-music/chopsticks/index",
+                  "/score/sheet-music/chopsticks/index.html",
+                  "/score-chopsticks.html"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "filter": {
+              "field_name": "sessionSourceMedium",
+              "in_list_filter": {
+                "values": [
+                  "google / organic"
+                ],
+                "case_sensitive": true
+              }
+            }
+          },
+          {
+            "or_group": {
+              "expressions": [
+                {
+                  "and_group": {
+                    "expressions": [
+                      {
+                        "filter": {
+                          "field_name": "pagePath",
+                          "in_list_filter": {
+                            "values": [
+                              "/score/guides/ipad-pdf/",
+                              "/score/guides/ipad-pdf",
+                              "/score/guides/ipad-pdf/index",
+                              "/score/guides/ipad-pdf/index.html",
+                              "/score-ipad-pdf.html"
+                            ],
+                            "case_sensitive": true
+                          }
+                        }
+                      },
+                      {
+                        "filter": {
+                          "field_name": "eventName",
+                          "in_list_filter": {
+                            "values": [
+                              "page_view"
+                            ],
+                            "case_sensitive": true
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "and_group": {
+                    "expressions": [
+                      {
+                        "filter": {
+                          "field_name": "pagePath",
+                          "in_list_filter": {
+                            "values": [
+                              "/score/sheet-music/chopsticks/",
+                              "/score/sheet-music/chopsticks",
+                              "/score/sheet-music/chopsticks/index",
+                              "/score/sheet-music/chopsticks/index.html",
+                              "/score-chopsticks.html",
+                              "/score/guides/ipad-pdf/",
+                              "/score/guides/ipad-pdf",
+                              "/score/guides/ipad-pdf/index",
+                              "/score/guides/ipad-pdf/index.html",
+                              "/score-ipad-pdf.html"
+                            ],
+                            "case_sensitive": true
+                          }
+                        }
+                      },
+                      {
+                        "filter": {
+                          "field_name": "eventName",
+                          "in_list_filter": {
+                            "values": [
+                              "score_store_click"
+                            ],
+                            "case_sensitive": true
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "limit": 50
   }
 }
