@@ -1,6 +1,6 @@
 # Studio 다운로드와 유입 측정
 
-공식 다운로드는 [ddirori.com/studio/](https://ddirori.com/studio/)에서 안내한다. 파일은 [Studio GitHub Releases](https://github.com/mann-lab-apps/in-c/releases)에서 제공한다. 공개 버전을 갱신할 때 `src/download-manifest.json`과 `src/studio.html`의 버전·링크를 함께 맞추고, 게시 자산의 파일명·크기·SHA-256을 확인한다. 빌드 검사는 화면의 정적 설치 링크와 매니페스트를 대조한다.
+공식 다운로드는 [ddirori.com/studio/](https://ddirori.com/studio/)에서 안내한다. 파일은 [Studio GitHub Releases](https://github.com/mann-lab-apps/in-c/releases)에서 제공한다. 공개 버전을 갱신할 때 `src/download-manifest.json`과 `src/studio.html`의 버전·링크를 함께 맞추고, 게시 자산의 파일명·크기·SHA-256을 확인한다. 빌드 검사는 정적 설치 링크와 매니페스트를 대조한다. Pages는 게시 전에 `node scripts/verify-studio-release.mjs dist/download-manifest.json`으로 공개 GitHub 태그, 실제 자산 이름·크기와 게시 체크섬을 대조한다.
 
 ## 클릭 수집
 
@@ -9,7 +9,7 @@
 | `download_primary` | 운영체제 감지 또는 선택 뒤 표시되는 주 설치 파일 |
 | `download_platform` | 운영체제별 목록의 개별 설치 파일 |
 
-두 이벤트에는 `location`, `platform`, `file_name`, `release_version`, `link_url`을 함께 전송한다. 운영체제 탭과 설치 영역으로 이동하는 링크는 집계에서 제외한다. 클릭은 사용자가 링크를 선택했음을 나타낸다. 브라우저에서 JavaScript를 끄거나 수집이 차단돼도 운영체제별 설치 파일에 접근할 수 있다.
+두 이벤트에는 `location`, `platform`, `file_name`, `release_version`, `link_url`을 함께 전송한다. 운영체제 탭과 설치 영역으로 이동하는 링크는 집계에서 제외한다. 클릭은 사용자가 링크를 선택했음을 나타낸다. 브라우저에서 JavaScript를 끄거나 수집이 차단돼도 운영체제별 설치 파일에 접근할 수 있다. 브라우저가 페이지와 다른 버전의 매니페스트를 받으면, 페이지에 표시된 버전의 운영체제별 링크를 사용한다.
 
 ## 7일·28일 리뷰
 

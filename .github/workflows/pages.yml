@@ -33,9 +33,11 @@ jobs:
       - name: Verify website
         run: |
           node scripts/verify.mjs
-          node --test scripts/notify-studio-indexnow.test.mjs
+          node --test scripts/notify-studio-indexnow.test.mjs scripts/verify-studio-release.test.mjs
         env:
           SCORE_INDEXNOW_KEY: ${{ github.event_name != 'pull_request' && secrets.SCORE_INDEXNOW_KEY || '' }}
+      - name: Verify public Studio release assets
+        run: node scripts/verify-studio-release.mjs dist/download-manifest.json
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

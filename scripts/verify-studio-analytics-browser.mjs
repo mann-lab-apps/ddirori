@@ -17,7 +17,7 @@ const mobile = devices['iPhone 13'];
 const desktop = devices['Desktop Chrome'];
 
 async function exercise(title, options, test) {
-  const { device = desktop, hold = [], fail, replaceDocument = false, javaScriptEnabled = true, attachmentOrigin } = options;
+  const { device = desktop, hold = [], fail, replaceDocument = false, javaScriptEnabled = true, attachmentOrigin, downloadManifest } = options;
   const page = await browser.newPage({ ...device, javaScriptEnabled });
   page.setDefaultTimeout(12000);
   const gates = new Map(hold.map(file => [file, Promise.withResolvers()]));
@@ -34,6 +34,9 @@ async function exercise(title, options, test) {
           await route.fulfill({ status: 503 });
           failed.resolve();
           return;
+        }
+        if (url.pathname === '/download-manifest.json' && downloadManifest) {
+          return route.fulfill({ json: downloadManifest });
         }
         if (url.pathname === '/analytics-config.json') {
           return route.fulfill({ json: { provider: 'ga4', enabled: true, measurementId: 'G-DDIRORIQA' } });
@@ -272,6 +275,51 @@ try {
       await page.getByRole('link', { name: '최신 버전 다운로드', exact: true }).click();
       await page.waitForURL(origin + '/studio/#download');
     });
+
+  const releases = await fetch(new URL('studio-releases.json', base)).then(response => response.json());
+  const previousRelease = releases.find(release => release.version !== manifest.version);
+  if (previousRelease) {
+    await exercise('an archived release links to its own tag and the latest installer without JavaScript',
+      { device: { ...desktop, reducedMotion: 'reduce' }, javaScriptEnabled: false },
+      async ({ page, requests, googleTags }) => {
+        await page.goto(origin + `/studio/releases/${previousRelease.version}/`, { waitUntil: 'domcontentloaded' });
+        const previousAssets = page.getByRole('link', { name: '이 버전의 설치 파일과 체크섬', exact: true });
+        assert.equal(await previousAssets.getAttribute('href'),
+          `${manifest.repositoryUrl}/releases/tag/v${previousRelease.version}`);
+        await page.getByRole('link', { name: '최신 버전 다운로드', exact: true }).click();
+        await page.waitForURL(origin + '/studio/#download');
+        await activateInstaller(page, platformLink(page, 'macos'), 'macos', true);
+        assert.deepEqual(requests, ['macos']);
+        assert.equal(googleTags(), 0);
+      });
+  }
+
+  await exercise('the latest notes lead to a working static installer when the manifest fails',
+    { device: { ...mobile, reducedMotion: 'reduce' }, fail: '/download-manifest.json' },
+    async ({ page, failed, requests }) => {
+      await page.goto(origin + `/studio/releases/${manifest.version}/`, { waitUntil: 'domcontentloaded' });
+      await page.getByRole('link', { name: '최신 버전 다운로드', exact: true }).tap();
+      await page.waitForURL(origin + '/studio/#download');
+      await failed;
+      await activateInstaller(page, platformLink(page, 'linux'), 'linux');
+      assert.deepEqual(requests, ['linux']);
+    });
+
+  const nextVersion = manifest.version.replace(/\d+$/, number => String(Number(number) + 1));
+  for (const otherVersion of [previousRelease?.version, nextVersion].filter(Boolean)) {
+    const downloadManifest = JSON.parse(JSON.stringify(manifest).replaceAll(manifest.version, otherVersion));
+    await exercise(`mixed release files preserve the static installer when the manifest is ${otherVersion}`,
+      { device: { ...desktop, reducedMotion: 'reduce' }, downloadManifest },
+      async ({ page, requests }) => {
+        await open(page);
+        await page.locator('[data-download-status]').filter({ hasText: /불러오지 못했어요/ }).waitFor({ state: 'visible' });
+        assert.equal(await page.locator('[data-version]').textContent(), `공개 프리릴리즈 · ${manifest.version}`);
+        assert.equal(await primaryLink(page).getAttribute('href'), '#studio-platform-downloads');
+        assert.equal(await page.locator('.platform-tabs').isVisible(), false);
+        await activateInstaller(page, platformLink(page, 'windows'), 'windows', true);
+        assert.deepEqual(requests, ['windows']);
+      });
+  }
 
   await exercise('a non-attachment response navigates even while analytics is pending',
     { device: mobile, hold: ['/analytics.js'], replaceDocument: true }, async ({ page, requests, googleTags }) => {

@@ -57,6 +57,8 @@ if(panel){
     const response=await fetch(source);if(!response.ok)throw Error('Download manifest unavailable');
     const manifest=await response.json();
     if(!Array.isArray(manifest.downloads)||typeof manifest.version!=='string')throw Error('Invalid download manifest');
+    const pageVersion=panel.querySelector('#studio-platform-downloads a[data-track-version]')?.dataset.trackVersion;
+    if(pageVersion&&pageVersion!==manifest.version)throw Error('Download manifest and page version differ');
 
     const buttons=[...tabs.querySelectorAll('[data-platform]')];
     function selectPlatform(id){
