@@ -264,7 +264,7 @@ try{
  await viewerFrame.getByRole('button',{name:'원본 크기'}).click();
  check('The embedded score can return to fit width',await viewerFrame.getByRole('button',{name:'폭 맞춤'}).isVisible());
  await page.goto(new URL(catalogPath,base).href);
- await page.locator('[aria-labelledby="beginner-scores"]').getByRole('link',{name:'작은별',exact:true}).click();
+ await page.locator(`[aria-labelledby="one-hand"] .score-catalog-score[href="/${twinklePath}"]`).click();
  await page.waitForURL(new URL(twinklePath,base).href);
  await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
  check('Twinkle Twinkle renders all 42 notes and Korean labels in the Studio viewer',
