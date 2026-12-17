@@ -550,9 +550,13 @@ try{
    staffPaper.suggestedFilename()==='staff-paper-a4.pdf' && await staffPaper.failure()===null);
  const grandStaffLink=keyboardDownloads.getByRole('link',{name:grandStaffLabel,exact:true});
  const [grandStaff]=await Promise.all([keyboardDownloads.waitForEvent('download'),grandStaffLink.press('Enter')]);
- check('Both staff paper previews and the grand staff download work without JavaScript',
-   await keyboardDownloads.locator('.score-paper-previews img').count()===2 &&
-   grandStaff.suggestedFilename()===grandStaffFile && await grandStaff.failure()===null);
+ const paperPreviews=await keyboardDownloads.locator('.score-paper-previews img').evaluateAll(
+   images=>images.map(image=>image.getAttribute('src')).sort());
+ check('All four staff paper previews and the grand staff download work without JavaScript',
+   JSON.stringify(paperPreviews)===JSON.stringify([
+     '/assets/grand-staff-paper-a4.png', '/assets/guitar-tab-paper-a4.png',
+     '/assets/staff-paper-a4.png', '/assets/wide-staff-paper-a4.png',
+   ]) && grandStaff.suggestedFilename()===grandStaffFile && await grandStaff.failure()===null);
  await keyboardDownloads.goto(new URL(notesPath,base).href);
  const keyboardPdfLink=keyboardDownloads.getByRole('link',{name:keyboardPdfLabel,exact:true});
  const [keyboardChart]=await Promise.all([keyboardDownloads.waitForEvent('download'),keyboardPdfLink.press('Enter')]);
