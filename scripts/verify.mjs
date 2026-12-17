@@ -1070,7 +1070,33 @@ for (const [route, images] of Object.entries(sitemapPreviews)) {
 assert(sitemap.includes(`<loc>https://ddirori.com/${expressionPath}</loc><lastmod>2026-12-15</lastmod>`));
 assert(!sitemap.includes('/score-expression-marks.html'));
 assert(!sitemap.includes('/score-catalog.html'));
-assert(sitemap.includes('<loc>https://ddirori.com/studio/</loc>'));
+const studioArchiveUrl = '/studio/releases/';
+const studioArchive = fs.readFileSync(path.join(dist, 'studio/releases/index.html'), 'utf8');
+const studioReleases = JSON.parse(fs.readFileSync(path.join(dist, 'studio-releases.json'), 'utf8'));
+assert(studio.includes(`href="${base}${studioArchiveUrl}"`));
+assert(studio.includes(`data-studio-release-notes href="${base}${studioArchiveUrl}${manifest.version}/"`));
+assert(studioArchive.includes(`rel="canonical" href="https://ddirori.com${studioArchiveUrl}"`));
+for (const route of ['/studio/', studioArchiveUrl]) {
+ assert(sitemap.includes(`<loc>https://ddirori.com${route}</loc><lastmod>${manifest.releaseDate}</lastmod>`));
+}
+for (const { version, date } of studioReleases) {
+ const route = studioArchiveUrl + version + '/';
+ const release = fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
+ assert(studioArchive.includes(`href="${base}${route}"`));
+ assert(release.includes(`rel="canonical" href="https://ddirori.com${route}"`));
+ assert(release.includes(`name="robots" content="${base ? 'noindex,nofollow' : 'index,follow'}"`));
+ assert(release.includes(`href="${base}/studio/#download"`));
+ assert(release.includes(`href="https://github.com/mann-lab-apps/in-c/releases/tag/v${version}"`));
+ assert(release.includes(`<time datetime="${date}">${date}</time>`));
+ assert(sitemap.includes(`<loc>https://ddirori.com${route}</loc><lastmod>${date}</lastmod>`));
+}
+assert(!fs.existsSync(path.join(dist, 'studio-release.template.html')));
+const indexNowVerificationKey = (process.env.SCORE_INDEXNOW_KEY ?? '').trim();
+if (indexNowVerificationKey) {
+ const keyFile = path.join(dist, 'studio', indexNowVerificationKey + '.txt');
+ if (base) assert(!fs.existsSync(keyFile));
+ else assert.equal(fs.readFileSync(keyFile, 'utf8'), indexNowVerificationKey);
+}
 assert(!sitemap.includes('/score-ipad-pdf.html'));
 assert(!sitemap.includes('/score-bach-prelude.html'));
 for(const [name] of sheetMusic){

@@ -248,7 +248,7 @@ try{
    holyNightNotes.length===96 && holyNightNotes.slice(0,3).join(' ')==='미 미 솔' &&
    holyNightBars.length===26 && holyNightBars[7].includes('파♯') && holyNightBars[25]==='도′ 쉼');
  await page.goto(new URL(carolPath,base).href);
- await page.getByRole('link',{name:/징글벨/}).click();
+ await page.locator('.score-carol-list').getByRole('link',{name:/징글벨/}).click();
  await page.waitForURL(new URL(catalogPath+'jingle-bells/',base).href);
  check('Carols open the Jingle Bells PDF and Studio viewer',await page.getByRole('link',{name:'무료 PDF 받기'}).getAttribute('href')==='/assets/jingle-bells.pdf' &&
    await page.locator('.studio-sheet-frame').getAttribute('src')==='/studio-viewer/index.html?score=jingle-bells');
@@ -264,7 +264,7 @@ try{
  await viewerFrame.getByRole('button',{name:'원본 크기'}).click();
  check('The embedded score can return to fit width',await viewerFrame.getByRole('button',{name:'폭 맞춤'}).isVisible());
  await page.goto(new URL(catalogPath,base).href);
- await page.locator('[aria-labelledby="beginner-scores"]').getByRole('link',{name:'작은별',exact:true}).click();
+ await page.locator(`[aria-labelledby="one-hand"] .score-catalog-score[href="/${twinklePath}"]`).click();
  await page.waitForURL(new URL(twinklePath,base).href);
  await page.locator('.studio-sheet-view[data-viewer-ready]').waitFor();
  check('Twinkle Twinkle renders all 42 notes and Korean labels in the Studio viewer',
@@ -550,9 +550,13 @@ try{
    staffPaper.suggestedFilename()==='staff-paper-a4.pdf' && await staffPaper.failure()===null);
  const grandStaffLink=keyboardDownloads.getByRole('link',{name:grandStaffLabel,exact:true});
  const [grandStaff]=await Promise.all([keyboardDownloads.waitForEvent('download'),grandStaffLink.press('Enter')]);
- check('Both staff paper previews and the grand staff download work without JavaScript',
-   await keyboardDownloads.locator('.score-paper-previews img').count()===2 &&
-   grandStaff.suggestedFilename()===grandStaffFile && await grandStaff.failure()===null);
+ const paperPreviews=await keyboardDownloads.locator('.score-paper-previews img').evaluateAll(
+   images=>images.map(image=>image.getAttribute('src')).sort());
+ check('All four staff paper previews and the grand staff download work without JavaScript',
+   JSON.stringify(paperPreviews)===JSON.stringify([
+     '/assets/grand-staff-paper-a4.png', '/assets/guitar-tab-paper-a4.png',
+     '/assets/staff-paper-a4.png', '/assets/wide-staff-paper-a4.png',
+   ]) && grandStaff.suggestedFilename()===grandStaffFile && await grandStaff.failure()===null);
  await keyboardDownloads.goto(new URL(notesPath,base).href);
  const keyboardPdfLink=keyboardDownloads.getByRole('link',{name:keyboardPdfLabel,exact:true});
  const [keyboardChart]=await Promise.all([keyboardDownloads.waitForEvent('download'),keyboardPdfLink.press('Enter')]);
@@ -574,7 +578,8 @@ try{
  await noJs.waitForURL(new URL(twinklePath,base).href);
  await noJs.goto(new URL(notesPath,base).href);
  check('The piano and treble staff diagrams and score links are readable without JavaScript',
-   await noJs.locator('button[data-piano-note]:disabled').count()===8 &&
+   await noJs.locator('button[data-piano-note]:disabled:not([data-piano-staff-base])').count()===8 &&
+   await noJs.locator('button[data-piano-staff-base]:disabled').count()===5 &&
    await noJs.locator('[data-staff-note] .score-staff-head').count()===8 &&
    await noJs.getByRole('img',{name:/높은음자리표에서 가운데 도/}).isVisible() &&
    await noJs.getByRole('link',{name:'나비야 악보와 무료 PDF'}).isVisible());
@@ -827,10 +832,10 @@ try{
    await measured.locator(`[data-piano-note="${note}"]`).click();
    highlighted.push(await staffSelection.getAttribute('data-staff-note'));
  }
- check('Every key highlights only its corresponding staff position',highlighted.join(',')==='C4,D4,E4,F4,G4,A4,B4,C5');
+ check('Every white key highlights only its corresponding staff position',highlighted.join(',')==='C4,D4,E4,F4,G4,A4,B4,C5');
  check('The staff rises by half a staff space per note and aligns with the keys',await measured.evaluate(()=>{
    const marks=[...document.querySelectorAll('[data-staff-note] .score-staff-head')];
-   const keys=[...document.querySelectorAll('[data-piano-note]')];
+   const keys=[...document.querySelectorAll('[data-piano-note]:not([data-piano-staff-base])')];
    const centers=marks.map(mark=>mark.getBoundingClientRect());
    return centers.length===8 && centers.every((rect,index)=>{
      const key=keys[index].getBoundingClientRect();

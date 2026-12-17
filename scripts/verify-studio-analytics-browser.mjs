@@ -210,7 +210,8 @@ try {
   await exercise('Score PDF tap is counted once before and after analytics loads', { device: mobile, hold: ['/analytics.js'] },
     async ({ page, release }) => {
       const path = '/score/sheet-music/gohyangui-bom/';
-      await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
+      // The practice-audio module imports the same analytics module that this test pauses.
+      await page.goto(origin + path, { waitUntil: 'commit' });
       const pdf = page.getByRole('link', { name: '무료 PDF 받기' });
       const pdfEvents = () => page.evaluate(() => (window.dataLayer ?? [])
         .filter(row => row[0] === 'event' && row[1] === 'score_pdf_download_click')
@@ -249,6 +250,20 @@ try {
       await activateInstaller(page, platformLink(page, 'windows'), 'windows');
       assert.deepEqual(requests, ['windows']);
       assert.equal(googleTags(), 0);
+    });
+
+  await exercise('Studio release notes and archive each send a page view',
+    {}, async ({ page }) => {
+      await open(page);
+      await page.getByRole('link', { name: '이번 버전 변경 내역', exact: true }).click();
+      await page.waitForURL(origin + `/studio/releases/${manifest.version}/`);
+      await configured(page);
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), page.url());
+      await page.getByRole('link', { name: '모든 업데이트 내역', exact: true }).click();
+      await page.waitForURL(origin + '/studio/releases/');
+      await configured(page);
+      await page.getByRole('link', { name: '최신 버전 다운로드', exact: true }).click();
+      await page.waitForURL(origin + '/studio/#download');
     });
 
   await exercise('a non-attachment response navigates even while analytics is pending',
