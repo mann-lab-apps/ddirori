@@ -362,7 +362,16 @@ function rewrite(html,name){
     .replaceAll('https://in-c.mannlab.app/privacy.html',destination('privacy'));
   if (name === 'studio') {
     const latestNotes = destination(`studio-release-${latestStudioRelease.version}`);
-    html = html.replace(/(data-studio-release-notes href=")[^"]+/, (_, prefix) => prefix + latestNotes);
+    const labels = { macos: 'macOS DMG', windows: 'Windows 설치 파일', linux: 'Linux AppImage' };
+    const links = studioManifest.downloads.map(item =>
+      `<a data-track-event="download_platform" data-track-location="studio_platform_list" data-track-platform="${escapeHtml(item.id)}" data-track-file="${escapeHtml(item.fileName)}" data-track-version="${escapeHtml(studioManifest.version)}" href="${escapeHtml(item.url)}">${escapeHtml(labels[item.id])}</a>`
+    ).join('\n      ');
+    html = html
+      .replace('<!-- studio release version -->', () => escapeHtml(studioManifest.version))
+      .replace('<!-- studio installer links -->', () => links)
+      .replace('{{studioReleaseUrl}}', () => escapeHtml(studioManifest.releaseUrl))
+      .replace('{{studioChecksumsUrl}}', () => escapeHtml(studioManifest.checksumsUrl))
+      .replace(/(data-studio-release-notes href=")[^"]+/, (_, prefix) => prefix + latestNotes);
   }
   const canonical=`https://ddirori.com${name==='index'?'/':'/'+routePath(name)+'/'}`;
   const previewImage = ['score-jingle-bells', 'score-twinkle-twinkle', 'score-chopsticks', 'score-canon-in-d', 'score-ode-to-joy', 'score-fur-elise', 'score-happy-birthday', 'score-angels-we-have-heard-on-high', 'score-joy-to-the-world'].includes(name)
@@ -382,7 +391,9 @@ function rewrite(html,name){
   }
   const title=html.match(/<title>(.*?)<\/title>/)?.[1]??'띠로리';
   const description=html.match(/<meta name="description" content="([^"]*)"/)?.[1]??'';
-  html=html.replace(/(<meta property="og:title" content=")[^"]*(")/,'$1'+title+'$2').replace(/(<meta property="og:description" content=")[^"]*(")/,'$1'+description+'$2');
+  html=html
+    .replace(/(<meta property="og:title" content=")[^"]*(")/,(_,prefix,end)=>prefix+title+end)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/,(_,prefix,end)=>prefix+description+end);
   if(!html.includes('property="og:url"'))html=html.replace('</head>',`<meta property="og:url" content="${canonical}"></head>`);
   return html;
 }

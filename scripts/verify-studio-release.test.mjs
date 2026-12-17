@@ -83,6 +83,18 @@ test('rejects drift between the published asset digest and the checksum list', a
   await assert.rejects(run, /GitHub digest differs from checksum list/);
 });
 
+test('rejects ZIP and portable installers omitted from the checksum list when published', async () => {
+  for (const suffix of ['mac-universal.zip', 'windows-x64-portable.exe']) {
+    const { release, manifest, run } = fixture();
+    const name = `Ddirori-Studio-${manifest.version}-${suffix}`;
+    release.assets.push({
+      name, state: 'uploaded', size: 4095, digest: 'sha256:' + 'ab'.repeat(32),
+      browser_download_url: `${manifest.repositoryUrl}/releases/download/${manifest.releaseTag}/${name}`,
+    });
+    await assert.rejects(run, /Installer is absent from checksum list/);
+  }
+});
+
 test('rejects a truncated checksum file even when the public URL responds with HTTP 200', async () => {
   const { run } = fixture({ respond: url => url.endsWith('SHA256SUMS.txt') ? new Response('truncated') : undefined });
   await assert.rejects(run, /Published checksum file size differs/);

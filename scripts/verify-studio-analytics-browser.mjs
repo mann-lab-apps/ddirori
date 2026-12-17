@@ -18,72 +18,73 @@ const desktop = devices['Desktop Chrome'];
 
 async function exercise(title, options, test) {
   const { device = desktop, hold = [], fail, replaceDocument = false, javaScriptEnabled = true, attachmentOrigin, downloadManifest } = options;
-  const page = await browser.newPage({ ...device, javaScriptEnabled });
+  const context = await browser.newContext({ ...device, javaScriptEnabled });
+  const page = await context.newPage();
   page.setDefaultTimeout(12000);
   const gates = new Map(hold.map(file => [file, Promise.withResolvers()]));
   const failed = Promise.withResolvers();
   const requests = [];
   let googleTagRequests = 0;
+  let closing = false;
+  const intercept = async route => {
+    if (closing) return route.abort();
+    const url = new URL(route.request().url());
+    if (url.origin === attachmentOrigin) return route.continue();
+    if (url.origin === origin) {
+      await gates.get(url.pathname)?.promise;
+      if (closing) return route.abort();
+      if (url.pathname === fail) {
+        await route.fulfill({ status: 503 });
+        failed.resolve();
+        return;
+      }
+      if (url.pathname === '/download-manifest.json' && downloadManifest) {
+        return route.fulfill({ json: downloadManifest });
+      }
+      if (url.pathname === '/analytics-config.json') {
+        return route.fulfill({ json: { provider: 'ga4', enabled: true, measurementId: 'G-DDIRORIQA' } });
+      }
+      return route.fulfill({ response: await route.fetch({ url: new URL(url.pathname.slice(1) + url.search, base).href }) });
+    }
+    if (url.origin === 'https://www.googletagmanager.com') {
+      googleTagRequests++;
+      if (fail === 'tag') {
+        await route.abort();
+        failed.resolve();
+        return;
+      }
+      return route.fulfill({ contentType: 'application/javascript', body: '/* GA4 is isolated from browser QA */' });
+    }
+    const item = manifest.downloads.find(download => download.url === url.href);
+    if (item) {
+      requests.push(item.id);
+      if (replaceDocument) return route.fulfill({ contentType: 'text/html', body: '<h1>Installer redirect fixture</h1>' });
+      return route.fulfill({
+        contentType: 'application/octet-stream',
+        headers: { 'Content-Disposition': `attachment; filename="${item.fileName}"` },
+        body: 'installer response fixture',
+      });
+    }
+    return route.abort();
+  };
   try {
-    await page.route('**/*', async route => {
-      const url = new URL(route.request().url());
-      if (url.origin === attachmentOrigin) return route.continue();
-      if (url.origin === origin) {
-        await gates.get(url.pathname)?.promise;
-        if (url.pathname === fail) {
-          await route.fulfill({ status: 503 });
-          failed.resolve();
-          return;
-        }
-        if (url.pathname === '/download-manifest.json' && downloadManifest) {
-          return route.fulfill({ json: downloadManifest });
-        }
-        if (url.pathname === '/analytics-config.json') {
-          return route.fulfill({ json: { provider: 'ga4', enabled: true, measurementId: 'G-DDIRORIQA' } });
-        }
-        return route.fulfill({ response: await route.fetch({ url: new URL(url.pathname.slice(1) + url.search, base).href }) });
+    // A single interceptor also covers tabs opened by modifier-click downloads.
+    await context.route('**/*', async route => {
+      try {
+        await intercept(route);
+      } catch (error) {
+        // Closing the context can settle an outstanding request before its handler returns.
+        if (!closing || !(error.name === 'TargetClosedError' ||
+          error.message.includes('Route is already handled!'))) throw error;
       }
-      if (url.origin === 'https://www.googletagmanager.com') {
-        googleTagRequests++;
-        if (fail === 'tag') {
-          await route.abort();
-          failed.resolve();
-          return;
-        }
-        return route.fulfill({ contentType: 'application/javascript', body: '/* GA4 is isolated from browser QA */' });
-      }
-      const item = manifest.downloads.find(download => download.url === url.href);
-      if (item) {
-        requests.push(item.id);
-        if (replaceDocument) return route.fulfill({ contentType: 'text/html', body: '<h1>Installer redirect fixture</h1>' });
-        return route.fulfill({
-          contentType: 'application/octet-stream',
-          headers: { 'Content-Disposition': `attachment; filename="${item.fileName}"` },
-          body: 'installer response fixture',
-        });
-      }
-      return route.abort();
     });
     await test({ page, requests, failed: failed.promise, release: file => gates.get(file).resolve(),
       googleTags: () => googleTagRequests });
     scenarios.push(title);
   } finally {
-    const context = page.context();
-    try {
-      // Keep new requests isolated while the page's fixture handlers finish.
-      await context.route('**/*', async route => {
-        try {
-          await route.abort();
-        } catch (error) {
-          // An in-flight page route can settle the request as the context takes over.
-          if (!error.message.includes('Route is already handled!')) throw error;
-        }
-      });
-      for (const gate of gates.values()) gate.resolve();
-      await page.unrouteAll({ behavior: 'wait' });
-    } finally {
-      await context.close();
-    }
+    closing = true;
+    for (const gate of gates.values()) gate.resolve();
+    await context.close();
   }
 }
 

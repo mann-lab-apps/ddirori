@@ -25,15 +25,16 @@ async function getPublicResponse(request, wait, url, label, headers) {
   }
 }
 
-export async function verifyStudioRelease(manifest, { request = fetch, wait = setTimeout } = {}) {
-  const { version, releaseTag, releaseDate, releasePublished, repositoryUrl, releaseUrl, checksumsUrl, downloads } = manifest;
-  assert(/^\d+\.\d+\.\d+-alpha\.\d+$/.test(version) && releaseTag === `v${version}` && releasePublished === true,
-    'Studio manifest must identify a public prerelease');
-  assert.equal(repositoryUrl, github, 'Unexpected Studio release repository');
-  assert.equal(releaseUrl, `${github}/releases/tag/${releaseTag}`, 'Unexpected release page');
+export function studioVersionFromTag(tag) {
+  assert(/^v\d+\.\d+\.\d+-alpha\.\d+$/.test(tag), 'Expected a Studio tag in the form v0.1.0-alpha.N');
+  return tag.slice(1);
+}
+
+export async function readPublishedStudioRelease(releaseTag, { request = fetch, wait = setTimeout } = {}) {
+  const version = studioVersionFromTag(releaseTag);
+  const releaseUrl = `${github}/releases/tag/${releaseTag}`;
   const base = `${github}/releases/download/${releaseTag}/`;
-  assert.equal(checksumsUrl, base + 'SHA256SUMS.txt', 'Unexpected checksums URL');
-  assert.deepEqual(downloads.map(item => item.id).sort(), Object.keys(suffixes).sort(), 'Each installer platform must appear once');
+  const checksumsUrl = base + 'SHA256SUMS.txt';
 
   const release = await (await getPublicResponse(
     request, wait, `https://api.github.com/repos/${repository}/releases/tags/${releaseTag}`,
@@ -41,7 +42,6 @@ export async function verifyStudioRelease(manifest, { request = fetch, wait = se
   )).json();
   assert(release.tag_name === releaseTag && release.html_url === releaseUrl && release.draft === false &&
     release.prerelease === true && release.published_at, 'GitHub release is not the published Studio prerelease');
-  assert.equal(dateInKorea.format(new Date(release.published_at)), releaseDate, 'Studio public release date differs in KST');
 
   const assets = new Map(release.assets.map(asset => [asset.name, asset]));
   assert.equal(assets.size, release.assets.length, 'GitHub returned duplicate release asset names');
@@ -68,15 +68,46 @@ export async function verifyStudioRelease(manifest, { request = fetch, wait = se
     checksums.set(name, digest);
   }
 
-  for (const item of downloads) {
-    const name = `Ddirori-Studio-${version}-${suffixes[item.id]}`;
-    assert(item.available === true && item.fileName === name && item.url === base + name,
-      `Unexpected ${item.id} installer link: ${item.fileName}`);
-    const asset = publicAsset(name);
-    assert(checksums.has(name), `Installer is absent from checksum list: ${name}`);
-    assert.equal(item.size, `${(asset.size / 1_000_000).toFixed(1)} MB`, `Installer size differs: ${name}`);
+  const downloads = Object.entries(suffixes).map(([id, suffix]) => {
+    const fileName = `Ddirori-Studio-${version}-${suffix}`;
+    const asset = publicAsset(fileName);
+    assert(checksums.has(fileName), `Installer is absent from checksum list: ${fileName}`);
+    return { id, available: true, fileName, size: `${(asset.size / 1_000_000).toFixed(1)} MB`, url: asset.browser_download_url };
+  });
+  for (const suffix of ['mac-universal.zip', 'windows-x64-portable.exe']) {
+    const name = `Ddirori-Studio-${version}-${suffix}`;
+    if (assets.has(name)) assert(checksums.has(name), `Installer is absent from checksum list: ${name}`);
   }
-  return { version, installers: downloads.length, verifiedChecksums: checksums.size };
+  return {
+    manifest: {
+      version, releaseTag, releaseDate: dateInKorea.format(new Date(release.published_at)), releasePublished: true,
+      repositoryUrl: github, releaseUrl, checksumsUrl, downloads,
+    },
+    verifiedChecksums: checksums.size,
+  };
+}
+
+export function verifyInstallerPlatforms(downloads) {
+  assert.deepEqual(downloads.map(item => item.id).sort(), Object.keys(suffixes).sort(), 'Each installer platform must appear once');
+}
+
+export async function verifyStudioRelease(manifest, options) {
+  const { version, releaseTag, releasePublished, downloads } = manifest;
+  assert(version === studioVersionFromTag(releaseTag) && releasePublished === true,
+    'Studio manifest must identify a public prerelease');
+  verifyInstallerPlatforms(downloads);
+  const { manifest: published, verifiedChecksums } = await readPublishedStudioRelease(releaseTag, options);
+  assert.equal(manifest.repositoryUrl, published.repositoryUrl, 'Unexpected Studio release repository');
+  assert.equal(manifest.releaseUrl, published.releaseUrl, 'Unexpected release page');
+  assert.equal(manifest.checksumsUrl, published.checksumsUrl, 'Unexpected checksums URL');
+  assert.equal(manifest.releaseDate, published.releaseDate, 'Studio public release date differs in KST');
+  for (const item of downloads) {
+    const expected = published.downloads.find(download => download.id === item.id);
+    assert(item.available === true && item.fileName === expected.fileName && item.url === expected.url,
+      `Unexpected ${item.id} installer link: ${item.fileName}`);
+    assert.equal(item.size, expected.size, `Installer size differs: ${item.fileName}`);
+  }
+  return { version, installers: downloads.length, verifiedChecksums };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

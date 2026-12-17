@@ -1,6 +1,6 @@
 # Studio 다운로드와 유입 측정
 
-공식 다운로드는 [ddirori.com/studio/](https://ddirori.com/studio/)에서 안내한다. 파일은 [Studio GitHub Releases](https://github.com/mann-lab-apps/in-c/releases)에서 제공한다. 공개 버전을 갱신할 때 `src/download-manifest.json`과 `src/studio.html`의 버전·링크를 함께 맞추고, 게시 자산의 파일명·크기·SHA-256을 확인한다. 빌드 검사는 정적 설치 링크와 매니페스트를 대조한다. Pages는 게시 전에 `node scripts/verify-studio-release.mjs dist/download-manifest.json`으로 공개 GitHub 태그, 실제 자산 이름·크기와 게시 체크섬을 대조한다.
+공식 다운로드는 [ddirori.com/studio/](https://ddirori.com/studio/)에서 안내한다. 파일은 [Studio GitHub Releases](https://github.com/mann-lab-apps/in-c/releases)에서 제공한다. 사이트 빌드는 `src/download-manifest.json`에서 운영체제별 정적 설치 링크, 현재 버전과 체크섬 링크를 만든다. 빌드 검사는 정적 설치 링크와 매니페스트를 대조한다. Pages는 게시 전에 `node scripts/verify-studio-release.mjs dist/download-manifest.json`으로 공개 GitHub 태그, 실제 자산 이름·크기와 게시 체크섬을 대조한다.
 
 ## 클릭 수집
 
@@ -29,7 +29,22 @@
 
 ## 새 버전의 공식 변경 내역과 검색 수집
 
-공개 릴리즈의 태그·체크섬을 검증한 뒤 설치 매니페스트와 정적 링크를 갱신하고, 같은 버전과 KST 공개일을 `src/studio-releases.json` 맨 앞에 추가한다. 변경 내역에는 사용자가 알아볼 기능·문제·해결을 적는다. 빌드는 변경 내역 목록과 버전별 페이지를 만들고, 공식 Studio 페이지에서 연결한다. 사이트맵의 `lastmod`는 해당 공개일을 사용한다.
+공개 GitHub 릴리즈가 준비되면 제목·요약·변경 사항을 아래 형식의 JSON에 적고 사이트 저장소에서 준비 명령을 실행한다. 버전과 KST 공개일은 공개 태그에서 읽는다.
+
+```json
+{
+  "title": "이번 버전의 주요 변경",
+  "summary": "사용자가 알아볼 수 있는 한 문장 요약",
+  "changes": ["변경 사항을 확인하는 방법"]
+}
+```
+
+```sh
+node scripts/prepare-studio-release.mjs v0.1.0-alpha.N notes.json
+node scripts/prepare-studio-release.mjs v0.1.0-alpha.N --check
+```
+
+준비 명령은 공개 자산과 체크섬을 확인하고 `src/download-manifest.json`과 `src/studio-releases.json`을 갱신한다. 같은 버전을 다시 실행할 수 있으며 `--check`는 변경 없이 결과를 확인한다. 빌드는 변경 내역 목록과 버전별 페이지를 만들고, 공식 Studio 페이지에서 연결한다. 사이트맵의 `lastmod`는 해당 공개일을 사용한다.
 
 Pages 배포가 끝나면 최근 IndexNow 접수 기록과 공개 버전을 대조한다. 공개됐지만 접수 기록에 없는 변경 내역이 있으면 Studio 홈, 업데이트 목록, 해당 버전 페이지를 알린다. 먼저 시작한 릴리즈 배포가 취소되거나 알림이 실패하면 뒤이어 성공한 배포에서 다시 시도한다. 접수 기록은 HTTP 200·202 이후에 저장한다. 기록이 만료되면 공개 URL을 다시 알릴 수 있다. 재전송이 필요하면 Pages 워크플로를 수동 실행한다. Google Search Console과 네이버 서치어드바이저에서는 공식 사이트맵을 통해 발견 여부를 보고, 중요한 버전은 URL 검사 또는 수집 요청에서 색인 상태를 확인한다.
 
