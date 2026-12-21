@@ -1,0 +1,20 @@
+{
+  "property_id": 563700721,
+  "date_ranges": [{"start_date":"2026-12-22","end_date":"2026-12-28"}],
+  "dimensions": ["eventName"],
+  "metrics": ["sessions", "eventCount"],
+  "dimension_filter": {
+    "and_group": {
+      "expressions": [
+        {"filter":{"field_name":"hostName","in_list_filter":{"values":["ddirori.com","www.ddirori.com"],"case_sensitive":true}}},
+        {"filter":{"field_name":"countryId","in_list_filter":{"values":["KR"],"case_sensitive":true}}},
+        {"filter":{"field_name":"pagePath","in_list_filter":{"values":["/score/sheet-music/bach-bwv-846","/score/sheet-music/bach-bwv-846/","/score/sheet-music/bach-bwv-846/index","/score/sheet-music/bach-bwv-846/index.html","/score-bach-prelude.html"],"case_sensitive":true}}},
+        {"filter":{"field_name":"eventName","in_list_filter":{"values":["page_view","score_pdf_download_click","score_store_click"],"case_sensitive":true}}},
+        {"not_expression":{"filter":{"field_name":"sessionMedium","in_list_filter":{"values":["qa","internal_validation"],"case_sensitive":true}}}},
+        {"not_expression":{"filter":{"field_name":"sessionSource","in_list_filter":{"values":["codex_setup","release_check"],"case_sensitive":true}}}},
+        {"not_expression":{"filter":{"field_name":"sessionCampaignName","string_filter":{"match_type":2,"value":"studio_release_validation_","case_sensitive":false}}}}
+      ]
+    }
+  },
+  "limit": 10
+}
