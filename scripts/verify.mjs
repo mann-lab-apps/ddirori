@@ -794,7 +794,8 @@ const checkStudioScore = (page, slug, measures) => {
 checkStudioScore(sheet,'bach-bwv-846',35);
 assert(sheet.includes(`<link rel="canonical" href="https://ddirori.com/${sheetPath}">`));
 assert(sheet.includes(`href="${base}/${guidePath}#import-pdf"`));
-assert(sheet.includes(`href="${base}/assets/bach-bwv-846-prelude.pdf" download`));
+assert(sheet.includes(`href="${base}/assets/bach-bwv-846-prelude.pdf" download data-track-early-download`));
+assert(sheet.includes('data-track-file="bach-bwv-846-prelude.pdf"'));
 assert.equal(fs.readFileSync(path.join(dist,'assets/bach-bwv-846-prelude.pdf')).subarray(0,5).toString(), '%PDF-');
 for(const [, {slug,width,height,measures}] of sheetMusic){
  const urlPath = `score/sheet-music/${slug}/`;
