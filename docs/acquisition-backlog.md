@@ -1863,3 +1863,70 @@ App Store Connect MCP로 11/16~28을 요청했으나 Sales and Reports 키 미�
 4. 위 적용 조건을 대조해 설명 후보 한 건을 채택할지 보류할지 결정하고, 근거와 다음 행동 한 가지를 백로그에 남겨줘. 이 점검에서는 운영 문구를 변경하지 않아.
 
 </details>
+
+<a id="score-ctr-crosscheck"></a>
+
+### 12/28 스코어 검색 클릭과 자연 검색 세션 대조
+
+**판단**　제목 55개를 유지한다. 12/18~24 PT의 국내 스코어 웹 검색 CTR은 **0/421 = 0%**다. GA4의 Google 자연 검색 세션 시작 7건도 재현했다. 두 값이 다른 원인은 미확인이다. 7건을 검색 클릭에 더하거나 누락된 클릭으로 처리하지 않는다.
+
+| 2026-12-18~24 PT · 대한민국 | 관찰값 | 대조 결과 |
+| --- | --- | --- |
+| Search Console 확정 웹 · 도메인 전체 | 속성 기준 1,186노출·9클릭, 페이지 기준 총계 1,189노출·9클릭 | 속성 기준 날짜별 7일 합계와 총계 일치. URL별 42행 합계는 430노출·0클릭이다. |
+| Search Console 확정 웹 · 스코어 | 421노출·0클릭 | 날짜별 7일과 URL별 40행 합계 모두 일치. GA4에서 진입이 잡힌 6개 대표 URL에 각각 노출이 있고 클릭은 모두 0건이다. |
+| GA4 · 운영 호스트의 Google 자연 검색 | 세션 시작 9건 | 스코어 7건, 홈 2건, 경로 미지정 0건. 전체 9건의 추천 호스트는 모두 `www.google.com`이었다. |
+| GA4 · 스코어 진입 | 악보 4건, 가이드 2건, 소개 1건 | `page_view` 7회, `first_visit` 7회. 같은 조건에서 바이올린 음계 재생 2회, 악보 계이름 클릭 1회가 잡혔다. |
+| GA4 · 스코어 진입 후 버튼 | `score_pdf_download_click`, `score_store_click` 모두 행 없음 | 이벤트별 조회에도 행이 없었다. 파일 저장 완료와 앱 설치는 미조회다. |
+
+**확인한 범위**
+
+- PT 12/18~24는 KST 12/18 17시 이상, 12/25 17시 미만이다. GA4의 8일 응답에서 12/25 21시 레슨 1건이 빠졌다. KST 달력의 12/18~24로 세어도 스코어는 7건이다. Search Console에서 앞뒤 하루인 12/17과 12/25도 스코어 웹 42회·56회 노출에 각각 0클릭이었다. 첫 미확정일은 12/26 PT였다.
+- 국내 스코어 이미지 검색은 2노출·0클릭이었다. 동영상·뉴스 검색·Discover·Google 뉴스는 각각 0노출·0클릭 행이 반환돼 CTR을 계산하지 않았다. 날짜 경계와 검색 유형으로는 차이가 설명되지 않는다.
+- 운영 호스트로 한정한 웹 검색은 430노출·0클릭이다. 도메인에서 스코어 경로를 제외한 별도 조회는 9노출·0클릭이었다. 전체 속성의 9클릭은 재조회에서도 URL별로 배분할 수 없었다. [Search Analytics API](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)는 모든 행을 보장하지 않는다. 이번 차이의 원인이 행 누락인지도 미확인이다. 도메인 클릭 9건과 GA4 세션 시작 9건의 대응 관계는 알 수 없다.
+- [GA4의 세션 출처](https://support.google.com/analytics/answer/9191807?hl=ko)에는 이전 유입이 반영될 수 있다. 이번 스코어 세션 시작과 페이지 조회의 추천 호스트는 모두 Google이었다. [세션과 검색 클릭의 측정 차이](https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console?hl=ko)를 감안해 재방문·QA·특정 검색 결과에 원인을 돌리지 않는다. 행동은 같은 기간·진입 조건의 합계로만 봤다.
+
+<details>
+<summary>같은 기간을 다시 조회하는 방법</summary>
+
+1. 저장소 루트에서 `uv run scripts/score-title-ctr.py`로 [국내 웹 검색 확정분](score-title-ctr-requests.json)을 읽는다. 이번 재실행에서 기준선 12/11~24 PT는 668노출·0클릭, 실험 기간은 `pending`이었다. 부분 기간은 `searchAnalytics.common`에 PT 시작일·종료일과 `reports.totals`를 적용한다. 도메인 전체는 국가 필터만 남기고 `byProperty`로 별도 조회한다.
+2. 아래 코드를 저장소 루트에서 Python 3.9 이상으로 실행한다. [기존 GA4 요청](score-organic-pdf-sessions-ga4-request.json)의 운영 호스트(`ddirori.com`, `www.ddirori.com`), KR, `google / organic`과 QA 제외 조건을 유지한다. 캠페인 접두사 `studio_release_validation_`, 소스 `codex_setup`·`release_check`, 매체 `qa`·`internal_validation`만 명시적으로 제외한다. 표식 없는 자체 접속은 구분할 수 없다.
+
+```python
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+def request(start, end):
+    pt, kr = ZoneInfo("America/Los_Angeles"), ZoneInfo("Asia/Seoul")
+    lo = datetime.fromisoformat(start).replace(tzinfo=pt).astimezone(kr)
+    hi = (datetime.fromisoformat(end).replace(tzinfo=pt) + timedelta(days=1)).astimezone(kr)
+    q = json.loads(Path("docs/score-organic-pdf-sessions-ga4-request.json").read_text())
+    q.update(date_ranges=[dict(start_date=str(lo.date()), end_date=str(hi.date()))],
+             dimensions=["dateHour", "landingPage", "eventName"], metrics=["eventCount", "sessions"], limit=500)
+    filters = q["dimension_filter"]["and_group"]["expressions"]
+    assert [x["filter"]["field_name"] for x in filters[7:]] == ["landingPage", "pagePath", "eventName"]
+    filters[7]["filter"]["string_filter"]["value"] = "^/score([/-].*)?$"
+    filters[8:] = [{"filter": {"field_name": "eventName", "string_filter": {"match_type": "EXACT", "value": "session_start"}}}]
+    return q, lo.strftime("%Y%m%d%H"), hi.strftime("%Y%m%d%H")
+
+q, start_hour, stop_hour = request("2026-12-18", "2026-12-24")
+print(json.dumps(q), start_hour, stop_hour, sep="\n")
+```
+
+3. 첫 줄 JSON으로 GA4 MCP `run_report`를 호출한다. 응답 시간대가 `Asia/Seoul`이고 전체 행을 받았는지 확인한다. 행이 잘렸으면 나머지 행도 조회한다. 다음 두 줄의 범위 `start_hour <= dateHour < stop_hour`에서 `session_start`의 `eventCount`를 합한다. 이번 요청은 이전 요청과 일치했고 시간 경계는 `2026121817`과 `2026122517`이었다.
+4. 전체 진입은 `landingPage` 필터만 빼고 차원을 `dateHour, landingPage, pageReferrer`로 바꿔 추천 호스트만 집계한다. 경로는 `pageReferrer` 대신 `pagePath`로 별도 대조한다. 스코어 행동은 원래 요청에서 `eventName` 필터만 빼고 `pagePath` 차원을 추가한다. 행 없음·명시적 0·집계 대기·미조회를 구별하고 사용자별로 연결하지 않는다.
+
+</details>
+
+<details>
+<summary>다음 목표모드 프롬프트 · 스코어 제목 실험</summary>
+
+띠로리 스코어의 제목 실험을 아래 순서로 이어가고, 중간 결과 뒤에도 가능한 단계를 계속해줘.
+
+1. 최신 main의 이 기록과 [제목 실험 기준](#score-title-ctr-follow-up)을 읽어줘. 12/30 KST에는 생일 악보와 젓가락 행진곡의 배포 뒤 재수집 여부를 먼저 확인해줘. 실제 검색 결과에 표시된 제목은 별도로 확인해줘.
+2. 2027-01-14 KST 판정 시 1/10 PT까지 확정됐다면 기존 명령으로 12/11~24와 12/28~1/10 PT 국내 스코어 웹 검색을 비교해줘. 총 클릭 ÷ 총 노출로 목표 0.5%를 판정하고, 행 없음·노출 없음·집계 대기·조회 실패 시 판정을 보류해줘.
+3. 네 검색어 묶음을 같은 페이지·기기·비슷한 순위에서 대조해줘. 위 절차로 두 기간의 GA4 세션 시작과 행동도 별도로 확인해줘. 도메인 전체 클릭이나 GA4 세션으로 스코어 CTR을 보정하지 않아.
+4. 제목을 유지할지, [고향의 봄 설명 후보](#hometown-ctr-description)를 다음 실험으로 검토할지 한 가지 결정과 근거를 백로그에 남겨줘. 확정 전에는 재수집 결과만 기록해줘. 운영 문구·태그·앱 변경, 외부 게시, 자동 예약은 하지 않아.
+
+</details>
