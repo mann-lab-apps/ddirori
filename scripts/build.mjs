@@ -75,11 +75,12 @@ for (const release of studioReleases) {
   }
   studioReleasePages.set(`studio-release-${version}`, release);
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-expression-marks','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','studio-releases',...studioReleasePages.keys(),'support','privacy','play-privacy'];
+const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-expression-marks','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','studio-releases',...studioReleasePages.keys(),'support','privacy','play-privacy','score-privacy'];
 const nestedRoutes={
   'studio-releases': 'studio/releases',
   ...Object.fromEntries([...studioReleasePages].map(([name, { version }]) => [name, `studio/releases/${version}`])),
   'play-privacy':'play/privacy',
+  'score-privacy':'score/privacy',
   'play-beta':'play/beta',
   'score-ipad-pdf':'score/guides/ipad-pdf',
   'score-piano-chords':'score/guides/piano-chords',
@@ -122,6 +123,7 @@ const nestedRoutes={
 };
 // Update a route's date when its main content changes, independently of deploys.
 const sitemapLastModified = {
+  'score-privacy': '2026-12-27',
   'studio': latestStudioRelease.date,
   'studio-releases': latestStudioRelease.date,
   ...Object.fromEntries([...studioReleasePages].map(([name, { date }]) => [name, date])),
