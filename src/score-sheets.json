@@ -2,6 +2,7 @@
   "score-o-holy-night": {
     "slug": "o-holy-night",
     "title": "오 거룩한 밤",
+    "searchTitle": "오 거룩한 밤 악보 · 첫 절 피아노 계이름과 무료 PDF",
     "credits": "작곡 아돌프 아당",
     "meter": "4/4",
     "measures": 26,
@@ -18,6 +19,7 @@
   "score-jingle-bells": {
     "slug": "jingle-bells",
     "title": "징글벨",
+    "searchTitle": "징글벨 계이름 악보 · 후렴 듣기와 무료 피아노 PDF",
     "credits": "작곡 제임스 로드 피어폰트",
     "meter": "2/4",
     "description": "징글벨 후렴 17~32마디를 한글 계이름으로 읽고 72 BPM으로 따라 쳐 보세요. 다장조 한 손 피아노 악보와 무료 PDF를 제공합니다.",
@@ -37,6 +39,7 @@
   "score-nabiya": {
     "slug": "nabiya",
     "title": "나비야",
+    "searchTitle": "나비야 피아노 악보 · 계이름 16마디와 무료 PDF",
     "credits": "독일 전래 선율",
     "meter": "2/4",
     "description": "동요 나비야의 솔·미·미부터 마지막 도까지 16마디 한글 계이름을 읽어 보세요. 도부터 솔까지 다섯 음으로 연주하는 한 손 피아노 악보와 무료 PDF를 제공합니다.",
@@ -79,6 +82,7 @@
   "score-twinkle-twinkle": {
     "slug": "twinkle-twinkle",
     "title": "작은별",
+    "searchTitle": "반짝반짝 작은별 악보 · 피아노 계이름과 무료 PDF",
     "credits": "프랑스 전래 선율",
     "meter": "4/4",
     "description": "작은별의 도·도·솔·솔부터 12마디 전체를 한글 계이름으로 읽어 보세요. 다장조 오른손 피아노 악보와 무료 PDF를 제공합니다.",
@@ -95,6 +99,7 @@
   "score-chopsticks": {
     "slug": "chopsticks",
     "title": "젓가락 행진곡",
+    "searchTitle": "젓가락 행진곡 계이름 · 왼손 8마디와 양손 16마디 무료 악보 PDF",
     "credits": "작곡 유페미아 앨런",
     "meter": "3/4",
     "description": "젓가락 행진곡 왼손 악보 첫 8마디를 A4 PDF로 받으세요. 한글 계이름과 60 BPM 기준음으로 연습하고 두 손 16마디 악보도 볼 수 있어요.",
@@ -127,6 +132,7 @@
   "score-canon-in-d": {
     "slug": "canon-in-d",
     "title": "파헬벨 캐논 라장조 첫 구절",
+    "searchTitle": "파헬벨 캐논 악보 · 첫 4마디 계이름과 무료 피아노 PDF",
     "credits": "작곡 요한 파헬벨",
     "catalogGroup": "classical",
     "catalogDetails": "라장조 · 4/4박자 · 오른손 · 한글 계이름",
@@ -154,6 +160,7 @@
   "score-ode-to-joy": {
     "slug": "ode-to-joy",
     "title": "환희의 송가",
+    "searchTitle": "환희의 송가 악보 · 첫 주제 16마디 계이름과 무료 PDF",
     "credits": "작곡 루트비히 판 베토벤",
     "meter": "4/4",
     "measures": 16,
@@ -171,6 +178,7 @@
   "score-fur-elise": {
     "slug": "fur-elise",
     "title": "엘리제를 위하여 첫 구절",
+    "searchTitle": "엘리제를 위하여 쉬운 피아노 악보 · 첫 9마디 계이름과 무료 PDF",
     "credits": "작곡 루트비히 판 베토벤 · WoO 59",
     "catalogGroup": "classical",
     "catalogDetails": "베토벤 · 가단조 · 오른손 · 한글 계이름",
@@ -199,6 +207,7 @@
   "score-silent-night": {
     "slug": "silent-night",
     "title": "고요한 밤 거룩한 밤",
+    "searchTitle": "고요한 밤 거룩한 밤 악보 · 한 손 피아노 계이름과 무료 PDF",
     "credits": "작곡 프란츠 크사버 그루버",
     "meter": "6/8",
     "description": "고요한 밤 거룩한 밤의 솔·라·솔·미부터 12마디를 한글 계이름으로 읽어 보세요. 6/8박자 한 손 피아노 악보와 무료 PDF를 제공합니다.",
@@ -215,6 +224,7 @@
   "score-angels-we-have-heard-on-high": {
     "slug": "angels-we-have-heard-on-high",
     "title": "천사들의 노래가",
+    "searchTitle": "천사들의 노래가 악보 · 첫 절과 글로리아 후렴 계이름 PDF",
     "credits": "프랑스 전래 캐럴",
     "meter": "4/4",
     "measures": 16,
@@ -231,6 +241,7 @@
   "score-joy-to-the-world": {
     "slug": "joy-to-the-world",
     "title": "기쁘다 구주 오셨네",
+    "searchTitle": "기쁘다 구주 오셨네 악보 · 다장조 계이름과 무료 피아노 PDF",
     "credits": "로웰 메이슨 편곡 선율",
     "meter": "2/4",
     "measures": 19,
@@ -247,6 +258,7 @@
   "score-auld-lang-syne": {
     "slug": "auld-lang-syne",
     "title": "올드 랭 사인 (석별의 정)",
+    "searchTitle": "올드 랭 사인(석별의 정) 악보 · 한 절과 후렴 계이름 PDF",
     "credits": "스코틀랜드 전래 선율",
     "catalogDetails": "스코틀랜드 전래 선율 · 한 절과 후렴 · 4/4박자",
     "meter": "4/4",
@@ -265,6 +277,7 @@
   "score-salut-damour": {
     "slug": "salut-damour",
     "title": "사랑의 인사",
+    "searchTitle": "엘가 사랑의 인사 악보 · 첫 주제 16마디 계이름과 무료 PDF",
     "credits": "작곡 에드워드 엘가",
     "meter": "2/4",
     "measures": 16,
@@ -282,6 +295,7 @@
   "score-amazing-grace": {
     "slug": "amazing-grace",
     "title": "어메이징 그레이스",
+    "searchTitle": "어메이징 그레이스 악보 · 한 절 피아노 계이름과 무료 PDF",
     "credits": "미국 전래 선율",
     "meter": "3/4",
     "measures": 15,
@@ -298,6 +312,7 @@
   "score-hometown-spring": {
     "slug": "gohyangui-bom",
     "title": "고향의 봄",
+    "searchTitle": "고향의 봄 악보 계이름 · 한 손 피아노 16마디 무료 PDF",
     "credits": "작곡 홍난파",
     "meter": "4/4",
     "description": "고향의 봄 첫 8마디를 60 BPM으로 듣고 한글 계이름을 보며 따라 쳐 보세요. 다장조 오른손 악보의 계이름 16마디와 무료 피아노 악보 PDF를 제공합니다.",
@@ -323,6 +338,7 @@
   "score-arirang": {
     "slug": "arirang",
     "title": "아리랑",
+    "searchTitle": "아리랑 악보와 계이름 · 후렴 듣기와 무료 피아노 PDF",
     "credits": "한국 민요 · 본조아리랑",
     "meter": "3/4",
     "description": "본조아리랑 후렴 8마디를 60 BPM으로 듣고 솔·솔·라·솔·라부터 따라 쳐 보세요. 16마디의 한글 계이름과 무료 피아노 악보 PDF를 제공합니다.",

@@ -81,7 +81,7 @@ assert.deepEqual(
   [`${base}/${dynamicsPath}#dynamics-listen`,`${base}/${tempoPath}#tempo-compare`,`${base}/${articulationPath}#articulation-listen`],
 );
 assert(expression.includes(`href="${base}/${catalogPath}twinkle-twinkle/#score-practice" data-track-event="score_expression_sheet_click"`));
-assert(catalog.includes('<title>쉬운 피아노 악보 · 무료 PDF와 계이름 | 띠로리</title>'));
+assert(catalog.includes('<title>무료 피아노 악보 PDF 모음 · 초보 연습곡과 한글 계이름 | 띠로리 스코어</title>'));
 const twoHandPractice=catalog.match(/<section aria-labelledby="two-hand-practice">[\s\S]*?<\/section>/)?.[0]??'';
 const catalogPdfs=[...catalog.replace(twoHandPractice,'').matchAll(/href="([^"]+\.pdf)" download data-track-early-download/g)].map(([,href])=>href);
 assert.deepEqual(catalogPdfs.sort(), [
@@ -1011,7 +1011,7 @@ assert.equal(appSchema.offers.price,0);
 assert.equal(appSchema.offers.priceCurrency,'KRW');
 assert(!appSchema.aggregateRating&&!appSchema.review,'Do not invent reviews');
 assert(score.includes(`<meta name="description" content="${appSchema.description}"`),'Description agrees with the app schema');
-assert(score.includes('<title>PDF 악보 뷰어·필기 앱 | 띠로리 스코어</title>'));
+assert(score.includes('<title>아이패드·아이폰 무료 PDF 악보 뷰어와 필기 앱 | 띠로리 스코어</title>'));
 const smallFont=fs.statSync(path.join(dist,'assets/font-subset.woff2')).size;
 assert(smallFont<150*1024,'The primary web font stays below 150 KiB');
 assert(fs.readFileSync(path.join(dist,'styles.css'),'utf8').includes('font-family:DdiroriWeb,Pretendard,system-ui,sans-serif'),'Keep the complete font as a missing-character fallback');
