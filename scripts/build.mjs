@@ -214,6 +214,8 @@ function renderStudioReleases(name) {
 const sheetModelPath=sheet=>path.join(source,'assets','studio-scores',sheet.slug+'.json');
 function renderSheet(name){
   const sheet={musicalKey:'다장조', playingPart:'오른손 선율', previewPart:'한 손', ...sheetMusic[name]};
+  const searchTitle = sheet.searchTitle ?? `${sheet.title} 쉬운 피아노 악보 · 한글 계이름`;
+  sheet.pageTitle = `${searchTitle} | 띠로리 스코어`;
   const practiceNotes=sheet.showPracticeNotes ? renderPracticeNotes(sheet) : '';
   const audioHelp=sheet.practiceAudio?.help ??
     `시작 전에 준비 소리가 ${sheet.practiceAudio?.countIn}박 들려요. 한 박에 4분음표 하나씩 세며 계이름을 따라가 보세요.`;
