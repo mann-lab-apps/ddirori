@@ -1,0 +1,95 @@
+{
+  "siteUrl": "sc-domain:ddirori.com",
+  "searchAnalytics": {
+    "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Addirori.com/searchAnalytics/query",
+    "periodsPT": {
+      "baseline": {
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-24"
+      },
+      "experiment": {
+        "startDate": "2026-12-28",
+        "endDate": "2027-01-10"
+      }
+    },
+    "common": {
+      "type": "web",
+      "dataState": "final",
+      "aggregationType": "byPage",
+      "dimensionFilterGroups": [
+        {
+          "filters": [
+            {
+              "dimension": "country",
+              "operator": "equals",
+              "expression": "kor"
+            },
+            {
+              "dimension": "page",
+              "operator": "includingRegex",
+              "expression": "^https://(www\\.)?ddirori\\.com/score([/-].*)?$"
+            }
+          ]
+        }
+      ]
+    },
+    "reports": {
+      "totals": {
+        "rowLimit": 1
+      },
+      "byDate": {
+        "dimensions": ["date"],
+        "rowLimit": 14
+      },
+      "byDevice": {
+        "dimensions": ["device"]
+      },
+      "byPage": {
+        "dimensions": ["page"],
+        "rowLimit": 25000
+      },
+      "byPageDevice": {
+        "dimensions": ["page", "device"],
+        "rowLimit": 25000
+      },
+      "byQueryDevice": {
+        "dimensions": ["page", "query", "device"],
+        "rowLimit": 25000
+      }
+    },
+    "freshness": {
+      "dataState": "all",
+      "dimensions": ["date"],
+      "rowLimit": 100
+    }
+  },
+  "priorityQueries": [
+    {
+      "page": "https://ddirori.com/score/sheet-music/happy-birthday/",
+      "queryWithoutSpaces": [
+        "생일축하합니다악보"
+      ]
+    },
+    {
+      "page": "https://ddirori.com/score/sheet-music/chopsticks/",
+      "queryWithoutSpaces": [
+        "젓가락행진곡계이름",
+        "젓가락행진곡악보계이름"
+      ]
+    },
+    {
+      "page": "https://ddirori.com/score/sheet-music/gohyangui-bom/",
+      "queryWithoutSpaces": [
+        "고향의봄계이름",
+        "고향의봄악보계이름"
+      ]
+    },
+    {
+      "page": "https://ddirori.com/score/guides/jump-signs/",
+      "queryWithoutSpaces": [
+        "달세뇨뜻",
+        "다카포뜻"
+      ]
+    }
+  ]
+}
