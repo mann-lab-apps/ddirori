@@ -3,10 +3,12 @@
 # dependencies = ["google-auth[requests]>=2,<3", "mcp>=1.26,<2"]
 # ///
 """Read-only Korean web CTR comparison for Score's December title changes."""
+import argparse
 import json
 import os
 import runpy
-from datetime import datetime, timedelta
+from collections import defaultdict
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -41,7 +43,52 @@ def priority(rows):
     return groups
 
 
-def compare(query, today):
+def opportunities(query, dates):
+    """Find zero-click terms whose daily average position reached 10 in both weeks."""
+    report = SEARCH["reports"]["byQueryDevice"]
+    request = {**dates, **report, "dimensions": [*report["dimensions"], "date"]}
+    rows = query(request).get("rows", [])
+    if len(rows) >= report["rowLimit"]:
+        # A truncated result could omit days with clicks.
+        return {"status": "row_limit"}
+
+    groups = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        page, term, device, day = row["keys"]
+        groups[page, "".join(term.split()), device][day].append(row)
+
+    week_two = (date.fromisoformat(dates["startDate"]) + timedelta(days=7)).isoformat()
+    priority_terms = {(item["page"], term) for item in CONFIG["priorityQueries"]
+                      for term in item["queryWithoutSpaces"]}
+    candidates = []
+    for (page, term, device), days in groups.items():
+        total = metrics([r for group in days.values() for r in group])
+        if total["clicks"] or not total["impressions"]:
+            continue
+        # Combine spelling variants before deciding whether a day qualifies.
+        daily = {day: metrics(group) for day, group in days.items()}
+        top = [0, 0]
+        for day, stats in daily.items():
+            if stats["impressions"] and stats["position"] <= 10:
+                top[int(day >= week_two)] += 1
+        if all(top):
+            candidates.append({
+                "page": page, "queryWithoutSpaces": term, "device": device,
+                "priority": (page, term) in priority_terms, "top10DaysByWeek": top,
+                "daysWithImpressions": sum(v["impressions"] > 0 for v in daily.values()),
+                "peakDayImpressions": max(v["impressions"] for v in daily.values()),
+                "impressions": total["impressions"], "clicks": total["clicks"], "position": total["position"],
+            })
+    candidates.sort(key=lambda r: (-sum(r["top10DaysByWeek"]), -r["impressions"],
+                                   r["page"], r["queryWithoutSpaces"], r["device"]))
+    detail = metrics(rows)
+    return {"status": detail["status"], "secondWeekStarted": dates["endDate"] >= week_two,
+            "queryImpressions": detail.get("impressions"), "queryClicks": detail.get("clicks"),
+            "pagesWithRows": len({page for page, _, _ in groups}), "combinations": len(groups),
+            "candidates": candidates}
+
+
+def compare(query, today, *, scan=False):
     recent = {"startDate": (today - timedelta(days=13)).isoformat(), "endDate": today.isoformat()}
     fresh = query({**recent, **SEARCH["freshness"]})
     metadata = fresh.get("metadata", {})
@@ -54,20 +101,35 @@ def compare(query, today):
             boundary = (datetime.fromisoformat(last).date() + timedelta(days=1)).isoformat()
 
     result = {"todayPT": today.isoformat(), "unconfirmedFromPT": boundary, "targetCTR": CTR_TARGET}
+    cutoff = min(today.isoformat(), boundary) if boundary else None
     for key, dates in SEARCH["periodsPT"].items():
-        if today.isoformat() <= dates["endDate"] or not boundary or dates["endDate"] >= boundary:
+        pending = not cutoff or dates["endDate"] >= cutoff
+        if pending:
             result[key] = {**dates, "status": "pending"}
-            continue
+            if not scan or not cutoff or dates["startDate"] >= cutoff:
+                continue
+            dates = {**dates, "endDate": (date.fromisoformat(cutoff) - timedelta(days=1)).isoformat()}
         rows = {name: query({**dates, **report}).get("rows", [])
-                for name, report in SEARCH["reports"].items()}
+                for name, report in SEARCH["reports"].items()
+                if not scan or name in ("totals", "byQueryDevice")}
         total = metrics(rows.pop("totals"))
-        if key == "experiment" and total["status"] == "reported":
+        if not pending and key == "experiment" and total["status"] == "reported":
             total["meetsTarget"] = total["ctr"] >= CTR_TARGET
-        result[key] = {**dates, **total, "priority": priority(rows.pop("byQueryDevice")), **rows}
+        report = {**dates, **total, "priority": priority(rows.pop("byQueryDevice")), **rows}
+        if scan:
+            report["opportunities"] = opportunities(query, dates)
+        if pending:
+            result[key]["confirmed"] = report
+        else:
+            result[key] = report
     return result
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--opportunities", action="store_true",
+                        help="Show confirmed progress and recurring zero-click queries by page and device")
+    args = parser.parse_args()
     api = runpy.run_path(str(HERE / "search-console-mcp.py"))
     url = api["SITE_API"] + "/searchAnalytics/query"
     if CONFIG["siteUrl"] != api["SITE"] or SEARCH["url"] != url:
@@ -80,8 +142,8 @@ def main():
         def query(body):
             return api["read_json"](session, "POST", url, json={**SEARCH["common"], **body})
 
-        print(json.dumps(compare(query, datetime.now(ZoneInfo("America/Los_Angeles")).date()),
-                         ensure_ascii=False, indent=2))
+        today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+        print(json.dumps(compare(query, today, scan=args.opportunities), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
