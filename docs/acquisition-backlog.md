@@ -2130,3 +2130,41 @@ print(json.dumps(q), start_hour, stop_hour, sep="\n")
 4. 관찰값과 다음 결정 하나만 백로그에 남겨줘. 2026-12-28~2027-01-10 PT 전체가 확정되면 1/14 KST에 검색어 필터 없는 국내 웹 총 클릭 ÷ 총 노출로 0.5% 달성 여부를 판정해줘. 미달하면 [고향의 봄 적용 조건](#hometown-ctr-description)을 먼저 검토해줘. 운영 변경·배포·외부 게시·예약은 하지 않아.
 
 </details>
+
+<a id="score-ctr-coverage"></a>
+
+### 12/29 검색 제목 재수집 점검 범위
+
+**결정**　12/30 KST에는 우선 6개에서 배포 후 재수집이 보이지 않아도 나머지 49개를 이어서 한 번 확인한다. 나머지 페이지에 [기준선](#score-title-ctr-check) 노출의 55.7%가 있다. 조표 가이드 하나만 해도 47회로 무료 악보 목록과 같았다.
+
+| 범위 | URL | 12/11~24 PT 국내 Google 웹 노출 | 노출 비중 | 기준선 행 없음 |
+| --- | ---: | ---: | ---: | ---: |
+| 생일 악보·젓가락 행진곡·다카포와 달세뇨·무료 악보 목록·고향의 봄·엘리제를 위하여 | 6 | 296 | 44.3% | 0 |
+| 나머지 | 49 | 372 | 55.7% | 12 |
+| 전체 | 55 | 668 | 100% | 12 |
+
+[12/29 검사 기록](#score-ctr-crawl-dec29)을 재생했다. 48개는 배포 전 크롤링이 마지막이었고, 7개는 시각이 없었다. 재수집을 확인한 페이지의 기준선 노출 합계는 0/668회였다. 이 비중은 과거 노출이 많았던 페이지까지 재수집했는지 보여준다. 새 제목이 실제 표시된 횟수나 제목 변경 후의 CTR은 알 수 없다. 새 URL 검사와 실적 조회, 배포, 예약은 하지 않았다.
+
+**[읽기 전용 명령](../scripts/score-title-crawl.py)**　`crawl.after`는 [각 배포 시각](#score-titles-ctr)보다 마지막 크롤링이 늦은 페이지다. 그중 색인·Google 대표 URL 일치·가져오기 성공·수집 및 색인 허용을 모두 확인한 범위가 `eligible`이다. 합계는 각 범위에 속한 URL의 기준선 노출을 사용한다. `unchecked`는 미조회, `failed`는 요청 실패, `missing_time`은 시각 미확인, `same_time`은 배포와 같은 시각이다.
+
+`firstObservedAt`은 배포 후 크롤링을 처음 확인한 **조회 시각**이다. `earliestEligibleCrawl`은 조건을 충족한 [Google 검사 응답](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult)에서 본 가장 이른 크롤링 시각이다. 실제 최초 재수집 시각은 미확인이다. 현재도 조건을 충족하면 그 크롤링의 PT 다음 날을 페이지별 관찰 시작 후보 `observeFromPT`로 표시한다. [검색에 표시된 제목](https://developers.google.com/search/docs/appearance/title-link?hl=ko)은 별도 근거가 필요하다. 전체 CTR 판정 기간은 유지한다.
+
+**검증**　실제 저장 응답 55개를 기존 CSV와 대조했다. 모의 응답으로 우선 6개 검사 뒤 49개만 추가 조회하는 동작과 저장 결과 재생을 확인했다. [신규 테스트](../scripts/test-score-title-crawl.py) 4개와 기존 CTR 테스트 3개가 통과했다.
+
+<details>
+<summary>12/30 KST부터 실행할 목표모드 프롬프트</summary>
+
+최신 main과 [이전 비교](#score-ctr-chopsticks)를 읽고 다음 네 슬라이스를 연속 실행해줘.
+
+1. 12/30 KST부터 아래 명령으로 6개를 먼저 확인한 뒤 55개까지 이어서 검사해줘. `baseline`은 로컬 `in-c/deployment/output/clef/score-ctr-crawl-20261229.*/title-crawl.csv`이고 `out`은 새 QA 증거 폴더의 절대 경로야. 공통 QA 실행기 안에서 ddirori 루트로 이동해 실행해줘. 이후 점검에는 직전 전체 보고서를 첫 명령의 `--previous`에도 넘겨줘.
+
+```sh
+uv run scripts/score-title-crawl.py --baseline "$baseline" --live focus > "$out/focus-report.json"
+uv run scripts/score-title-crawl.py --baseline "$baseline" --live all --previous "$out/focus-report.json" > "$out/full-report.json"
+```
+
+2. `crawl.after`와 `eligible`의 URL 수와 기준선 노출 합계를 각각 55개·668회와 비교해줘. [제목 표시 여부](#score-ctr-crawl-dec29)는 따로 기록해줘. 미조회·실패·시각 미확인과 기준선 행 없음은 구분해줘.
+3. `uv run scripts/score-title-ctr.py --opportunities`로 확정 경계를 확인하고 [기존 비교 조건](#score-ctr-opportunities)을 이어가 줘. 12/28 PT가 확정됐으면 당일 전체·다카포 가이드·무료 목록을 잠정 60·35·3노출과 각각 0클릭에 대조해줘. 12/27은 제외하고 [GA4](#score-ctr-crosscheck)는 진입 페이지와 실제 음원·PDF·스토어 클릭 페이지를 구별해줘.
+4. 관찰값과 다음 결정 하나를 백로그에 남겨줘. 2026-12-28~2027-01-10 PT 전체가 확정되면 1/14 KST에 국내 웹 총 클릭 ÷ 총 노출로 0.5% 달성 여부를 판정해줘. 미달하면 [고향의 봄 적용 조건](#hometown-ctr-description)을 먼저 확인해줘. 운영 변경·배포·예약·외부 게시 없이 진행해줘.
+
+</details>
