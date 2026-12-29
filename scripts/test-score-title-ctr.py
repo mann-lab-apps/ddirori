@@ -39,6 +39,61 @@ class TestScoreCTR(unittest.TestCase):
         self.assertFalse(first["opportunities"]["secondWeekStarted"])
         self.assertEqual(self.report("2027-01-11", [], today=date(2027, 1, 10))["status"], "pending")
 
+    def test_first_day_waits_for_confirmation_and_pt_day_end(self):
+        day = period["startDate"]
+        for boundary, today in [(None, date(2026, 12, 30)), (day, date(2026, 12, 30)),
+                                ("2026-12-29", date(2026, 12, 28))]:
+            def query(body):
+                if body.get("dataState") == "all":
+                    return {"metadata": {"firstIncompleteDate": boundary}}
+                self.assertNotEqual(body["startDate"], day)
+                return {}
+
+            result = ctr["compare"](query, today, scan=True, first_day=True)
+            self.assertEqual(result["firstDay"]["status"], "pending")
+            self.assertNotIn("confirmed", result["experiment"])
+
+    def test_first_day_keeps_totals_page_and_exact_query_distinct(self):
+        target = ctr["CONFIG"]["firstDaySnapshot"]["query"]
+        url, term = target["page"], "엘리제를 위하여 피아노 쉬운 악보"
+        def hit(keys, views, clicks):
+            return {"keys": keys, "impressions": views, "clicks": clicks, "position": 7}
+
+        def query(body):
+            self.assertEqual(body["startDate"], period["startDate"])
+            self.assertEqual(body["endDate"], body["startDate"])
+            return {"rows": {
+                (): [hit([], 71, 2)],
+                ("page",): [hit([url], 3, 1)],
+                ("page", "query", "device"): [
+                    hit([url, term, "DESKTOP"], 1, 0),
+                    hit([url, term.replace(" ", ""), "DESKTOP"], 1, 0),
+                    hit([url, term, "MOBILE"], 1, 1),
+                    hit([page, term, "DESKTOP"], 1, 1),
+                    hit([page, "고향의 봄 계이름", "MOBILE"], 2, 0),
+                ],
+            }[tuple(body.get("dimensions", []))]}
+
+        result = ctr["first_day_comparison"](query, "2026-12-31")
+        self.assertEqual(result["totals"]["delta"], {"impressions": 4, "clicks": 1})
+        self.assertEqual(result["byPage"][url]["delta"], {"impressions": 2, "clicks": 0})
+        self.assertEqual(result["query"]["delta"], {"impressions": 1, "clicks": -1})
+        self.assertEqual(result["priority"][page]["MOBILE"]["impressions"], 2)
+        self.assertNotIn("meetsTarget", result)
+
+    def test_first_day_missing_rows_are_not_zero(self):
+        for rows, status in [([], "no_rows"), ([row("2026-12-28", 0)], "no_impressions")]:
+            def query(body):
+                return {"rows": rows if "dimensions" not in body else []}
+
+            result = ctr["first_day_comparison"](query, "2026-12-29")
+            self.assertEqual(result["status"], status)
+            self.assertEqual(result["query"]["final"], {"status": "no_rows"})
+            self.assertIsNone(result["query"]["delta"])
+            self.assertTrue(all(p["delta"] is None for p in result["byPage"].values()))
+            self.assertEqual(result["totals"]["delta"],
+                             {"impressions": -67, "clicks": -1} if rows else None)
+
     def test_final_uses_unfiltered_totals_even_without_queries(self):
         for rows, status in [([], "no_rows"), ([row("2027-01-10", 0)], "no_impressions")]:
             result = self.report("2027-01-11", rows)

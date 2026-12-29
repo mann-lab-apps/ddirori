@@ -63,6 +63,22 @@
       "rowLimit": 100
     }
   },
+  "firstDaySnapshot": {
+    "datePT": "2026-12-28",
+    "asOf": "2026-12-30T07:41:11+09:00",
+    "totals": {"impressions": 67, "clicks": 1},
+    "byPage": {
+      "https://ddirori.com/score/guides/jump-signs/": {"impressions": 37, "clicks": 0},
+      "https://ddirori.com/score/sheet-music/": {"impressions": 4, "clicks": 0},
+      "https://ddirori.com/score/sheet-music/fur-elise/": {"impressions": 1, "clicks": 1}
+    },
+    "query": {
+      "page": "https://ddirori.com/score/sheet-music/fur-elise/",
+      "queryWithoutSpaces": "엘리제를위하여피아노쉬운악보",
+      "device": "DESKTOP",
+      "metrics": {"impressions": 1, "clicks": 1}
+    }
+  },
   "priorityQueries": [
     {
       "page": "https://ddirori.com/score/sheet-music/happy-birthday/",

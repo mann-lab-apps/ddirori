@@ -88,7 +88,46 @@ def opportunities(query, dates):
             "candidates": candidates}
 
 
-def compare(query, today, *, scan=False):
+def first_day_comparison(query, cutoff):
+    """Compare the frozen provisional snapshot only once that PT day is final."""
+    snapshot = CONFIG["firstDaySnapshot"]
+    day = snapshot["datePT"]
+    if day != SEARCH["periodsPT"]["experiment"]["startDate"]:
+        raise ValueError("First-day snapshot is for a different experiment")
+    result = {"datePT": day, "snapshotAsOf": snapshot["asOf"]}
+    if not cutoff or day >= cutoff:
+        return {**result, "status": "pending"}
+
+    reports = {}
+    for name in ("totals", "byPage", "byQueryDevice"):
+        spec = SEARCH["reports"][name]
+        rows = query({"startDate": day, "endDate": day, **spec}).get("rows", [])
+        if name != "totals" and len(rows) >= spec["rowLimit"]:
+            return {**result, "status": "row_limit", "report": name}
+        reports[name] = rows
+
+    def change(before, rows):
+        final = metrics(rows)
+        delta = None if not rows else {k: final[k] - before[k] for k in ("impressions", "clicks")}
+        return {"provisional": before, "final": final, "delta": delta}
+
+    target = snapshot["query"].copy()
+    provisional = target.pop("metrics")
+    terms = reports["byQueryDevice"]
+    matched = [r for r in terms if r["keys"][0] == target["page"]
+               and "".join(r["keys"][1].split()) == target["queryWithoutSpaces"]
+               and r["keys"][2] == target["device"]]
+    totals = change(snapshot["totals"], reports["totals"])
+    return {
+        **result, "status": totals["final"]["status"], "totals": totals,
+        "byPage": {page: change(before, [r for r in reports["byPage"] if r["keys"] == [page]])
+                   for page, before in snapshot["byPage"].items()},
+        "query": {**target, **change(provisional, matched)},
+        "priority": priority(terms),
+    }
+
+
+def compare(query, today, *, scan=False, first_day=False):
     recent = {"startDate": (today - timedelta(days=13)).isoformat(), "endDate": today.isoformat()}
     fresh = query({**recent, **SEARCH["freshness"]})
     metadata = fresh.get("metadata", {})
@@ -102,6 +141,8 @@ def compare(query, today, *, scan=False):
 
     result = {"todayPT": today.isoformat(), "unconfirmedFromPT": boundary, "targetCTR": CTR_TARGET}
     cutoff = min(today.isoformat(), boundary) if boundary else None
+    if first_day:
+        result["firstDay"] = first_day_comparison(query, cutoff)
     for key, dates in SEARCH["periodsPT"].items():
         pending = not cutoff or dates["endDate"] >= cutoff
         if pending:
@@ -129,6 +170,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--opportunities", action="store_true",
                         help="Show confirmed progress and recurring zero-click queries by page and device")
+    parser.add_argument("--first-day", action="store_true",
+                        help="Compare final opening-day results with the Dec 30 provisional snapshot")
     args = parser.parse_args()
     api = runpy.run_path(str(HERE / "search-console-mcp.py"))
     url = api["SITE_API"] + "/searchAnalytics/query"
@@ -139,11 +182,19 @@ def main():
         os.environ.get("GOOGLE_APPLICATION_CREDENTIALS") or default, scopes=[api["SCOPE"]]
     )
     with api["AuthorizedSession"](credentials, refresh_timeout=12) as session:
+        # When only day one is final, the progress report asks for the same rows.
+        responses = {}
+
         def query(body):
-            return api["read_json"](session, "POST", url, json={**SEARCH["common"], **body})
+            request = {**SEARCH["common"], **body}
+            key = json.dumps(request, sort_keys=True)
+            if key not in responses:
+                responses[key] = api["read_json"](session, "POST", url, json=request)
+            return responses[key]
 
         today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
-        print(json.dumps(compare(query, today, scan=args.opportunities), ensure_ascii=False, indent=2))
+        report = compare(query, today, scan=args.opportunities, first_day=args.first_day)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
