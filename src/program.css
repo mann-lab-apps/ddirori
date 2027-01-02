@@ -31,8 +31,9 @@
 .recital-controls svg {width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .recital figcaption {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:16px 4px 0;color:var(--muted);font-weight:560;font-variant-numeric:tabular-nums}
 .recital .text-link {font-size:inherit}
-.leaflet-example {display:flex;width:100%;justify-content:center;align-items:center;gap:10px;background:var(--selection);color:var(--action);border-radius:14px;font-weight:650;margin-top:10px;padding:14px 8px;font-size:16px}
-.leaflet-example:hover {color:var(--action-hover);text-decoration:underline}
+.fold-examples {display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.fold-examples a {display:flex;justify-content:center;align-items:center;gap:8px;background:var(--selection);color:var(--action);border-radius:14px;font-weight:650;margin-top:10px;padding:14px 8px;font-size:16px}
+.fold-examples a:hover {color:var(--action-hover);text-decoration:underline}
 
 .program-instructions {background:#f5f9fc}
 .program-steps,.program-help {padding-block:clamp(68px,7.5vw,112px)}
@@ -171,3 +172,6 @@
   .design-picker:not([hidden]) {gap:4px}
   .design-picker button {text-wrap:balance}
 }
+
+@media(max-width:520px){.fold-examples a {font-size:14px;gap:5px}.fold-examples svg {width:17px}}
+@media(max-width:365px){.fold-examples svg {display:none}}

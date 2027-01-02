@@ -9,6 +9,7 @@ const root = new URL('./', page.src);
 const picker = document.querySelector('.design-picker');
 const download = document.querySelector('[data-program-event="sample_pdf"]');
 const demo = document.querySelector('[data-program-event="try"]');
+const half = document.querySelector('.half-example');
 const leaflet = document.querySelector('.leaflet-example');
 const open = document.querySelectorAll('[data-program-event="open"]');
 let folder = root;
@@ -37,6 +38,7 @@ for(const button of picker.querySelectorAll('button')){
     download.href=new URL('recital.pdf',folder).href;
     download.download='봄을 연주하다 - '+selected+'.pdf';
     demo.hash=theme==='piano'?'sample':'sample-'+theme;
+    half.hash='sample-'+theme+'-b4half';
     leaflet.hash='sample-'+theme+'-leaflet';
     for(const link of open)link.hash=theme==='piano'?'':'style-'+theme;
     show(0);

@@ -99,6 +99,7 @@ async function desktop(browser){
     const folder='program/sample/'+theme+'/';
     check(theme+' selected cover',await img.evaluate(i=>i.currentSrc)===site(folder+'page-1.webp'));
     check(theme+' example',await page.locator('.program-actions .outline').evaluate(a=>a.href)===site('program/editor/#sample-'+theme));
+    check(theme+' half fold',await page.locator('.half-example').evaluate(a=>a.href)===site('program/editor/#sample-'+theme+'-b4half'));
     check(theme+' folded example',await page.locator('.leaflet-example').evaluate(a=>a.href)===site('program/editor/#sample-'+theme+'-leaflet'));
     check(theme+' editor',await page.locator('[data-program-event="open"]').evaluateAll((links,href)=>links.every(a=>a.href===href),site('program/editor/#style-'+theme)));
     await click(page,'다음 쪽');
@@ -189,6 +190,31 @@ async function desktop(browser){
   check('cover, 29 pieces and pause',sides[0].includes('봄을 연주하다') && pieces===recital &&
     /조이솔[\s\S]*인터미션[\s\S]*15분[\s\S]*서연우/.test(sides[1]));
   await fold.close();
+  const half=await open(browser);
+  await half.goto(site('program/'));
+  await half.locator('.half-example').click();
+  await ready(half);
+  await shot(half,'half-outside');
+  await click(half,'2면 순서 1');
+  await ready(half,2);
+  check('B4 first half',await half.locator('.row-open').count()===14);
+  await half.locator('.guide-toggle input').check();
+  await shot(half,'half-inside');
+  await download(half,()=>click(half,'PDF 다운로드'),'b4half.pdf');
+  const spread=execFileSync('pdfinfo',[file('b4half.pdf')],{encoding:'utf8'});
+  const [,bw,bh]=spread.match(/Page size:\s+([\d.]+) x ([\d.]+) pts/);
+  check('B4 duplex',/Pages:\s+2\b/.test(spread)&&Math.abs(+bw*25.4/72-364)<0.01&&Math.abs(+bh*25.4/72-257)<0.01);
+  const inside=execFileSync('pdftotext',['-raw',file('b4half.pdf'),'-'],{encoding:'utf8'}).split('\f')[1].replace(/\s/g,'');
+  check('B4 29 pieces and break',inside.replace(/Program[12]부|Intermission인터미션·15분/g,'')===recital&&inside.includes('15분Program2부'));
+  await click(half,'3면 순서 2 편집');
+  check('B4 second half',await half.locator('.row-open').count()===15);
+  await half.getByLabel('첫 곡',{exact:true}).selectOption('13');
+  await ready(half,2);
+  check('manual first song',await half.locator('.row-open').count()===16);
+  await click(half,'자동 배치로 복원');
+  await ready(half,2);
+  check('restore balance',await half.locator('.row-open').count()===15);
+  await half.close();
 }
 async function mobile(browser){
   const page=await open(browser,true);
@@ -211,7 +237,7 @@ async function mobile(browser){
   await shot(page,'mobile-editor');
   check('mobile preview no analytics',await page.evaluate(()=>!window.gtag));
   await click(page,'편집');
-  await click(page,'A4 3단');
+  await click(page,'3단 리플렛');
   await click(page,'미리보기');
   await ready(page,2);
   await fits(page,'mobile three-panel program');
