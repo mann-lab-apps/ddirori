@@ -93,26 +93,46 @@ async function desktop(browser){
     check('published '+ext+' matches source',fs.readFileSync(file(name)).equals(fs.readFileSync('src/program/sample/'+name)));
   }
   checkPDF('recital.pdf',/01\s+작은 별 변주곡 중 주제\s+한지우/);
+  for (const theme of ['garden','rhythm','moon']) {
+    await page.locator('button[data-design="'+theme+'"]').first().click();
+    await img.evaluate(i=>i.decode());
+    const folder='program/sample/'+theme+'/';
+    check(theme+' selected cover',await img.evaluate(i=>i.currentSrc)===site(folder+'page-1.webp'));
+    check(theme+' example',await page.locator('.program-actions .outline').evaluate(a=>a.href)===site('program/editor/#sample-'+theme));
+    check(theme+' editor',await page.locator('[data-program-event="open"]').evaluateAll((links,href)=>links.every(a=>a.href===href),site('program/editor/#style-'+theme)));
+    await click(page,'다음 쪽');
+    await click(page,'다음 쪽');
+    await img.evaluate(i=>i.decode());
+    check(theme+' intermission page',await img.evaluate(i=>i.currentSrc)===site(folder+'page-3.webp'));
+    const filename='sample-'+theme+'.pdf';
+    await download(page,()=>page.locator('[data-program-event="sample_pdf"]').click(),filename);
+    check(theme+' published PDF matches gallery',fs.readFileSync(file(filename)).equals(fs.readFileSync('src/'+folder+'recital.pdf')));
+  }
   await page.locator('.program-actions .primary').click();
-  await page.waitForURL(site('program/editor/'));
+  await page.waitForURL(site('program/editor/#style-moon'));
   await page.locator('.welcome').waitFor();
   await shot(page,'start');
   check('deferred print fonts',!await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('.ttf'))));
   await page.locator('input[type=file]').setInputFiles(file('recital.xlsx'));
   await click(page,'가져오기 (29개)');
   await ready(page);
+  check('chosen design kept on XLSX import',await page.getByRole('button',{name:'달빛 무대'}).getAttribute('aria-pressed')==='true');
   check('loaded 29 from Excel',await page.locator('.entry').count()===29);
   await click(page,'1번 아래로');
   await download(page,()=>click(page,'PDF 다운로드'),'reordered.pdf');
   checkPDF('reordered.pdf',/01\s+뻐꾸기\s+김서아[\s\S]*02\s+작은 별 변주곡 중 주제\s+한지우/);
   await page.close();
   const paste=await open(browser);
-  await paste.goto(site('program/editor/'));
+  await paste.goto(site('program/'));
+  await click(paste,'리듬 포스터');
+  await paste.locator('.program-actions .primary').click();
+  await paste.waitForURL(site('program/editor/#style-rhythm'));
   await click(paste,'표 붙여넣기');
   await paste.getByLabel('복사한 표').fill('연주자\t곡명\n조이안 · 조이솔\t봄의 노래\n한지우\t작은 별');
   await click(paste,'열 확인');
   await click(paste,'가져오기 (2개)');
   await ready(paste);
+  check('chosen design kept on paste',await paste.getByRole('button',{name:'리듬 포스터'}).getAttribute('aria-pressed')==='true');
   await download(paste,()=>click(paste,'PDF 다운로드'),'paste.pdf');
   checkPDF('paste.pdf',/01\s+봄의 노래\s+조이안 · 조이솔/);
   await paste.close();

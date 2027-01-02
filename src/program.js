@@ -5,15 +5,40 @@ const label = document.querySelector('.recital-label');
 const controls = stage.querySelector('.recital-controls');
 const names = ['표지', '1부', '1부', '2부', '2부'];
 const cover = page.alt;
-const source = index => page.src.replace(/page-\d+\.webp$/, 'page-' + (index + 1) + '.webp');
+const root = new URL('./', page.src);
+const picker = document.querySelector('.design-picker');
+const download = document.querySelector('[data-program-event="sample_pdf"]');
+const demo = document.querySelector('[data-program-event="try"]');
+const open = document.querySelectorAll('[data-program-event="open"]');
+let folder = root;
+let selected = '푸른 건반';
 let index = 0;
-function turn(by) {
-  window.dispatchEvent(new CustomEvent('program-action',{detail:'turn'}));
-  index = (index + by + names.length) % names.length;
+const source = n => new URL('page-' + (n + 1) + '.webp',folder).href;
+function show(n) {
+  index = (n + names.length) % names.length;
   page.src = source(index);
-  page.alt = index ? '봄을 연주하다 ' + names[index] + ' 연주 순서, ' + (index + 1) + '쪽' : cover;
+  page.alt = selected+' · '+(index ? '봄을 연주하다 ' + names[index] + ' 연주 순서, ' + (index + 1) + '쪽' : cover);
   back.src = source((index + 1) % names.length);
   label.textContent = names[index] + ' · ' + (index + 1) + ' / ' + names.length;
+}
+function turn(by) {
+  window.dispatchEvent(new CustomEvent('program-action',{detail:'turn'}));
+  show(index+by);
+}
+picker.hidden=false;
+for(const button of picker.querySelectorAll('button')){
+  button.addEventListener('click',()=>{
+    const theme=button.dataset.design;
+    for(const option of picker.querySelectorAll('button'))option.setAttribute('aria-pressed',String(option===button));
+    selected=button.textContent.trim();
+    stage.dataset.design=theme;
+    folder=new URL('./',button.querySelector('img').src);
+    download.href=new URL('recital.pdf',folder).href;
+    download.download='봄을 연주하다 - '+selected+'.pdf';
+    demo.hash=theme==='piano'?'sample':'sample-'+theme;
+    for(const link of open)link.hash=theme==='piano'?'':'style-'+theme;
+    show(0);
+  });
 }
 controls.hidden = false;
 controls.firstElementChild.addEventListener('click', () => turn(-1));

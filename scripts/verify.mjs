@@ -83,6 +83,11 @@ assert(program.includes('href="'+base+'/program/sample/recital.pdf"'));
 assert(program.includes('href="'+base+'/program/sample/recital.xlsx"'));
 assert(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8').includes('<loc>https://ddirori.com/program/</loc>'));
 for(let n=1;n<=5;n++) assert(fs.existsSync(path.join(dist,'program/sample/page-'+n+'.webp')));
+for(const design of ['garden','moon','rhythm']){
+ assert(program.includes('data-design="'+design+'"'));
+ for(const file of ['recital.pdf',...Array.from({length:5},(_,i)=>'page-'+(i+1)+'.webp')])
+   assert(fs.existsSync(path.join(dist,'program/sample',design,file)));
+}
 assert(editorHtml.includes("connect-src 'self'") && editorHtml.includes("script-src 'self';"));
 assert(!/analytics|googletag|main\.js|https?:\/\//i.test(editorHtml));
 for (const [,file] of editorHtml.matchAll(/(?:src|href)="([^"]+)"/g)) {

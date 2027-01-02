@@ -13,7 +13,7 @@ const stage = join(process.env.QA_SCRATCH_DIR, 'program');
 if (existsSync(stage)) throw Error('Use a fresh QA runtime');
 runTool('shasum', ['-a','256','-sc','SHA256SUMS'], run);
 if (!read(join(run, 'pdf-check.txt')).includes('recital | 5쪽 | 29개 순서 일치')) throw Error('Expected the 30-student sample');
-for (const file of ['src/sample.ts','src/pdf.ts','src/layout.ts','src/art.ts','src/fonts.ts','src/model.ts']) {
+for (const file of ['src/sample.ts','src/pdf.ts','src/layout.ts','src/art.ts','src/fonts.ts','src/model.ts','src/themes.ts','src/sections.ts','src/main.tsx','src/Editor.tsx','src/BookSettings.tsx']) {
   const sha = createHash('sha256').update(readFileSync(join(app, file))).digest('hex');
   if (!read(join(run, 'source.sha256')).includes(sha+'  '+file)) throw Error('Repeat the app QA after changing '+file);
 }
@@ -41,8 +41,17 @@ for (const name of ['THIRD-PARTY-LICENSES.md','FONT-LICENSES.txt']) {
 }
 mkdirSync(sample);
 for(const file of ['recital.pdf','recital.xlsx']) cpSync(join(run,file),join(sample,file));
-for(let i=1;i<=5;i++){
-  runTool('cwebp',['-quiet','-lossless','-z','7',join(run,'sample-pages','page-'+i+'.png'),'-o',join(sample,'page-'+i+'.webp')], app);
+for(const theme of ['piano','garden','moon','rhythm']){
+  const folder=theme==='piano'?sample:join(sample,theme);
+  const sourcePages=theme==='piano'?'sample-pages':theme+'-pages';
+  if (theme!=='piano') {
+    if(!read(join(run,'pdf-check.txt')).includes(theme+' | 5쪽 | 29개 순서 일치')) throw Error('Verify '+theme);
+    mkdirSync(folder);
+    cpSync(join(run,theme+'.pdf'),join(folder,'recital.pdf'));
+  }
+  for(let i=1;i<=5;i++){
+    runTool('cwebp',['-quiet','-lossless','-z','7',join(run,sourcePages,'page-'+i+'.png'),'-o',join(folder,'page-'+i+'.webp')],app);
+  }
 }
 for (const dir of ['sample','editor']) {
   const target=join(destination,dir);

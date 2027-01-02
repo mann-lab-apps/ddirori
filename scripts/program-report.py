@@ -164,7 +164,7 @@ section,.stat{background:white;padding:24px;border-radius:20px;border:1px solid 
             name='program_'+k
             values.append([title]+[fmt(rows.get(name,{}).get(m)) for m in METRICS]+[fmt(now.get(name,{}).get('eventCount'))])
         parts.append('<h3>'+group+'</h3>'+table(['행동','사용자','세션','횟수','실시간'],values))
-    parts.append('<p>가져온 표에는 샘플 파일을 다시 연 경우도 포함됩니다. ‘예시로 시작’에서 요청한 PDF는 따로 셉니다. 재요청은 다운로드 뒤 수정하고 다시 요청한 횟수로 전체 요청에도 포함됩니다. 파일 저장·인쇄나 결제 완료를 의미하지 않습니다.</p><p>단계별 사용자는 중복될 수 있습니다. AI 서비스 링크는 식별 가능한 추천 도메인과 일부 출처 표지만 집계하며 검색 답변에 인용된 전체 횟수는 알 수 없습니다.</p></section>')
+    parts.append('<p>가져온 표에는 샘플 파일을 다시 연 경우도 포함됩니다. ‘예시로 시작’에서 요청한 PDF는 따로 셉니다. 재요청은 다운로드 뒤 수정하고 다시 요청한 횟수로 전체 요청에도 포함됩니다. 실제로 파일을 저장하거나 인쇄했는지는 알 수 없습니다.</p><p>단계별 사용자는 중복될 수 있습니다. AI 서비스 링크는 식별 가능한 추천 도메인과 일부 출처 표지만 집계하며 검색 답변에 인용된 전체 횟수는 알 수 없습니다.</p></section>')
     parts.append('<section id="traffic"><h2>날짜와 기기</h2>')
     for key,label in [('devices','기기'),('daily','날짜')]:
         items=ga.get(key,{}).get('rows',{})

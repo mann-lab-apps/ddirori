@@ -11,7 +11,7 @@ try {
   await page.addStyleTag({content:`
     body {background:#dff3ff}
     .site-header, .site-footer, .program-instructions, .program-help, .program-actions, .program-local,
-    .recital-controls, .recital figcaption {display:none !important}
+    .design-picker, .recital-controls, .recital figcaption {display:none !important}
     .program-hero {padding:0;width:100%;height:630px;gap:0;grid-template-columns:56% 44%;
       background:linear-gradient(110deg,#f6fbff,#c1e5ff)}
     .program-copy {padding:0 0 0 80px;position:relative;z-index:1}
