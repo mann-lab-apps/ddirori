@@ -134,9 +134,9 @@
   .program-guide .guide-art img {margin-top:10%}
 }
 
-.design-picker:not([hidden]) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:430px;gap:10px;margin-top:26px}
+.design-picker:not([hidden]) {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:510px;gap:8px;margin-top:21px}
 .design-picker button {cursor:pointer;font-weight:600;font-size:14px;letter-spacing:-.03em;line-height:1.35;word-break:keep-all;padding:10px 2px 8px;border:2px solid transparent;background:#f5f7fa;border-radius:12px}
-.design-picker img {width:48px;aspect-ratio:148/210;height:auto;margin:0 auto 9px;box-shadow:0 2px 6px #17335f24}
+.design-picker img {width:43px;aspect-ratio:148/210;height:auto;margin:0 auto 7px;box-shadow:0 2px 6px #17335f24}
 .design-picker button:hover {border-color:var(--brand)}
 .design-picker button[aria-pressed=true] {border-color:var(--action);background:var(--selection);color:var(--action-hover)}
 .design-picker+.program-actions {margin-top:22px}
@@ -150,7 +150,21 @@
 }
 @media(max-width:520px) {
   .design-picker:not([hidden]) {gap:6px;margin-top:18px}
-  .design-picker img {width:39px;margin-bottom:7px}
-  .design-picker button {font-size:clamp(11px,3.3vw,14px);padding:7px 0}
+  .design-picker img {width:35px;margin-bottom:6px}
+  .design-picker button {font-size:clamp(11px,2.9vw,14px);padding:7px 0}
   .design-picker+.program-actions {margin-top:16px}
+}
+
+.recital-stage[data-design="forest"] {background:linear-gradient(145deg,#faf6d8,#bfe3ca)}
+.recital-stage[data-design="strings"] {background:linear-gradient(145deg,#fff0da,#e7bac3)}
+.recital-stage[data-design="woodwind"] {background:linear-gradient(145deg,#e1f9ea,#a1d3c4)}
+.recital-stage[data-design="brass"] {background:linear-gradient(145deg,#fff6d6,#efc679)}
+.recital-stage[data-design="percussion"] {background:linear-gradient(145deg,#ffeadb,#e9a993)}
+.recital-stage[data-design="guitar"] {background:linear-gradient(145deg,#fcf0d5,#dbb585)}
+@media(min-width:901px) and (max-width:1080px) {
+  .design-picker button {font-size:12px}
+}
+@media(max-width:380px) {
+  .design-picker:not([hidden]) {gap:4px}
+  .design-picker button {text-wrap:balance}
 }

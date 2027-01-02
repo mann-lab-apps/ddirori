@@ -93,7 +93,7 @@ async function desktop(browser){
     check('published '+ext+' matches source',fs.readFileSync(file(name)).equals(fs.readFileSync('src/program/sample/'+name)));
   }
   checkPDF('recital.pdf',/01\s+작은 별 변주곡 중 주제\s+한지우/);
-  for (const theme of ['garden','rhythm','moon']) {
+  for (const theme of ['garden','rhythm','forest','strings','woodwind','brass','percussion','guitar','moon']) {
     await page.locator('button[data-design="'+theme+'"]').first().click();
     await img.evaluate(i=>i.decode());
     const folder='program/sample/'+theme+'/';
@@ -105,7 +105,18 @@ async function desktop(browser){
     await img.evaluate(i=>i.decode());
     check(theme+' intermission page',await img.evaluate(i=>i.currentSrc)===site(folder+'page-3.webp'));
     const filename='sample-'+theme+'.pdf';
-    await download(page,()=>page.locator('[data-program-event="sample_pdf"]').click(),filename);
+    // Exercise native downloads for the instrument series. Read the other
+    // gallery targets directly to avoid a burst of automatic PDF downloads.
+    const link=page.locator('[data-program-event="sample_pdf"]');
+    if (['strings','woodwind','brass','percussion','guitar'].includes(theme)){
+      await download(page,()=>link.click(),filename);
+    } else {
+      const target=await link.evaluate(a=>a.href);
+      assert.equal(target,site(folder+'recital.pdf'));
+      const response=await page.request.get(target);
+      assert(response.ok());
+      fs.writeFileSync(file(filename),await response.body());
+    }
     check(theme+' published PDF matches gallery',fs.readFileSync(file(filename)).equals(fs.readFileSync('src/'+folder+'recital.pdf')));
   }
   await page.locator('.program-actions .primary').click();

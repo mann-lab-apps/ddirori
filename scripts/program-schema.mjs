@@ -19,7 +19,7 @@ export function programMetadata(html, isGuide){
     '@type':'WebApplication',name:'띠로리 프로그램',alternateName:'Ddirori Program',
     applicationCategory:'DesignApplication',operatingSystem:'웹 브라우저',isAccessibleForFree:true,
     offers:{'@type':'Offer',price:0,priceCurrency:'KRW',url: url+'editor/'},
-    screenshot:book+'page-1.webp',featureList:['엑셀 파일 열기','구글 시트 표 붙여넣기','연주 순서 변경','네 가지 디자인','부별 인터미션과 번호 설정','한글 A5 PDF 내려받기']
+    screenshot:book+'page-1.webp',featureList:['엑셀 파일 열기','구글 시트 표 붙여넣기','연주 순서 변경','열 가지 디자인과 색상·글꼴 조합','현악·목관·금관·타악·기타 프로그램북','부별 인터미션과 번호 설정','한글 A5 PDF 내려받기']
   };
   const entity=page+(isGuide?'#article':'#app');
   const graph=[

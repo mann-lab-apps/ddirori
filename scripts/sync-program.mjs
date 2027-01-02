@@ -13,7 +13,7 @@ const stage = join(process.env.QA_SCRATCH_DIR, 'program');
 if (existsSync(stage)) throw Error('Use a fresh QA runtime');
 runTool('shasum', ['-a','256','-sc','SHA256SUMS'], run);
 if (!read(join(run, 'pdf-check.txt')).includes('recital | 5쪽 | 29개 순서 일치')) throw Error('Expected the 30-student sample');
-for (const file of ['src/sample.ts','src/pdf.ts','src/layout.ts','src/art.ts','src/fonts.ts','src/model.ts','src/themes.ts','src/sections.ts','src/main.tsx','src/Editor.tsx','src/BookSettings.tsx']) {
+for (const file of ['src/sample.ts','src/pdf.ts','src/layout.ts','src/art.ts','src/fonts.ts','src/model.ts','src/themes.ts','src/colors.ts','src/instruments.ts','src/style.css','src/sections.ts','src/main.tsx','src/Editor.tsx','src/BookSettings.tsx']) {
   const sha = createHash('sha256').update(readFileSync(join(app, file))).digest('hex');
   if (!read(join(run, 'source.sha256')).includes(sha+'  '+file)) throw Error('Repeat the app QA after changing '+file);
 }
@@ -41,7 +41,7 @@ for (const name of ['THIRD-PARTY-LICENSES.md','FONT-LICENSES.txt']) {
 }
 mkdirSync(sample);
 for(const file of ['recital.pdf','recital.xlsx']) cpSync(join(run,file),join(sample,file));
-for(const theme of ['piano','garden','moon','rhythm']){
+for(const theme of ['piano','garden','moon','rhythm','forest','strings','woodwind','brass','percussion','guitar']){
   const folder=theme==='piano'?sample:join(sample,theme);
   const sourcePages=theme==='piano'?'sample-pages':theme+'-pages';
   if (theme!=='piano') {
