@@ -2,9 +2,9 @@
   <rect width="256" height="256" fill="#A5D8FF"/>
   <defs>
     <mask id="program-cover" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" style="mask-type:luminance">
-      <path d="M90 44H181Q192 44 192 55V163Q192 173 182 173H91C76 173 76 194 91 194H185Q192 194 192 201Q192 208 185 208H89Q64 208 64 183V70Q64 44 90 44Z" fill="white"/>
-      <path d="M143 41H169V78L156 69L143 78Z" fill="black"/>
-      <g transform="translate(58 52) scale(.55)"><g fill="#000" data-rhythm="64-64-dotted32">
+      <path d="M37 83Q37 76 43 73L65 61V192L45 204Q37 209 37 199Z M76 59L116 78V209L76 191Z M127 78L211 46Q219 43 219 53V169Q219 175 213 178L127 210Z" fill="white"/>
+      <path d="M85 93L107 103V113L85 103Z M85 115L107 125V135L85 125Z M85 137L107 147V157L85 147Z" fill="black"/>
+      <g transform="translate(117 69) scale(.45)"><g fill="#000" data-rhythm="64-64-dotted32">
 <ellipse data-role="head-1" cx="63" cy="80" rx="22" ry="16" transform="rotate(-18 63 80)"/>
 <ellipse data-role="head-2" cx="116" cy="102" rx="22" ry="16" transform="rotate(-18 116 102)"/>
 <ellipse data-role="head-3" cx="169" cy="80" rx="22" ry="16" transform="rotate(-18 169 80)"/>
@@ -15,5 +15,5 @@
 </g></g>
     </mask>
   </defs>
-  <path d="M90 44H181Q192 44 192 55V163Q192 173 182 173H91C76 173 76 194 91 194H185Q192 194 192 201Q192 208 185 208H89Q64 208 64 183V70Q64 44 90 44Z" fill="#202020" mask="url(#program-cover)"/>
+  <path d="M37 83Q37 76 43 73L65 61V192L45 204Q37 209 37 199Z M76 59L116 78V209L76 191Z M127 78L211 46Q219 43 219 53V169Q219 175 213 178L127 210Z" fill="#202020" mask="url(#program-cover)"/>
 </svg>

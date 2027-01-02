@@ -29,8 +29,10 @@
 .recital-controls button {border:0;background:#fffe;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 12px #132d5214;width:44px;height:44px;pointer-events:auto;color:#182e51}
 .recital-controls button:hover {background:#fff;color:var(--action)}
 .recital-controls svg {width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.recital figcaption {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 4px 0;color:var(--muted);font-weight:560;font-variant-numeric:tabular-nums}
+.recital figcaption {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:16px 4px 0;color:var(--muted);font-weight:560;font-variant-numeric:tabular-nums}
 .recital .text-link {font-size:inherit}
+.leaflet-example {display:flex;width:100%;justify-content:center;align-items:center;gap:10px;background:var(--selection);color:var(--action);border-radius:14px;font-weight:650;margin-top:10px;padding:14px 8px;font-size:16px}
+.leaflet-example:hover {color:var(--action-hover);text-decoration:underline}
 
 .program-instructions {background:#f5f9fc}
 .program-steps,.program-help {padding-block:clamp(68px,7.5vw,112px)}

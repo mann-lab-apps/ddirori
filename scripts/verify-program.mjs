@@ -99,6 +99,7 @@ async function desktop(browser){
     const folder='program/sample/'+theme+'/';
     check(theme+' selected cover',await img.evaluate(i=>i.currentSrc)===site(folder+'page-1.webp'));
     check(theme+' example',await page.locator('.program-actions .outline').evaluate(a=>a.href)===site('program/editor/#sample-'+theme));
+    check(theme+' folded example',await page.locator('.leaflet-example').evaluate(a=>a.href)===site('program/editor/#sample-'+theme+'-leaflet'));
     check(theme+' editor',await page.locator('[data-program-event="open"]').evaluateAll((links,href)=>links.every(a=>a.href===href),site('program/editor/#style-'+theme)));
     await click(page,'다음 쪽');
     await click(page,'다음 쪽');
@@ -157,7 +158,37 @@ async function desktop(browser){
   await shot(demo,'editor-preview');
   await download(demo,()=>click(demo,'PDF 다운로드'),'editor.pdf');
   checkPDF('editor.pdf',/봄을 연주하다[\s\S]*01\s+작은 별 변주곡 중 주제\s+한지우/);
+  for(const [name,button,w,h] of [['b5','B5 (JIS)',182,257],['a4','A4',210,297]]){
+    await click(demo,button);
+    await ready(demo,2);
+    const path=name+'.pdf';
+    await download(demo,()=>click(demo,'PDF 다운로드'),path);
+    const info=execFileSync('pdfinfo',[file(path)],{encoding:'utf8'});
+    const [,x,y]=info.match(/Page size:\s+([\d.]+) x ([\d.]+) pts/);
+    check(name+' dimensions',Math.abs(+x*25.4/72-w)<0.01 && Math.abs(+y*25.4/72-h)<0.01);
+    check(name+' complete',execFileSync('pdftotext',['-raw',file(path),'-'],{encoding:'utf8'}).includes('서연우'));
+  }
   await demo.close();
+  const fold=await open(browser);
+  await fold.goto(site('program/'));
+  await fold.locator('.leaflet-example').click();
+  await ready(fold);
+  check('A4 three-panel entry',await fold.getByRole('button',{name:'A4 3단'}).getAttribute('aria-pressed')==='true');
+  await shot(fold,'leaflet-outside');
+  await click(fold,'다음 쪽');
+  await ready(fold,2);
+  await shot(fold,'leaflet-inside');
+  await download(fold,()=>click(fold,'PDF 다운로드'),'leaflet.pdf');
+  const sheet=execFileSync('pdfinfo',[file('leaflet.pdf')],{encoding:'utf8'});
+  check('one A4 duplex sheet',/Pages:\s+2\b/.test(sheet) && /Page size:\s+841\.89\d* x 595\.27\d* pts/.test(sheet));
+  const sides=execFileSync('pdftotext',['-raw',file('leaflet.pdf'),'-'],{encoding:'utf8'}).trim().split('\f');
+  // A wrapped opus number can also start a line. Compare all entries to the verified A5 sample.
+  const recital=execFileSync('pdftotext',['-raw',file('editor.pdf'),'-'],{encoding:'utf8'})
+    .split('\f').slice(1).join('').replace(/\s/g,'').replace(/ConcertProgram\d+\/05|Program[12]부/g,'');
+  const pieces=sides[1].replace(/\s/g,'').replace(/Program[12]부|Intermission인터미션·15분2부/g,'');
+  check('cover, 29 pieces and pause',sides[0].includes('봄을 연주하다') && pieces===recital &&
+    /조이솔[\s\S]*인터미션[\s\S]*15분[\s\S]*서연우/.test(sides[1]));
+  await fold.close();
 }
 async function mobile(browser){
   const page=await open(browser,true);
@@ -179,6 +210,19 @@ async function mobile(browser){
   await fits(page,'mobile editor');
   await shot(page,'mobile-editor');
   check('mobile preview no analytics',await page.evaluate(()=>!window.gtag));
+  await click(page,'편집');
+  await click(page,'A4 3단');
+  await click(page,'미리보기');
+  await ready(page,2);
+  await fits(page,'mobile three-panel program');
+  await click(page,'가운데');
+  await ready(page,2);
+  const cropped=await page.locator('canvas.paper').boundingBox();
+  check('middle panel 100 mm',Math.abs(cropped.width/cropped.height-100/210)<0.002);
+  await shot(page,'mobile-leaflet-panel');
+  await click(page,'이전 쪽');
+  await ready(page);
+  await shot(page,'mobile-leaflet');
   await page.close();
 }
 for (const [engine,run] of [[chromium,desktop],[webkit,mobile]]){
