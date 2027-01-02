@@ -1,10 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="54" fill="#A5D8FF"/>
-  <g fill="#202020">
-    <path d="M39 60q46-4 83 19v131q-39-23-83-19zM134 79q37-23 83-19v131q-44-4-83 19z"/>
-  </g>
-  <g fill="none" stroke="#A5D8FF" stroke-width="8" stroke-linecap="round">
-    <path d="M60 94q22 0 41 10M60 120q22 0 41 10M60 146q22 0 32 6"/>
-    <path d="M155 104q19-10 41-10M155 130q19-10 41-10M155 156q19-10 31-9"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="띠로리 프로그램">
+  <rect width="256" height="256" fill="#A5D8FF"/>
+  <defs>
+    <mask id="program-cover" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" style="mask-type:luminance">
+      <path d="M90 44H181Q192 44 192 55V163Q192 173 182 173H91C76 173 76 194 91 194H185Q192 194 192 201Q192 208 185 208H89Q64 208 64 183V70Q64 44 90 44Z" fill="white"/>
+      <path d="M143 41H169V78L156 69L143 78Z" fill="black"/>
+      <g transform="translate(58 52) scale(.55)"><g fill="#000" data-rhythm="64-64-dotted32">
+<ellipse data-role="head-1" cx="63" cy="80" rx="22" ry="16" transform="rotate(-18 63 80)"/>
+<ellipse data-role="head-2" cx="116" cy="102" rx="22" ry="16" transform="rotate(-18 116 102)"/>
+<ellipse data-role="head-3" cx="169" cy="80" rx="22" ry="16" transform="rotate(-18 169 80)"/>
+<circle data-role="augmentation-dot" cx="207" cy="80" r="7"/>
+<path data-role="stems" d="M49 80V202M102 102V202M155 80V202" fill="none" stroke="#000" stroke-width="10"/>
+<rect data-role="partial-fourth-beam" x="49" y="122" width="58" height="11"/>
+<g data-role="shared-beams"><rect x="49" y="145" width="111" height="11"/><rect x="49" y="168" width="111" height="11"/><rect x="49" y="191" width="111" height="11"/></g>
+</g></g>
+    </mask>
+  </defs>
+  <path d="M90 44H181Q192 44 192 55V163Q192 173 182 173H91C76 173 76 194 91 194H185Q192 194 192 201Q192 208 185 208H89Q64 208 64 183V70Q64 44 90 44Z" fill="#202020" mask="url(#program-cover)"/>
 </svg>

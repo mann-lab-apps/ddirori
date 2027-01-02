@@ -1,5 +1,6 @@
 /* Shared program identity and home feature */
 .program-signature {display:flex;align-items:center;gap:12px;font-size:21px;font-weight:710;letter-spacing:-.04em}
+.program-signature img {border-radius:25%}
 .program-tile {display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;overflow:hidden;align-items:center;margin-top:24px;padding:46px 6%;background:linear-gradient(115deg,#eef8ff,#d6edff);border-radius:28px}
 .program-tile h3 {margin:22px 0;font-size:clamp(28px,3vw,40px)}
 .program-tile-art {position:absolute;inset:0 0 0 50%;z-index:-1}

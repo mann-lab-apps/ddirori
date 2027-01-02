@@ -76,6 +76,15 @@ const program=fs.readFileSync(path.join(dist,'program/index.html'),'utf8');
 const editorDir=path.join(dist,'program/editor');
 const editorHtml=fs.readFileSync(path.join(editorDir,'index.html'),'utf8');
 assert(fs.existsSync(path.join(dist,'assets/program-preview.png')));
+const programIcon=fs.readFileSync(path.join(dist,'assets/program-icon.svg'),'utf8');
+assert(programIcon.includes('data-rhythm="64-64-dotted32"') && programIcon.includes('aria-label="띠로리 프로그램"'));
+const touch=fs.readFileSync(path.join(dist,'assets/program-touch.png'));
+assert.deepEqual([touch.readUInt32BE(16),touch.readUInt32BE(20)],[180,180]);
+for (const html of [program,fs.readFileSync(path.join(dist,'program/excel/index.html'),'utf8'),editorHtml]){
+  const root=html===editorHtml?'../..':base;
+  assert(html.includes('rel="icon" href="'+root+'/assets/program-icon.svg"'));
+  assert(html.includes('rel="apple-touch-icon" sizes="180x180" href="'+root+'/assets/program-touch.png"'));
+}
 assert(program.includes('content="https://ddirori.com/assets/program-preview.png"'));
 assert(programHome.includes('class="program-tile" href="'+base+'/program/"'));
 assert(program.includes('href="'+base+'/program/editor/#sample"'));

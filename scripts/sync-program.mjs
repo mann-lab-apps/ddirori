@@ -13,7 +13,8 @@ const stage = join(process.env.QA_SCRATCH_DIR, 'program');
 if (existsSync(stage)) throw Error('Use a fresh QA runtime');
 runTool('shasum', ['-a','256','-sc','SHA256SUMS'], run);
 if (!read(join(run, 'pdf-check.txt')).includes('recital | 5쪽 | 29개 순서 일치')) throw Error('Expected the 30-student sample');
-for (const file of ['src/sample.ts','src/pdf.ts','src/layout.ts','src/art.ts','src/fonts.ts','src/model.ts','src/themes.ts','src/colors.ts','src/instruments.ts','src/style.css','src/sections.ts','src/main.tsx','src/Editor.tsx','src/BookSettings.tsx']) {
+const icons = ['program-icon.svg', 'program-touch.png'];
+for (const file of ['index.html',...icons.map(name=>'public/'+name),'src/sample.ts','src/pdf.ts','src/layout.ts','src/art.ts','src/fonts.ts','src/model.ts','src/themes.ts','src/colors.ts','src/instruments.ts','src/style.css','src/sections.ts','src/main.tsx','src/Editor.tsx','src/BookSettings.tsx']) {
   const sha = createHash('sha256').update(readFileSync(join(app, file))).digest('hex');
   if (!read(join(run, 'source.sha256')).includes(sha+'  '+file)) throw Error('Repeat the app QA after changing '+file);
 }
@@ -21,7 +22,8 @@ const editor = join(stage,'editor');
 const sample = join(stage,'sample');
 runTool('npm', ['run','build','--','--mode','ddirori','--outDir', editor], app);
 const html = read(join(editor,'index.html'))
-  .replace('href="data:,"','href="../../assets/program-icon.svg"')
+  .replace('href="./program-icon.svg"','href="../../assets/program-icon.svg"')
+  .replace('href="./program-touch.png"','href="../../assets/program-touch.png"')
   // Register the listener before the module can dispatch its initial editor/demo actions.
   .replace('<script type="module"', '<script defer src="../../program-events.js"></script>\n    <script type="module"')
   .replace('<title>', '<meta name="robots" content="noindex,follow"><title>')
@@ -52,6 +54,13 @@ for(const theme of ['piano','garden','moon','rhythm','forest','strings','woodwin
   for(let i=1;i<=5;i++){
     runTool('cwebp',['-quiet','-lossless','-z','7',join(run,sourcePages,'page-'+i+'.png'),'-o',join(folder,'page-'+i+'.webp')],app);
   }
+}
+// Header, favicon, sharing artwork and entry points all use the editor's icon.
+for (const name of icons) {
+  if (!html.includes('href="../../assets/'+name+'"')) throw Error('Missing Program icon '+name);
+  const file=join(editor,name);
+  cpSync(file,join(destination,'../assets',name));
+  rmSync(file);
 }
 for (const dir of ['sample','editor']) {
   const target=join(destination,dir);
