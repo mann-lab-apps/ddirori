@@ -1,0 +1,54 @@
+// Publish only the isolated static app and verified fictional recital, never the source checkout.
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+
+const [app, run] = process.argv.slice(2).map(p => resolve(p));
+if (!app || !run || !process.env.QA_SCRATCH_DIR) throw Error('Pass the app and its completed QA run under with-qa-runtime.py');
+const read = file => readFileSync(file, 'utf8');
+const runTool = (command, args, cwd) => execFileSync(command, args, { cwd, stdio:'inherit' });
+const destination = resolve(import.meta.dirname, '../src/program');
+const stage = join(process.env.QA_SCRATCH_DIR, 'program');
+if (existsSync(stage)) throw Error('Use a fresh QA runtime');
+runTool('shasum', ['-a','256','-sc','SHA256SUMS'], run);
+if (!read(join(run, 'pdf-check.txt')).includes('recital | 5쪽 | 29개 순서 일치')) throw Error('Expected the 30-student sample');
+for (const file of ['src/sample.ts','src/pdf.ts','src/layout.ts','src/art.ts','src/fonts.ts','src/model.ts']) {
+  const sha = createHash('sha256').update(readFileSync(join(app, file))).digest('hex');
+  if (!read(join(run, 'source.sha256')).includes(sha+'  '+file)) throw Error('Repeat the app QA after changing '+file);
+}
+const editor = join(stage,'editor');
+const sample = join(stage,'sample');
+runTool('npm', ['run','build','--','--mode','ddirori','--outDir', editor], app);
+const html = read(join(editor,'index.html'))
+  .replace('href="data:,"','href="../../assets/program-icon.svg"')
+  .replace('<title>', '<meta name="robots" content="noindex,follow"><title>')
+  .replace("script-src 'self' 'unsafe-inline'", "script-src 'self'");
+writeFileSync(join(editor,'index.html'),html);
+const fontkit=JSON.parse(read(join(app,'node_modules/@pdf-lib/fontkit/package.json')));
+if (fontkit.license!=='MIT' || fontkit.version!=='1.1.1') throw Error('Review the fontkit notices');
+const fontkitNotice=read(join(app,'node_modules/pdf-lib/LICENSE.md'))
+  .replace(/^Copyright .*$/m,'Copyright (c) Andrew Dillon, Devon Govett and contributors');
+const workerNotices = ['pdf-lib/LICENSE.md','@pdf-lib/standard-fonts/LICENSE.md','@pdf-lib/upng/LICENSE',
+  'pako/LICENSE','tslib/LICENSE.txt'].map(file => '## '+file+'\n\n'+read(join(app,'node_modules',file)));
+writeFileSync(join(editor,'THIRD-PARTY-LICENSES.md'),[read(join(editor,'THIRD-PARTY-LICENSES.md')),
+  '## @pdf-lib/fontkit 1.1.1 · MIT\n\nhttps://github.com/Hopding/fontkit\n\n'+fontkitNotice,...workerNotices].join('\n\n'));
+for (const name of ['THIRD-PARTY-LICENSES.md','FONT-LICENSES.txt']) {
+  const file=join(editor,name);
+  writeFileSync(file,read(file).replace(/[ \t\r]+$/gm,'').trimEnd()+'\n');
+}
+mkdirSync(sample);
+for(const file of ['recital.pdf','recital.xlsx']) cpSync(join(run,file),join(sample,file));
+for(let i=1;i<=5;i++){
+  runTool('cwebp',['-quiet','-lossless','-z','7',join(run,'sample-pages','page-'+i+'.png'),'-o',join(sample,'page-'+i+'.webp')], app);
+}
+for (const dir of ['sample','editor']) {
+  const target=join(destination,dir);
+  if (existsSync(target)) {
+    for (const name of readdirSync(target)) {
+      if (!existsSync(join(stage,dir,name))) throw Error('Unexpected file in generated directory: '+name);
+    }
+    rmSync(target,{recursive:true});
+  }
+  cpSync(join(stage,dir),target,{recursive:true});
+}

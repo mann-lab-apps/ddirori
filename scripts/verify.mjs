@@ -46,7 +46,7 @@ const metronomePath = 'score/tools/metronome/';
 assert(index.includes(`href="${base}/${catalogPath}"`), 'Home links directly to the free sheet catalog');
 const sheetMusic = Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/score-sheets.json'),'utf8')));
 const indexedPaths = sheetMusic.map(([,sheet])=>`score/sheet-music/${sheet.slug}`);
-const checkedPages = ['index','score','score/privacy','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),scaleComparisonPath.slice(0,-1),pianoFingeringPath.slice(0,-1),noteLengthPath.slice(0,-1),dottedNotesPath.slice(0,-1),pickupPath.slice(0,-1),tripletsPath.slice(0,-1),compoundMeterPath.slice(0,-1),timeSignaturesPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),expressionPath.slice(0,-1),articulationPath.slice(0,-1),trillPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),guitarChordsPath.slice(0,-1),guitarTabPath.slice(0,-1),violinPath.slice(0,-1),ukulelePath.slice(0,-1),ukuleleChordsPath.slice(0,-1),violinFingeringPath.slice(0,-1),recorderFingeringPath.slice(0,-1),bpmPath.slice(0,-1),tempoPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
+const checkedPages = ['index','program','score','score/privacy','score/guides/ipad-pdf',chordsPath.slice(0,-1),notesPath.slice(0,-1),bassPath.slice(0,-1),signaturesPath.slice(0,-1),scaleComparisonPath.slice(0,-1),pianoFingeringPath.slice(0,-1),noteLengthPath.slice(0,-1),dottedNotesPath.slice(0,-1),pickupPath.slice(0,-1),tripletsPath.slice(0,-1),compoundMeterPath.slice(0,-1),timeSignaturesPath.slice(0,-1),restsPath.slice(0,-1),dynamicsPath.slice(0,-1),expressionPath.slice(0,-1),articulationPath.slice(0,-1),trillPath.slice(0,-1),tiesAndSlursPath.slice(0,-1),repeatPath.slice(0,-1),jumpPath.slice(0,-1),pedalPath.slice(0,-1),guitarPath.slice(0,-1),guitarChordsPath.slice(0,-1),guitarTabPath.slice(0,-1),violinPath.slice(0,-1),ukulelePath.slice(0,-1),ukuleleChordsPath.slice(0,-1),violinFingeringPath.slice(0,-1),recorderFingeringPath.slice(0,-1),bpmPath.slice(0,-1),tempoPath.slice(0,-1),metronomePath.slice(0,-1),catalogPath.slice(0,-1),staffPaperPath.slice(0,-1),carolPath.slice(0,-1),sheetPath.slice(0,-1),...indexedPaths,'play','play/beta','studio','support','privacy'];
 for(const name of checkedPages){
  const html=fs.readFileSync(path.join(dist,name==='index'?'index.html':name+'/index.html'),'utf8');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${name}: one heading`);
@@ -55,6 +55,13 @@ for(const name of checkedPages){
  assert(!/href="https:\/\/in-c\.mannlab\.app\/(?:clef-and-staff\/)?(?:support|privacy)\.html/.test(html),
    `${name}: no legacy support links`);
  assert(html.includes('© 2026 MannLab. All rights reserved.'),`${name}: operator copyright`);
+ if (html.includes('class="service-dropdown"')) {
+  const nav=html.match(/<div class="service-dropdown">(.*?)<\/div>/s)[1];
+  assert(nav.includes('href="'+base+'/program/"'),name+': program navigation');
+ }
+ if (html.includes('class="footer-links"')) {
+  assert(html.slice(html.indexOf('class="footer-links"')).includes('href="'+base+'/program/"'),name+': program footer');
+ }
  assert(html.includes('assets/font-subset.woff2" as="font"'),`${name}: preload the small font`);
  for(const [,attribute,value]of html.matchAll(/(href|src)="([^\"]+)"/g)){
   if(!value.startsWith('/'))continue;
@@ -63,6 +70,23 @@ for(const name of checkedPages){
   const file=path.join(dist,local.endsWith('/')?local+'index.html':local);
   assert(fs.existsSync(file),`${name}: missing ${attribute} ${value}`);checked++;
  }
+}
+const programHome=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+const program=fs.readFileSync(path.join(dist,'program/index.html'),'utf8');
+const editorDir=path.join(dist,'program/editor');
+const editorHtml=fs.readFileSync(path.join(editorDir,'index.html'),'utf8');
+assert(fs.existsSync(path.join(dist,'assets/program-preview.png')));
+assert(program.includes('content="https://ddirori.com/assets/program-preview.png"'));
+assert(programHome.includes('class="program-tile" href="'+base+'/program/"'));
+assert(program.includes('href="'+base+'/program/editor/#sample"'));
+assert(program.includes('href="'+base+'/program/sample/recital.pdf"'));
+assert(program.includes('href="'+base+'/program/sample/recital.xlsx"'));
+assert(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8').includes('<loc>https://ddirori.com/program/</loc>'));
+for(let n=1;n<=5;n++) assert(fs.existsSync(path.join(dist,'program/sample/page-'+n+'.webp')));
+assert(editorHtml.includes("connect-src 'self'") && editorHtml.includes("script-src 'self';"));
+assert(!/analytics|googletag|main\.js|https?:\/\//i.test(editorHtml));
+for (const [,file] of editorHtml.matchAll(/(?:src|href)="([^"]+)"/g)) {
+  assert(fs.existsSync(path.join(editorDir,file)), 'Missing editor resource '+file);
 }
 const score=fs.readFileSync(path.join(dist,'score/index.html'),'utf8');
 const scorePolicy=fs.readFileSync(path.join(dist,'score/privacy/index.html'),'utf8');
@@ -1012,9 +1036,10 @@ assert.equal(appSchema.offers.priceCurrency,'KRW');
 assert(!appSchema.aggregateRating&&!appSchema.review,'Do not invent reviews');
 assert(score.includes(`<meta name="description" content="${appSchema.description}"`),'Description agrees with the app schema');
 assert(score.includes('<title>아이패드·아이폰 무료 PDF 악보 뷰어와 필기 앱 | 띠로리 스코어</title>'));
+assert(fs.statSync(path.join(dist,'assets/font-extra.woff2')).size<20*1024,'Supplemental glyphs stay below 20 KiB');
 const smallFont=fs.statSync(path.join(dist,'assets/font-subset.woff2')).size;
 assert(smallFont<150*1024,'The primary web font stays below 150 KiB');
-assert(fs.readFileSync(path.join(dist,'styles.css'),'utf8').includes('font-family:DdiroriWeb,Pretendard,system-ui,sans-serif'),'Keep the complete font as a missing-character fallback');
+assert(fs.readFileSync(path.join(dist,'styles.css'),'utf8').includes('font-family:DdiroriWeb,DdiroriExtra,Pretendard,system-ui,sans-serif'),'Keep the complete font as a missing-character fallback');
 const ga=JSON.parse(fs.readFileSync(path.join(dist,'analytics-config.json'),'utf8'));
 assert.notEqual(ga.measurementId,'G-1BY2PWFWXR');assert.equal(ga.enabled,!!ga.measurementId);
 if(ga.enabled)assert(/^G-[A-Z0-9]+$/.test(ga.measurementId));

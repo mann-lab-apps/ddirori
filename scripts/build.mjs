@@ -75,7 +75,7 @@ for (const release of studioReleases) {
   }
   studioReleasePages.set(`studio-release-${version}`, release);
 }
-const routes=['index','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-expression-marks','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','studio-releases',...studioReleasePages.keys(),'support','privacy','play-privacy','score-privacy'];
+const routes=['index','program','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-expression-marks','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','studio-releases',...studioReleasePages.keys(),'support','privacy','play-privacy','score-privacy'];
 const nestedRoutes={
   'studio-releases': 'studio/releases',
   ...Object.fromEntries([...studioReleasePages].map(([name, { version }]) => [name, `studio/releases/${version}`])),
@@ -123,6 +123,8 @@ const nestedRoutes={
 };
 // Update a route's date when its main content changes, independently of deploys.
 const sitemapLastModified = {
+  'index': '2027-01-02',
+  'program': '2027-01-02',
   'score-privacy': '2026-12-27',
   'studio': latestStudioRelease.date,
   'studio-releases': latestStudioRelease.date,
@@ -281,7 +283,24 @@ function renderPracticeNotes(sheet){
 ${rows.join('\n')}
       </ol>`;
 }
+const homeTemplate=fs.readFileSync(path.join(source,'index.html'),'utf8');
+function withProgramLinks(html,name){
+  const current=name==='program'?' aria-current="page"':'';
+  if (name==='program') {
+    const header=homeTemplate.match(/<header class="site-header">.*?<\/header>/s)[0]
+      .replace(/<a class="header-cta".*?<\/a>/,'<a class="header-cta" href="./program/editor/">편집기 열기 <span aria-hidden="true">↗</span></a>');
+    html=html.replace('<!-- program header -->',header)
+      .replace('<!-- program footer -->',homeTemplate.match(/<footer class="site-footer">.*?<\/footer>/s)[0]);
+  }
+  const link='<a href="./program.html"'+current+'>';
+  return html
+    .replace(/(<div class="service-dropdown">.*?)(<\/div>)/s,
+      '$1'+link+'<img class="service-icon" src="./assets/program-icon.svg" width="36" height="36" alt="" loading="lazy"><span>띠로리 프로그램<small>연주회 프로그램북 만들기</small></span></a>$2')
+    .replace(/(<a href="\.\/play\.html"(?: aria-current="page")?>띠로리 플레이<\/a>)/,
+      '$1'+link+'띠로리 프로그램</a>');
+}
 function rewrite(html,name){
+  html=withProgramLinks(html,name);
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
   html=html.replace('<!-- quarter pattern beats -->', () => ['첫째','둘째','셋째','넷째'].map((beat, index) => `
           <label class="score-quarter-beat">
@@ -380,7 +399,7 @@ function rewrite(html,name){
   const canonical=`https://ddirori.com${name==='index'?'/':'/'+routePath(name)+'/'}`;
   const previewImage = ['score-jingle-bells', 'score-twinkle-twinkle', 'score-chopsticks', 'score-canon-in-d', 'score-ode-to-joy', 'score-fur-elise', 'score-happy-birthday', 'score-angels-we-have-heard-on-high', 'score-joy-to-the-world'].includes(name)
     ? sheetMusic[name].slug + '.png'
-    : 'social-preview.png';
+    : name === 'program' ? 'program-preview.png' : 'social-preview.png';
   html=html.replace(/(<link rel="canonical" href=")[^"]*(")/,'$1'+canonical+'$2')
     .replace(/(<meta property="og:url" content=")[^"]*(")/,'$1'+canonical+'$2')
     .replace(/(<meta property="og:image" content=")[^"]*(")/,`$1https://ddirori.com/assets/${previewImage}$2`);

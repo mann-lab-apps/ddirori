@@ -15,6 +15,10 @@
       "storeUrl": "https://apps.apple.com/kr/app/id6808164371",
       "pageUrl": "https://ddirori.com/score/"
     },
+    "program": {
+      "status": "웹 편집기 제공",
+      "pageUrl": "https://ddirori.com/program/"
+    },
     "play": {
       "status": "공개 준비 중"
     }

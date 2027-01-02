@@ -28,7 +28,7 @@ main push는 GitHub Actions에서 검사 후 GitHub Pages로 배포합니다. Pa
 
 Score의 검색 제목·설명·앱 구조화 데이터는 `src/score.html`에서 함께 관리합니다. 공개 앱 이름은 `띠로리 스코어`이며 이전 이름은 `Clef & Staff`입니다. 가격·지원 기기 등은 공개 App Store 정보와 본문에 맞춥니다. 홈페이지의 Naver 소유확인 태그는 유지합니다.
 
-`font-subset.woff2`는 현재 HTML·CSS·JS·JSON·SVG의 문자와 ASCII를 포함한 작은 가변 글꼴입니다. CSS에서 먼저 사용하고, 빠진 문자는 원본 `font.woff2`로 표시합니다. 원본을 미리 다운로드하지 않으며 라이선스는 `src/assets/FONT-LICENSE.txt`에 보존합니다. 파생 글꼴의 이름은 `Ddirori Web`입니다.
+`font-subset.woff2`는 공통 화면과 ASCII 문자를 담은 작은 가변 글꼴입니다. 프로그램 소개, 개인정보 안내와 Studio 변경 이력에만 쓰이는 글자는 필요할 때 `font-extra.woff2`에서 불러옵니다. 프로그램 편집기는 자체 글꼴을 사용합니다. CSS에서 먼저 사용하고, 빠진 문자는 원본 `font.woff2`로 표시합니다. 원본을 미리 다운로드하지 않으며 라이선스는 `src/assets/FONT-LICENSE.txt`에 보존합니다. 파생 글꼴의 이름은 `Ddirori Web`입니다.
 
 새 문자가 많이 추가되면 아래 명령으로 작은 글꼴을 다시 생성하고 파일을 커밋합니다. 일반 웹 빌드에는 Python 설치가 필요하지 않습니다.
 
@@ -83,3 +83,15 @@ Score의 세 화면은 한국 App Store의 띠로리 스코어 1.1.0에서 받�
 `deployment-status.json`은 확인 당시의 결과입니다. `ddirori.com`의 HTTPS와 HTTP→HTTPS 강제 전환을 확인했고 여섯 페이지가 200으로 응답했습니다. 새 GA 속성의 `page_view`와 `score_store_click`이 Google 수집 서버에서 204를 받았습니다. 콘솔 집계는 별도이며, 설정 테스트는 `codex_setup / qa`, 캠페인 `launch_verification`으로 구분합니다.
 
 `www` CNAME도 Route 53에서 확인했지만 GitHub 측 이전 NXDOMAIN 캐시와 별칭 인증서 반영은 당시 대기 상태였습니다. 대표 주소의 정상 접속과 별개로 확인합니다.
+
+## 띠로리 프로그램
+
+- 소개 페이지는 `/program/`, 편집기는 `/program/editor/`에서 열린다. `/program/editor/#sample`은 가상 정기연주회로 바로 시작한다. 소개와 편집기에는 방문 분석을 붙이지 않는다.
+- `src/program.html`, `src/program.css`, `src/program.js`가 소개 페이지다. 편집기 번들과 샘플은 각각 `src/program/editor`와 `src/program/sample`에 둔다. 독립 앱의 소스와 QA 기록은 이 사이트의 배포 대상에 포함하지 않는다.
+- 편집기를 갱신할 때는 앱 저장소에서 의존성을 설치하고 QA를 완료한다. 앱 저장소 루트에서 `SITE`를 이 저장소의 절대 경로로, `RUN`을 검증 결과 디렉터리로 두고 다음 명령을 실행한다. Node.js 22와 cwebp, shasum이 필요하다. 두 생성 폴더는 매번 교체한다.
+
+```sh
+python3 scripts/with-qa-runtime.py node "$SITE/scripts/sync-program.mjs" experiments/ddirori-program "$RUN"
+```
+
+- 사이트 빌드 후 로컬 서버로 `dist`를 제공하고 `DDIRORI_LANDING_URL`에 끝이 /인 주소를 설정한다. `node scripts/render-program-card.mjs`는 로컬 화면으로 공유 이미지를 만든다. 다시 빌드하고 `node scripts/verify.mjs`와 `node scripts/verify-program.mjs`를 실행한다. 브라우저 검증에는 Playwright의 Chromium과 WebKit, Poppler가 필요하다. 결과는 `DDIRORI_LANDING_EVIDENCE`에 저장한다.

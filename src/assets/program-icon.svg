@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="54" fill="#A5D8FF"/>
+  <g fill="#202020">
+    <path d="M39 60q46-4 83 19v131q-39-23-83-19zM134 79q37-23 83-19v131q-44-4-83 19z"/>
+  </g>
+  <g fill="none" stroke="#A5D8FF" stroke-width="8" stroke-linecap="round">
+    <path d="M60 94q22 0 41 10M60 120q22 0 41 10M60 146q22 0 32 6"/>
+    <path d="M155 104q19-10 41-10M155 130q19-10 41-10M155 156q19-10 31-9"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 // One Ddirori web stream measures the shared website on its production domain.
 // Local QA and the private design preview must not become acquisition traffic.
-if(['ddirori.com','www.ddirori.com'].includes(location.hostname)){
+if(document.body.dataset.page!=='program' && ['ddirori.com','www.ddirori.com'].includes(location.hostname)){
   void import('./analytics.js').then(({bindTrackedLinks,configureAnalytics})=>{
     bindTrackedLinks();
     void configureAnalytics();

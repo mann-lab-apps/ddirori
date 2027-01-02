@@ -1,1 +1,3 @@
 *.pdf binary
+src/program/editor/assets/* binary linguist-generated
+src/program/sample/* binary linguist-generated

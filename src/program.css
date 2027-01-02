@@ -1,0 +1,95 @@
+/* Shared program identity and home feature */
+.program-signature {display:flex;align-items:center;gap:12px;font-size:21px;font-weight:710;letter-spacing:-.04em}
+.program-tile {display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;overflow:hidden;align-items:center;margin-top:24px;padding:46px 6%;background:linear-gradient(115deg,#eef8ff,#d6edff);border-radius:28px}
+.program-tile h3 {margin:22px 0;font-size:clamp(28px,3vw,40px)}
+.program-tile-art {position:absolute;inset:0 0 0 50%;z-index:-1}
+.program-tile-art img {width:49%;height:auto;position:absolute;left:36%;top:14%;transform:rotate(10deg);box-shadow:0 12px 32px #152c5326}
+.program-tile-art img+img {left:10%;transform:rotate(-9deg);top:22%}
+.program-tile:hover .text-link {text-decoration:underline}
+
+/* The printed pages are renders of the sample PDF, including their margins. */
+.program-hero {display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;padding-block:clamp(48px,5vw,80px) clamp(64px,7vw,112px)}
+.program-copy {padding-bottom:30px}
+.program-copy h1 {font-size:clamp(44px,5vw,68px);margin:26px 0 22px;letter-spacing:-.026em}
+.program-copy h1 span {color:var(--action)}
+.program-lead,.program-steps p {color:var(--muted);font-size:clamp(17px,1.45vw,20px);line-height:1.7;letter-spacing:-.02em}
+.program-lead {max-width:27em}
+.program-actions {display:flex;gap:12px;margin:36px 0 18px}
+.program-local {display:flex;align-items:center;gap:6px;font-size:15px;color:var(--muted);letter-spacing:-.01em}
+.program-local svg {flex:none}
+.recital {margin:0;min-width:0}
+.recital-stage {position:relative;isolation:isolate;display:grid;place-items:center;border-radius:32px;overflow:hidden;background:linear-gradient(145deg,#dff3ff,#b8dffd 80%,#a8d7fc);padding:8% 0;touch-action:pan-y pinch-zoom}
+.recital-sky {width:100%;height:100%;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.recital-paper {position:relative;width:53%}
+.recital-paper img {width:100%;height:auto;box-shadow:0 3px 5px #17335f12,0 16px 32px #17335f2c;user-select:none}
+.recital-back {position:absolute;top:0;transform:translate(7%,0) rotate(8deg);z-index:-1}
+.recital-page {transform:translateX(-3%) rotate(-3deg)}
+.recital-controls:not([hidden]) {display:flex;justify-content:space-between;position:absolute;left:4%;right:4%;pointer-events:none}
+.recital-controls button {border:0;background:#fffe;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 12px #132d5214;width:44px;height:44px;pointer-events:auto;color:#182e51}
+.recital-controls button:hover {background:#fff;color:var(--action)}
+.recital-controls svg {width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.recital figcaption {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 4px 0;color:var(--muted);font-weight:560;font-variant-numeric:tabular-nums}
+.recital .text-link {font-size:inherit}
+
+.program-instructions {background:#f5f9fc}
+.program-steps,.program-help {padding-block:clamp(68px,7.5vw,112px)}
+.program-steps {display:grid;grid-template-columns:1fr 1fr;gap:64px 4%;align-items:center}
+.program-steps h2,.program-help h2 {font-size:clamp(34px,3.5vw,48px)}
+.program-steps p {margin:20px 0}
+.program-sheet {border-radius:16px;background:white;border:1px solid #d6e4ed;overflow:hidden;box-shadow:0 10px 25px #243b5910}
+.program-sheet table {border-collapse:collapse;width:100%;color:#243b59;letter-spacing:-.02em;font-size:17px;text-align:left}
+.program-sheet :is(td,th) {padding:14px 16px}
+.program-sheet th {background:#dceeff;color:#164878}
+.program-sheet td {border-top:1px solid #e2eaf2}
+.program-sheet tr>:nth-child(-n+2) {white-space:nowrap;text-align:center;border-right:1px solid #d6e4ed}
+.program-steps ol {grid-column:1/-1;list-style:none;margin:0;padding:44px 0 0;border-top:1px solid #d6e4ed;display:grid;grid-template-columns:repeat(3,1fr);gap:6%;counter-reset:step}
+.program-steps li {counter-increment:step}
+.program-steps h3 {font-size:23px}
+.program-steps h3:before {content:counter(step,decimal-leading-zero);margin-right:12px;color:var(--action);font-weight:650;font-size:18px}
+.program-steps li p {font-size:17px;margin:14px 0 0}
+.program-help {text-align:center}
+.program-help .faq {margin:32px auto 44px;text-align:left}
+@media(max-width:1100px) {
+  .program-sheet :is(td,th) {padding:12px 10px;font-size:15px}
+  .program-steps ol {gap:4%}
+  .program-tile-art img {width:58%;left:30%}
+  .program-tile-art img+img {left:2%}
+}
+@media(max-width:900px) {
+  .program-hero,.program-steps {grid-template-columns:minmax(0,1fr);gap:36px;max-width:620px}
+  .program-copy {padding-bottom:0}
+  .program-copy h1 {font-size:clamp(36px,8.75vw,54px);margin:20px 0 16px}
+  .program-steps ol {grid-template-columns:1fr;gap:28px;padding-top:32px}
+  .program-steps li p {margin-top:8px}
+  .program-steps p {margin:14px 0}
+  .program-actions {margin:24px 0 12px}
+  .program-signature {font-size:18px;gap:9px}
+  .program-signature img {width:32px;height:32px}
+  .program-tile {padding:34px 5%}
+}
+@media(max-width:680px) {
+  .program-tile {grid-template-columns:1fr;padding:28px 24px 0;border-radius:20px}
+  .program-tile-art {position:relative;inset:auto;height:clamp(166px,48vw,236px);margin-top:4px}
+  .program-tile-art img {width:52%;left:42%;top:18%}
+  .program-tile-art img+img {left:7%;top:24%}
+  .program-tile h3 {font-size:26px;margin:16px 0}
+  .recital-stage {border-radius:22px;padding-block:10%}
+  .recital-paper {width:57%}
+  .recital-controls:not([hidden]) {left:2.5%;right:2.5%}
+  .recital figcaption {font-size:14px;margin:12px 0 0}
+  .program-hero {padding:36px 0 48px;gap:30px}
+  .program-copy h1 {font-size:clamp(34px,10.6vw,52px)}
+  .program-steps h2,.program-help h2 {font-size:31px}
+  .program-actions {gap:9px}
+  .program-actions .button {font-size:16px;padding:12px 10px;gap:6px;flex:auto}
+  .program-local {font-size:14px}
+  .program-lead br,.program-steps p br {display:none}
+  .program-lead,.program-steps p,.program-steps li p {font-size:16px}
+  .program-sheet :is(td,th) {padding:12px 8px;font-size:14px}
+  .program-steps h3 {font-size:21px}
+}
+@media(max-width:360px) {
+  .program-actions .button {font-size:15px}
+  .program-local {font-size:13px;gap:4px}
+  .program-sheet :is(td,th) {padding:10px 6px;font-size:13px}
+}
