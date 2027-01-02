@@ -100,6 +100,8 @@ for(const [route,entity,cover] of [['program','WebApplication',1],['program/exce
  assert(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8').includes('<image:loc>https://ddirori.com/program/sample/page-'+cover+'.webp</image:loc>'));
 }
 assert(editorHtml.includes('src="../../program-events.js"'));
+assert(editorHtml.indexOf('program-events.js') < editorHtml.indexOf('<script type="module"'),
+       'Register the listener before the editor module runs');
 assert(!fs.readFileSync(path.join(dist,'program/usage.html'),'utf8').includes('{{programMeasurement}}'));
 const score=fs.readFileSync(path.join(dist,'score/index.html'),'utf8');
 const scorePolicy=fs.readFileSync(path.join(dist,'score/privacy/index.html'),'utf8');

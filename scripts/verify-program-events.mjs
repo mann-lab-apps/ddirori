@@ -36,6 +36,7 @@ for (const engine of [chromium,webkit]) {
    const request=route.request(),url=new URL(request.url());
    if(url.origin===origin){
      if(!['GET','HEAD'].includes(request.method())) {results.errors.push('write request');return route.abort();}
+     if(url.pathname==='/program-events.js') await wait(700); // Cached app bundle, slower listener.
      if(base===origin+'/') return route.continue();
      const response=await route.fetch({url:new URL(url.pathname.slice(1),base).href});
      return route.fulfill({response});
@@ -112,6 +113,8 @@ for (const engine of [chromium,webkit]) {
      await go('editor/#sample');
      await download();
      await until('program_demo_download');
+     await until('program_demo');
+     assert.equal(count('program_editor'),2);
      assert.equal(count('program_demo'),1);
      assert.equal(count('program_download'),2);
      await go('editor/');
