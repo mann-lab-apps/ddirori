@@ -21,7 +21,7 @@ def characters(paths):
 pages = [p for p in sorted(source.rglob("*"))
          if source / "program" / "editor" not in p.parents
          and p.suffix in {".html", ".css", ".js", ".json", ".svg"}]
-secondary = [p for p in pages if p.name in {"program.html", "studio-releases.json"}
+secondary = [p for p in pages if p.name in {"program.html", "program-excel.html", "studio-releases.json"}
              or p.name.endswith("privacy.html")]
 common = characters(p for p in pages if p not in secondary) | set(range(32, 127))
 

@@ -93,3 +93,43 @@
   .program-local {font-size:13px;gap:4px}
   .program-sheet :is(td,th) {padding:10px 6px;font-size:13px}
 }
+
+.program-links {display:flex;flex-wrap:wrap;gap:12px 24px}
+.program-links a:last-child {color:var(--action)}
+.program-guide {max-width:1032px;padding-block:40px 100px}
+.program-guide nav,.program-guide p.guide-date {font-size:15px;color:var(--muted)}
+.program-guide nav a:hover {color:var(--action);text-decoration:underline}
+.program-guide article header {display:grid;grid-template-columns:1.6fr 1fr;gap:6%;align-items:center;margin:32px 0 50px}
+.guide-art {background:linear-gradient(145deg,#dff3ff,#b8dffd);border-radius:26px;display:grid;justify-items:center;overflow:hidden;aspect-ratio:1}
+.guide-art img {width:74%;height:auto;margin-top:15%;transform:rotate(-6deg);box-shadow:0 8px 36px #17335f30}
+.program-guide h1 {font-size:clamp(40px,5.1vw,63px)}
+.program-guide h2 {font-size:clamp(28px,3.5vw,40px)}
+.program-guide :is(p,li,dd) {font-size:18px;line-height:1.75;max-width:46em;color:#4a4e54;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+.program-guide p {margin:20px 0 26px}
+.program-guide .program-actions {margin:0}
+.program-guide section {border-top:1px solid var(--border);padding:44px 0}
+.program-guide .program-sheet {overflow:auto}
+.program-guide .program-sheet table {white-space:nowrap;font-size:16px}
+.program-guide :is(th,td) {padding:12px}
+.program-guide .guide-copy {display:flex;align-items:center;gap:16px;margin-top:16px;color:var(--muted)}
+.program-guide .guide-copy button {flex-shrink:0}
+.program-guide .guide-copy button[hidden] {display:none}
+.program-guide dt {font-size:21px;font-weight:700;margin:24px 0 6px}
+.program-guide dd {margin:0}
+.program-guide ol {padding-left:25px}
+.program-guide li {padding:6px 0 6px 6px}
+.program-guide li::marker {color:var(--action);font-weight:720}
+@media(max-width:900px) {
+  .program-guide article header {gap:4%}
+  .program-guide .button {padding-inline:14px;font-size:16px}
+}
+@media(max-width:720px) {
+  .program-guide {padding-block:22px 48px}
+  .program-guide article header {grid-template-columns:1fr;gap:28px;margin:28px 0}
+  .program-guide h1 {font-size:clamp(34px,10vw,48px)}
+  .program-guide :is(p,li,dd) {font-size:16px}
+  .program-guide section {padding:32px 0}
+  .program-guide .button {padding-inline:10px;font-size:15px}
+  .program-guide .guide-art {aspect-ratio:1.7}
+  .program-guide .guide-art img {margin-top:10%}
+}

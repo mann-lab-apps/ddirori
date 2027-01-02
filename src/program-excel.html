@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>피아노학원 연주회 순서지 엑셀 양식과 작성법 | 띠로리 프로그램</title>
+  <meta name="description" content="학생 30명의 정기연주회 순서표 엑셀 양식과 완성 PDF를 무료로 받으세요. 구글 시트에 붙여넣는 예시와 1부·2부 나누기, 연탄 표기, 순서 변경 방법을 안내합니다.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://ddirori.com/program/excel/">
+  <meta property="og:title" content="연주회 순서지 엑셀 양식과 작성법 | 띠로리 프로그램">
+  <meta property="og:description" content="음악학원 발표회용 엑셀 양식, 합주와 부 나누기 예시, 완성된 A5 프로그램북을 한곳에서 확인하세요.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="띠로리">
+  <meta property="og:url" content="https://ddirori.com/program/excel/">
+  <meta property="og:image" content="https://ddirori.com/assets/program-preview.png">
+  <link rel="icon" href="./assets/program-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/font-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./program.css">
+  <script defer src="./program-events.js"></script>
+  <script type="module" src="./main.js"></script>
+  <script type="module" src="./program-excel.js"></script>
+</head>
+<body id="top" data-page="program">
+<a class="skip" href="#main">본문 바로가기</a>
+<!-- program header -->
+<main class="wrap program-guide" id="main">
+  <nav aria-label="현재 위치"><a href="./index.html">띠로리</a> / <a href="./program.html">띠로리 프로그램</a> / 엑셀 양식</nav>
+  <article>
+    <header>
+      <div>
+        <h1>연주회 순서지<br>엑셀 양식과 작성법</h1>
+        <p>피아노학원 정기연주회에 쓸 순서표예요. 독주 28곡과 두 명이 함께 치는 연탄곡 한 곡을 담았어요. 가상 학생 30명의 이름과 곡명을 바꿔 사용하세요.</p>
+        <div class="program-actions">
+          <a class="button primary" data-program-event="sample_excel" href="./program/sample/recital.xlsx" download>무료 엑셀 양식 받기 ↓</a>
+          <a class="button outline" data-program-event="sample_pdf" href="./program/sample/recital.pdf" download>완성 PDF 받기 ↓</a>
+        </div>
+      </div>
+      <div class="guide-art">
+        <img src="./program/sample/page-2.webp" width="691" height="980" alt="정기연주회 프로그램북 1부의 1번부터 7번까지 곡명, 작곡가와 연주자 배치">
+      </div>
+    </header>
+    <section id="table">
+      <h2>순서표를 어떻게 작성하나요?</h2>
+      <p>한 순서에 한 줄을 쓰세요. <strong>연주자와 곡명</strong>만 있으면 프로그램북을 만들 수 있어요. 아래 짧은 예시는 엑셀이나 구글 시트의 A1 셀에 그대로 붙여넣을 수 있어요.</p>
+      <div class="program-sheet" role="region" aria-label="가로로 스크롤할 수 있는 예시 표" tabindex="0">
+        <table aria-label="독주와 연탄이 있는 연주 순서표">
+          <thead><tr><th>부</th><th>순서</th><th>연주자</th><th>곡명</th><th>작곡가</th><th>악기</th><th>연주 시간</th></tr></thead>
+          <tbody>
+            <tr><td>1부</td><td>1</td><td>한지우</td><td>작은 별 변주곡 중 주제</td><td>W. A. Mozart</td><td>피아노</td><td>1:20</td></tr>
+            <tr><td>1부</td><td>2</td><td>조이안 · 조이솔</td><td>네 손을 위한 피아노 소나타</td><td>W. A. Mozart</td><td>피아노</td><td>4:20</td></tr>
+            <tr><td>2부</td><td>3</td><td>김현우</td><td>두 개의 아라베스크 중 제1번</td><td>C. Debussy</td><td>피아노</td><td>4:10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="guide-copy"><button type="button" class="button small secondary" data-copy-table hidden>예시 표 복사</button><span role="status"></span></div>
+    </section>
+    <section id="tips">
+      <h2>연탄과 1부·2부는 어떻게 적나요?</h2>
+      <dl>
+        <dt>같은 무대에 서는 두 명</dt><dd>연탄이나 합주는 ‘조이안 · 조이솔’처럼 한 칸에 함께 적으세요. 같은 학생이 독주와 합주에 모두 참여하면 각각 다른 줄에 이름을 적어요.</dd>
+        <dt>부와 순서</dt><dd>부 열에 1부, 2부를 적으면 처음 등장한 부부터 묶어요. 같은 부에서 순서가 한 칸이라도 비면 그 부는 표에 적힌 행 순서대로 나와요. 순서 열을 쓰려면 모든 행을 1 이상의 정수로 채우세요.</dd>
+        <dt>연주 시간과 작곡가</dt><dd>시간은 셀 서식을 텍스트로 바꾸고 3분 20초를 3:20처럼 적어 주세요. 작곡가나 연주 시간을 모르면 비워 두세요.</dd>
+      </dl>
+    </section>
+    <section id="print">
+      <h2>순서표를 인쇄용 PDF로 바꾸려면?</h2>
+      <ol>
+        <li>편집기에서 .xlsx 파일(최대 5 MB)을 열거나, 구글 시트에서 첫 행을 포함한 표를 복사해 ‘표 붙여넣기’를 선택하세요. 한 공연에 최대 100개 순서를 넣을 수 있어요.</li>
+        <li>열 이름을 확인하고 공연명, 일시, 장소를 입력하세요. 공연 직전 순서가 바뀌면 화살표로 곡을 옮기세요. 순번과 쪽 나눔이 다시 계산돼요.</li>
+        <li>미리보기와 이름을 확인한 뒤 PDF를 다시 내려받으세요. A5 세로(148 × 210 mm) 용지에 실제 크기로 한 장을 먼저 인쇄해 보세요.</li>
+      </ol>
+      <p>파일과 입력 내용은 브라우저에서만 처리해요. 새로고침하면 수정한 내용이 사라지므로 원본 엑셀도 따로 보관하세요.</p>
+      <a class="button primary" data-program-event="open" href="./program/editor/">연주회 프로그램북 만들기 ↗</a>
+      <p class="guide-date">띠로리 · <time datetime="2027-01-03">2027년 1월 3일</time></p>
+    </section>
+  </article>
+</main>
+<!-- program footer -->
+</body>
+</html>

@@ -8,6 +8,7 @@ const cover = page.alt;
 const source = index => page.src.replace(/page-\d+\.webp$/, 'page-' + (index + 1) + '.webp');
 let index = 0;
 function turn(by) {
+  window.dispatchEvent(new CustomEvent('program-action',{detail:'turn'}));
   index = (index + by + names.length) % names.length;
   page.src = source(index);
   page.alt = index ? '봄을 연주하다 ' + names[index] + ' 연주 순서, ' + (index + 1) + '쪽' : cover;

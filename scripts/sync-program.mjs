@@ -22,6 +22,7 @@ const sample = join(stage,'sample');
 runTool('npm', ['run','build','--','--mode','ddirori','--outDir', editor], app);
 const html = read(join(editor,'index.html'))
   .replace('href="data:,"','href="../../assets/program-icon.svg"')
+  .replace('</head>', '<script defer src="../../program-events.js"></script>\n  </head>')
   .replace('<title>', '<meta name="robots" content="noindex,follow"><title>')
   .replace("script-src 'self' 'unsafe-inline'", "script-src 'self'");
 writeFileSync(join(editor,'index.html'),html);

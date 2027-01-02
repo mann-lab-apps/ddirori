@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {programMetadata} from './program-schema.mjs';
 import { buildLessonAudio } from './build-lesson-audio.mjs';
 import { renderBassQuizCards, renderPianoBlackNames, renderPianoChordCards, renderPianoNoteKeys, renderPianoStaffNotes, renderTwinkleOpeningNotes } from './piano-keys.mjs';
 import { renderKeySignaturePractice, renderKeySignatureRows } from './key-signatures.mjs';
@@ -75,8 +76,9 @@ for (const release of studioReleases) {
   }
   studioReleasePages.set(`studio-release-${version}`, release);
 }
-const routes=['index','program','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-expression-marks','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','studio-releases',...studioReleasePages.keys(),'support','privacy','play-privacy','score-privacy'];
+const routes=['index','program','program-excel','score','score-ipad-pdf','score-piano-chords','score-piano-notes','score-bass-clef','score-key-signatures','score-major-minor-scales','score-piano-scale-fingering','score-note-length','score-dotted-notes','score-pickup-measure','score-triplets','score-compound-meter','score-time-signatures','score-rests','score-dynamics','score-expression-marks','score-articulation','score-trill','score-ties-and-slurs','score-repeat-signs','score-jump-signs','score-piano-pedal','score-guitar-tuning','score-guitar-chords','score-guitar-tab','score-violin-tuning','score-ukulele-tuning','score-ukulele-chords','score-violin-fingering','score-recorder-fingering','score-bpm','score-tempo-markings','score-metronome','score-catalog','score-staff-paper','score-christmas-carols','score-bach-prelude',...Object.keys(sheetMusic),'play','play-beta','studio','studio-releases',...studioReleasePages.keys(),'support','privacy','play-privacy','score-privacy'];
 const nestedRoutes={
+  'program-excel':'program/excel',
   'studio-releases': 'studio/releases',
   ...Object.fromEntries([...studioReleasePages].map(([name, { version }]) => [name, `studio/releases/${version}`])),
   'play-privacy':'play/privacy',
@@ -124,7 +126,9 @@ const nestedRoutes={
 // Update a route's date when its main content changes, independently of deploys.
 const sitemapLastModified = {
   'index': '2027-01-02',
-  'program': '2027-01-02',
+  'program': '2027-01-03',
+  'program-excel': '2027-01-03',
+  'privacy': '2027-01-03',
   'score-privacy': '2026-12-27',
   'studio': latestStudioRelease.date,
   'studio-releases': latestStudioRelease.date,
@@ -286,9 +290,9 @@ ${rows.join('\n')}
 const homeTemplate=fs.readFileSync(path.join(source,'index.html'),'utf8');
 function withProgramLinks(html,name){
   const current=name==='program'?' aria-current="page"':'';
-  if (name==='program') {
+  if (name==='program' || name==='program-excel') {
     const header=homeTemplate.match(/<header class="site-header">.*?<\/header>/s)[0]
-      .replace(/<a class="header-cta".*?<\/a>/,'<a class="header-cta" href="./program/editor/">편집기 열기 <span aria-hidden="true">↗</span></a>');
+      .replace(/<a class="header-cta".*?<\/a>/,'<a class="header-cta" data-program-event="open" href="./program/editor/">편집기 열기 <span aria-hidden="true">↗</span></a>');
     html=html.replace('<!-- program header -->',header)
       .replace('<!-- program footer -->',homeTemplate.match(/<footer class="site-footer">.*?<\/footer>/s)[0]);
   }
@@ -301,6 +305,7 @@ function withProgramLinks(html,name){
 }
 function rewrite(html,name){
   html=withProgramLinks(html,name);
+  if (name==='program' || name==='program-excel') html=programMetadata(html,name==='program-excel');
   html=html.replace('<!-- early download analytics -->',()=>`<script>\n${earlyDownloadAnalytics}</script>`);
   html=html.replace('<!-- quarter pattern beats -->', () => ['첫째','둘째','셋째','넷째'].map((beat, index) => `
           <label class="score-quarter-beat">
@@ -399,7 +404,7 @@ function rewrite(html,name){
   const canonical=`https://ddirori.com${name==='index'?'/':'/'+routePath(name)+'/'}`;
   const previewImage = ['score-jingle-bells', 'score-twinkle-twinkle', 'score-chopsticks', 'score-canon-in-d', 'score-ode-to-joy', 'score-fur-elise', 'score-happy-birthday', 'score-angels-we-have-heard-on-high', 'score-joy-to-the-world'].includes(name)
     ? sheetMusic[name].slug + '.png'
-    : name === 'program' ? 'program-preview.png' : 'social-preview.png';
+    : ['program','program-excel'].includes(name) ? 'program-preview.png' : 'social-preview.png';
   html=html.replace(/(<link rel="canonical" href=")[^"]*(")/,'$1'+canonical+'$2')
     .replace(/(<meta property="og:url" content=")[^"]*(")/,'$1'+canonical+'$2')
     .replace(/(<meta property="og:image" content=")[^"]*(")/,`$1https://ddirori.com/assets/${previewImage}$2`);
@@ -477,6 +482,7 @@ if (!base && indexNowKey) {
     routePath('score-catalog'),
     path.dirname(routePath('score-piano-chords')),
     routePath('studio'),
+    routePath('program'),
   ]) {
     fs.writeFileSync(path.join(dist, directory, indexNowKey + '.txt'), indexNowKey);
   }
@@ -485,6 +491,8 @@ const config=JSON.parse(fs.readFileSync(path.join(dist,'site-config.json'),'utf8
 config.origin='https://ddirori.com';config.supportUrl=destination('support');config.privacyUrl=destination('privacy');config.services.score.pageUrl='https://ddirori.com/score/';
 fs.writeFileSync(path.join(dist,'site-config.json'),JSON.stringify(config,null,2)+'\n');
 fs.writeFileSync(path.join(dist,'analytics-config.json'),JSON.stringify({provider:'ga4',measurementId,enabled:!!measurementId},null,2)+'\n');
+const usagePage=path.join(dist,'program/usage.html');
+fs.writeFileSync(usagePage,fs.readFileSync(usagePage,'utf8').replace('{{programMeasurement}}',base?'':measurementId));
 const privacy=path.join(dist,'privacy/index.html');
 const privacyHtml=fs.readFileSync(privacy,'utf8').replaceAll('분석 상태: 설정 준비 중',measurementId?'분석 설정: 대표 도메인에서 사용':'분석 상태: 설정 준비 중');
 fs.writeFileSync(privacy,privacyHtml);fs.writeFileSync(path.join(dist,'privacy.html'),privacyHtml);
@@ -499,7 +507,8 @@ const sitemapEntries = [...routes.filter(name=>name!=='play-beta'), 'lessons'].m
   const url = `https://ddirori.com${destination(name).slice(base.length)}`;
   const modifiedDate = sitemapLastModified[name];
   const lastmod = modifiedDate ? `<lastmod>${modifiedDate}</lastmod>` : '';
-  const image = (scorePreviewImages[name] ?? []).map(preview =>
+  const programImage = {program:'page-1.webp','program-excel':'page-2.webp'}[name];
+  const image = programImage ? `<image:image><image:loc>https://ddirori.com/program/sample/${programImage}</image:loc></image:image>` : (scorePreviewImages[name] ?? []).map(preview =>
     `<image:image><image:loc>https://ddirori.com/assets/${escapeHtml(preview)}</image:loc></image:image>`).join('');
   return `  <url><loc>${url}</loc>${lastmod}${image}</url>`;
 });

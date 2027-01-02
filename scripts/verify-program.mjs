@@ -25,6 +25,8 @@ async function fits(page,label){
 async function open(browser,mobile=false){
   const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:900},
     isMobile:mobile,hasTouch:mobile,locale:'ko-KR',colorScheme:'light',serviceWorkers:'block'});
+  // This functional suite must remain fully offline with respect to analytics.
+  await page.addInitScript(()=>{ if (location.hostname==='ddirori.com') sessionStorage.setItem('ddirori-analytics-qa','1'); });
   page.setDefaultTimeout(45000);
   page.on('pageerror',e=>issues.push(e.message));
   page.on('response',r=>{if(r.status()>=400)issues.push([r.status(),new URL(r.url()).pathname]);});

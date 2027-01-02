@@ -86,7 +86,7 @@ Score의 세 화면은 한국 App Store의 띠로리 스코어 1.1.0에서 받�
 
 ## 띠로리 프로그램
 
-- 소개 페이지는 `/program/`, 편집기는 `/program/editor/`에서 열린다. `/program/editor/#sample`은 가상 정기연주회로 바로 시작한다. 소개와 편집기에는 방문 분석을 붙이지 않는다.
+- 소개 페이지는 `/program/`, 편집기는 `/program/editor/`에서 열린다. `/program/editor/#sample`은 가상 정기연주회로 바로 시작한다. [엑셀 양식과 작성법](https://ddirori.com/program/excel/)은 표 복사와 예시 파일을 제공한다.
 - `src/program.html`, `src/program.css`, `src/program.js`가 소개 페이지다. 편집기 번들과 샘플은 각각 `src/program/editor`와 `src/program/sample`에 둔다. 독립 앱의 소스와 QA 기록은 이 사이트의 배포 대상에 포함하지 않는다.
 - 편집기를 갱신할 때는 앱 저장소에서 의존성을 설치하고 QA를 완료한다. 앱 저장소 루트에서 `SITE`를 이 저장소의 절대 경로로, `RUN`을 검증 결과 디렉터리로 두고 다음 명령을 실행한다. Node.js 22와 cwebp, shasum이 필요하다. 두 생성 폴더는 매번 교체한다.
 
@@ -95,3 +95,12 @@ python3 scripts/with-qa-runtime.py node "$SITE/scripts/sync-program.mjs" experim
 ```
 
 - 사이트 빌드 후 로컬 서버로 `dist`를 제공하고 `DDIRORI_LANDING_URL`에 끝이 /인 주소를 설정한다. `node scripts/render-program-card.mjs`는 로컬 화면으로 공유 이미지를 만든다. 다시 빌드하고 `node scripts/verify.mjs`와 `node scripts/verify-program.mjs`를 실행한다. 브라우저 검증에는 Playwright의 Chromium과 WebKit, Poppler가 필요하다. 결과는 `DDIRORI_LANDING_EVIDENCE`에 저장한다.
+
+### 프로그램 이용 현황과 검색 노출
+
+운영자 컴퓨터에서 `uv run scripts/program-report.py --days 28 --open`을 실행하면 GA4와 Search Console을 다시 읽고 로컬 보고서를 연다. 기간은 1~90일이다. 결과는 Git에서 제외한 `out/program-report`에 저장한다. 공유 호스팅에는 계정 파일과 보고서를 올리지 않는다. 계정은 `GOOGLE_APPLICATION_CREDENTIALS` 또는 기존 `~/.config/ddirori/ga4/credentials.json`에서 읽으며 다른 검색 계정은 `DDIRORI_SEARCH_CREDENTIALS`로 지정한다. Analytics Data API와 Search Console API 읽기 권한을 사용한다.
+
+- 웹 GA4 속성은 `DDIRORI_GA4_PROPERTY_ID`로 변경할 수 있다. 방문은 세 화면을 연 사용자와 세션을 중복 제거한 수치다. 단계별 사용자는 합산하지 않는다. 최근 30분은 이벤트 횟수, 날짜별 집계는 한국 시간이다. 조회 행이 없으면 —로 표시한다. 버튼 이벤트는 브라우저의 이동 속도나 통계 차단으로 누락될 수 있다.
+- Google 검색은 두 공개 페이지의 한국 웹 검색 확정분, 색인 상태와 사이트맵을 읽는다. 날짜는 미국 태평양 시간이다. AI 유입은 확인 가능한 도메인과 일부 출처 표지만 세며 AI 답변 전체의 노출 수는 제공하지 않는다.
+- `program-events.js`는 대표 도메인에서만 동작한다. 명단과 편집 내용을 받지 않으며 피드백은 사전에 정한 행동 코드로 제한한다. 태그는 별도 빈 문서에서 실행한다. `/privacy/#program` 설정과 DNT, GPC, `?qa=1`을 적용한다. 독립 앱에는 수집기가 포함되지 않는다.
+- `scripts/verify-program-events.mjs`는 GA4를 설정한 로컬 빌드 또는 운영 사이트에서 실제 태그의 전송 요청을 가로채고 테스트 수치를 보내지 않는다. `DDIRORI_LANDING_URL`과 `DDIRORI_LANDING_EVIDENCE`를 사용한다.
